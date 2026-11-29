@@ -1,9 +1,64 @@
 {
   "meta": {
-    "updated_at": "2026-11-28T16:35:23+01:00",
-    "event_count": 311
+    "updated_at": "2026-11-29T16:37:28+01:00",
+    "event_count": 316
   },
   "events": [
+    {
+      "id": "event-0c7082581bf982e6ca99",
+      "detected_at": "2026-11-29T16:37:28+01:00",
+      "type": "source_changed",
+      "record_id": "",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Canvi detectat a Seu electrònica i transparència",
+      "description": "La pàgina oficial ha canviat. El canvi tècnic no prova, per si sol, que hi hagi una decisió administrativa nova.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/darreres-actualitzacions"
+    },
+    {
+      "id": "event-b57480d92f005e3add4f",
+      "detected_at": "2026-11-29T16:37:28+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-0a241fb55f48730083",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Ajuntament de Pradell de la Teixeta",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/darreres-actualitzacions?p_p_auth=SlMowr4Z&p_p_id=49&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&_49_struts_action=%2Fmy_sites%2Fview&_49_groupId=1890047&_49_privateLayout=false"
+    },
+    {
+      "id": "event-5d782ec5b0e85dcaa29a",
+      "detected_at": "2026-11-29T16:37:28+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-13a4583fecfbf62145",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Càrrecs electes 28 de novembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/informacio-institucional-i-organitzativa/organitzacio-politica-i-retribucions/carrecs-electes"
+    },
+    {
+      "id": "event-cdf352525b9c827317ca",
+      "detected_at": "2026-11-29T16:37:28+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-b10310d5c9a39c58a2",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Convocatòries de sessions del Ple 28 de novembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/accio-de-govern-i-normativa/accio-de-govern-i-grups-politics/convocatories-de-sessions-del-ple"
+    },
+    {
+      "id": "event-b4d20857c687e753b54a",
+      "detected_at": "2026-11-29T16:37:28+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-15d0221739c81fef74",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Resolucions de les sol·licituds d'accés a la informació pública 28 de novembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/accio-de-govern-i-normativa/accio-de-govern-i-grups-politics/resolucions-de-les-sol-licituds-d-acces-a-la-informacio-publica"
+    },
     {
       "id": "event-f3a0c345444589e95ad6",
       "detected_at": "2026-11-28T16:35:23+01:00",
