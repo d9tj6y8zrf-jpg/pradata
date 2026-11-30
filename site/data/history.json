@@ -1,9 +1,75 @@
 {
   "meta": {
-    "updated_at": "2026-11-29T16:37:28+01:00",
-    "event_count": 316
+    "updated_at": "2026-11-30T20:19:32+01:00",
+    "event_count": 322
   },
   "events": [
+    {
+      "id": "event-1aa85b2bd6bafa18aa45",
+      "detected_at": "2026-11-30T20:19:32+01:00",
+      "type": "source_changed",
+      "record_id": "",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Canvi detectat a Seu electrònica i transparència",
+      "description": "La pàgina oficial ha canviat. El canvi tècnic no prova, per si sol, que hi hagi una decisió administrativa nova.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/darreres-actualitzacions"
+    },
+    {
+      "id": "event-a7c37812f665e2c76bb7",
+      "detected_at": "2026-11-30T20:19:32+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-2036674e395361e852",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Ajuntament de Pradell de la Teixeta",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/darreres-actualitzacions?p_p_auth=dsc6Fkcs&p_p_id=49&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&_49_struts_action=%2Fmy_sites%2Fview&_49_groupId=1890047&_49_privateLayout=false"
+    },
+    {
+      "id": "event-329df343b93e603713f0",
+      "detected_at": "2026-11-30T20:19:32+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-cc92db5e1ccce5ca88",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Convocatòries de sessions del Ple 29 de novembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/accio-de-govern-i-normativa/accio-de-govern-i-grups-politics/convocatories-de-sessions-del-ple"
+    },
+    {
+      "id": "event-33d769ddedf0b411874d",
+      "detected_at": "2026-11-30T20:19:32+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-be2e909973b65288b2",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Convocatòries de subvencions i ajuts 29 de novembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/contractes-convenis-i-subvencions/convenis-i-subvencions/convocatories-de-subvencions-i-ajuts"
+    },
+    {
+      "id": "event-ae72bdafc35f8b2973f6",
+      "detected_at": "2026-11-30T20:19:32+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-ace757c846f43448a6",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Atenció ciutadana 29 de novembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/serveis-i-tramits/serveis/atencio-ciutadana"
+    },
+    {
+      "id": "event-a89747d708c0a2df04f4",
+      "detected_at": "2026-11-30T20:19:32+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-62687ff662987356c8",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Dades generals de l'ens 29 de novembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/informacio-institucional-i-organitzativa/informacio-institucional/dades-generals-de-l-ens"
+    },
     {
       "id": "event-0c7082581bf982e6ca99",
       "detected_at": "2026-11-29T16:37:28+01:00",
