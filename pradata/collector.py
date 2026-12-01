@@ -1387,6 +1387,10 @@ def run_collection(root: Path) -> dict[str, Any]:
 
     editorial = load_json(root / "config" / "editorial.json", {})
     approved = editorial.get("approved_council_urls", [])
+    verified_records = {
+        record["id"]: record for record in editorial.get("verified_records", [])
+        if record.get("id") and record.get("status") == "verificat"
+    }
     blocked_ids = set()
 
     def public_records(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -1394,11 +1398,24 @@ def run_collection(root: Path) -> dict[str, Any]:
         for record in items:
             if editorial_hold(record, approved):
                 blocked_ids.add(record["id"])
+                continue
+            verified_record = verified_records.get(record["id"])
+            if verified_record:
+                record = {
+                    **record,
+                    **verified_record,
+                    "last_seen_at": record.get("last_seen_at") or verified_record.get("last_seen_at"),
+                }
+            if editorial_hold(record, approved):
+                blocked_ids.add(record["id"])
             else:
                 allowed.append(record)
         return allowed
 
-    records_doc["records"] = public_records(records_doc.get("records", []))
+    existing_records = {
+        record["id"]: record for record in records_doc.get("records", []) if record.get("id")
+    }
+    records_doc["records"] = public_records(list({**verified_records, **existing_records}.values()))
     collected = []
     for source in config.get("sources", []):
         items, status = collect_source(source, config, run_time)

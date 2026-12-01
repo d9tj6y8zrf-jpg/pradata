@@ -1,3 +1,24 @@
 {
-  "approved_council_urls": []
+  "approved_council_urls": [],
+  "verified_records": [
+    {
+      "id": "bopt-5e6d37145563f40e52",
+      "source_id": "bopt",
+      "source_name": "BOPT · Ajuntament de Pradell de la Teixeta",
+      "date": "2026-11-27",
+      "published_at": "2026-11-27",
+      "detected_at": "2026-11-27T17:43:07+01:00",
+      "last_seen_at": "2026-12-01T08:12:34+01:00",
+      "title": "La retribució anual del lloc de Secretaria puja a 48.000,06 €",
+      "url": "https://aplicacions.dipta.cat/bopt/web/anunci/366929/increment-del-complement-de-desti-i-especific-del-lloc-de-treball-de-secretaria-aprovacio-ajuntament-pradell-de-la-teixeta",
+      "primary_source_url": "https://aplicacions.dipta.cat/bopt/web/anunci/descarrega-pdf/366929",
+      "source_url": "https://aplicacions.dipta.cat/bopt/",
+      "registry": "2026-11103",
+      "summary": "El BOPT publica l’acord sobre el lloc de Secretaria compartit entre Pradell de la Teixeta i la Torre de Fontaubella. El complement de destinació passa del nivell 22 al 25 i l’específic augmenta en 388,41 € mensuals.",
+      "topic": "govern",
+      "priority": "alta",
+      "status": "verificat",
+      "verification_method": "manual_document_review"
+    }
+  ]
 }

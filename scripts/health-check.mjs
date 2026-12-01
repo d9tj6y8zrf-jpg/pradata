@@ -160,6 +160,9 @@ export async function runHealthCheck({ baseUrl = DEFAULT_BASE_URL, reportDir = "
   } else if (telegramDocument && !isFreshTimestamp(telegramDocument.last_checked_at)) {
     telegramCheck.state = "warning";
     telegramCheck.error = "Telegram no s’ha comprovat durant les darreres 48 hores.";
+  } else if (telegramDocument?.deferred_record_ids?.length) {
+    telegramCheck.state = "warning";
+    telegramCheck.error = `Avisos pendents de fitxa pública: ${telegramDocument.deferred_record_ids.join(", ")}.`;
   }
 
   const sitemapCheck = byName.get("Sitemap");

@@ -720,6 +720,7 @@ def publish_payload(
     state["acknowledged_ids"] = sorted(acknowledged)
     state["acknowledged_publication_keys"] = sorted(acknowledged_publications)
     state["last_checked_at"] = iso_now()
+    state["deferred_record_ids"] = [item["id"] for item in result["deferred"]]
     if not result["deferred"]:
         state["last_success_at"] = state["last_checked_at"]
     state["source_updated_at"] = clean_text(payload.get("meta", {}).get("updated_at"))

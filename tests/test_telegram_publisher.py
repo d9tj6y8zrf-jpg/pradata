@@ -272,6 +272,7 @@ class TelegramPublisherTests(unittest.TestCase):
             self.assertEqual(result["sent"], 1)
             saved = json.loads(state_path.read_text(encoding="utf-8"))
             self.assertEqual(saved["acknowledged_ids"], ["b"])
+            self.assertEqual(saved["deferred_record_ids"], ["a"])
             self.assertNotIn("last_success_at", saved)
 
     def test_digest_also_contains_one_subscription_link(self) -> None:
