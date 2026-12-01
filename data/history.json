@@ -1,9 +1,97 @@
 {
   "meta": {
-    "updated_at": "2026-11-30T20:19:32+01:00",
-    "event_count": 322
+    "updated_at": "2026-12-01T08:08:28+01:00",
+    "event_count": 327
   },
   "events": [
+    {
+      "id": "event-53146a8589bff266a3e2",
+      "detected_at": "2026-12-01T08:08:28+01:00",
+      "type": "source_changed",
+      "record_id": "",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Canvi detectat a Seu electrònica i transparència",
+      "description": "La pàgina oficial ha canviat. El canvi tècnic no prova, per si sol, que hi hagi una decisió administrativa nova.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/darreres-actualitzacions"
+    },
+    {
+      "id": "event-83fd90ee0af4928f7b19",
+      "detected_at": "2026-12-01T08:08:28+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-fcf713a45d75af36f3",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Ajuntament de Pradell de la Teixeta",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/darreres-actualitzacions?p_p_auth=Wa7AzGke&p_p_id=49&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&_49_struts_action=%2Fmy_sites%2Fview&_49_groupId=1890047&_49_privateLayout=false"
+    },
+    {
+      "id": "event-7ede9bd6853445a7a66d",
+      "detected_at": "2026-12-01T08:08:28+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-babb9779718c983270",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Resolucions de les sol·licituds d'accés a la informació pública 30 de novembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/accio-de-govern-i-normativa/accio-de-govern-i-grups-politics/resolucions-de-les-sol-licituds-d-acces-a-la-informacio-publica"
+    },
+    {
+      "id": "event-0e78781be38ab9829e29",
+      "detected_at": "2026-12-01T08:08:28+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-6ecd9a39e4a13ac34a",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Modificació de pressupostos 30 de novembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/gestio-economica/pressupost/modificacio-de-pressupostos"
+    },
+    {
+      "id": "event-60123ba148d5bc5bc403",
+      "detected_at": "2026-12-01T08:08:28+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-f9a3e412751bc618fb",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Relació de llocs de treball (RLT) 30 de novembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/informacio-institucional-i-organitzativa/empleats-publics/relacio-de-llocs-de-treball-rlt"
+    },
+    {
+      "id": "event-6f664619d733599fe46f",
+      "detected_at": "2026-12-01T08:08:28+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-70c88d066384c70972",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Plantilla d'empleats públics 30 de novembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/informacio-institucional-i-organitzativa/empleats-publics/plantilla-empleats-publics"
+    },
+    {
+      "id": "event-fd96d075ee6d347a98ef",
+      "detected_at": "2026-12-01T08:08:28+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-19e6143471a69484c1",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Convocatòries de subvencions i ajuts 30 de novembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/contractes-convenis-i-subvencions/convenis-i-subvencions/convocatories-de-subvencions-i-ajuts"
+    },
+    {
+      "id": "event-7e995e3d9a8b2391b4dd",
+      "detected_at": "2026-12-01T08:08:28+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-61710ce9b5ffe2b621",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Període Mitjà de Pagament a Proveïdors (PMP) 30 de novembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/gestio-economica/gestio-economica/periode-mitja-de-pagament-a-proveidors"
+    },
     {
       "id": "event-1aa85b2bd6bafa18aa45",
       "detected_at": "2026-11-30T20:19:32+01:00",
@@ -3490,39 +3578,6 @@
       "title": "Tancament temporal dels accessos a l'Espai Natural Protegit de les Serres de Pradell-l'Argentera per l'eclipsi solar el 12.08.2026. Decret d'Alcaldia núm. 2026-0000135.",
       "description": "Nova referència detectada a una font pública.",
       "url": "https://aplicacions.dipta.cat/bopt/web/anunci/363359/tancament-temporal-dels-accessos-a-l-espai-natural-protegit-de-les-serres-de-pradell-l-argentera-per-l-eclipsi-solar-el-12-08-2026-decret-d-alcaldia-num-2026-0000135-ajuntament-pradell-de-la-teixeta"
-    },
-    {
-      "id": "event-49494626d752f1dbd8fc",
-      "detected_at": "2026-08-11T22:10:36+02:00",
-      "type": "new",
-      "record_id": "consell-priorat-bdae0d21692714b7ee",
-      "source_id": "consell-priorat",
-      "source_name": "Consell Comarcal del Priorat · cerca Pradell",
-      "title": "Pradell de la Teixeta acull, enguany, la 9a edició de Coneguem lo Priorat",
-      "description": "Nova referència detectada a una font pública.",
-      "url": "https://www.priorat.cat/actualitat/pradell-de-la-teixeta-acull-enguany-la-9a-edicio-de-coneguem-lo-priorat"
-    },
-    {
-      "id": "event-bcbb901681c62eb89af6",
-      "detected_at": "2026-08-11T22:10:36+02:00",
-      "type": "new",
-      "record_id": "consell-priorat-f054ea849f204452c5",
-      "source_id": "consell-priorat",
-      "source_name": "Consell Comarcal del Priorat · cerca Pradell",
-      "title": "Més de 140 alumnes participen en la novena edició de “Coneguem lo Priorat” a Pradell de la Teixeta",
-      "description": "Nova referència detectada a una font pública.",
-      "url": "https://www.priorat.cat/actualitat/mes-de-140-alumnes-participen-en-la-novena-edicio-de-coneguem-lo-priorat-pradell-de-la"
-    },
-    {
-      "id": "event-02db14881ff28455b591",
-      "detected_at": "2026-08-11T22:10:36+02:00",
-      "type": "new",
-      "record_id": "consell-priorat-96b11b4fa44af3bba2",
-      "source_id": "consell-priorat",
-      "source_name": "Consell Comarcal del Priorat · cerca Pradell",
-      "title": "Diputació de Tarragona i Consell Comarcal del Priorat signen el conveni per impulsar un any més els Plans d'Ocupació Comarcals",
-      "description": "Nova referència detectada a una font pública.",
-      "url": "https://www.priorat.cat/actualitat/diputacio-de-tarragona-i-consell-comarcal-del-priorat-signen-el-conveni-impulsar-un-any"
     },
     {
       "id": "event-ee3060068457f761e614",
