@@ -149,6 +149,24 @@ class TelegramPublisherTests(unittest.TestCase):
         self.assertEqual(ignored, [])
         self.assertEqual(rejected, 0)
 
+    def test_unapproved_council_news_and_pregons_are_never_sent(self) -> None:
+        council = record("council", "Casal de Nadal", source_name="Consell Comarcal del Priorat")
+        council["url"] = "https://www.priorat.cat/actualitat/casal"
+        notice = record("notice", "Tall d'aigua")
+        notice["url"] = "https://t.me/pregonspradell/3217"
+        official = record("official", "Anunci municipal")
+        payload = {"records": [council, notice, official]}
+        allowed, _, rejected = eligible_records(payload, state())
+        self.assertEqual([item["id"] for item in allowed], ["official"])
+        self.assertEqual(rejected, 2)
+        allowed, _, _ = eligible_records(payload, state(), approved_council_urls=[council["url"]])
+        self.assertEqual([item["id"] for item in allowed], ["council", "official"])
+
+    def test_editorial_article_id_is_the_public_telegram_link(self) -> None:
+        item = record("source-id", "La licitació queda deserta")
+        item["public_entry_id"] = "piscina-licitacio-deserta-2026"
+        self.assertIn("/fitxa/piscina-licitacio-deserta-2026?", entry_url(item, "https://pradell360.cat"))
+
     def test_tv3223_records_from_different_sources_are_grouped(self) -> None:
         records = [
             record("one", "Aprovació del projecte de la TV-3223"),

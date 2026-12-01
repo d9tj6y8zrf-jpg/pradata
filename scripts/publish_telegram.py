@@ -35,6 +35,9 @@ def arguments() -> argparse.Namespace:
 def main() -> int:
     args = arguments()
     config = read_json(args.config)
+    editorial_path = ROOT / "config" / "editorial.json"
+    if editorial_path.is_file():
+        config["approved_council_urls"] = read_json(editorial_path).get("approved_council_urls", [])
     if not config.get("enabled", False) and not args.dry_run:
         print("Telegram desactivat a config/telegram.json; no s'envia res.")
         return 0

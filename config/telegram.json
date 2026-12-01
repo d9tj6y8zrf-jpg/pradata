@@ -5,13 +5,13 @@
   "pradell360_base_url": "https://pradell360.cat",
   "verified_api_url": "https://pradell360.cat/api/pradata-verified",
   "photo_url": "https://pradell360.cat/pradell360-compartir-v4.jpg",
-  "max_messages_per_run": 3,
+  "max_messages_per_run": 5,
   "forced_record_ids": [
     "aoc-actes-ple-15efb474d3d0e9c5ee",
     "aoc-actes-ple-a63bc59ed0c7331354"
   ],
   "api_wait_seconds": 180,
   "api_poll_seconds": 10,
-  "entry_wait_seconds": 600,
+  "entry_wait_seconds": 90,
   "entry_poll_seconds": 10
 }

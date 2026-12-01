@@ -10,9 +10,12 @@ import urllib.request
 import unicodedata
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 from textwrap import shorten
-from typing import Any, Callable
+from typing import Any, Callable, Iterable
+
+from pradata.publication_policy import editorial_hold
 
 
 MAX_TELEGRAM_TEXT = 4096
@@ -131,6 +134,7 @@ def eligible_records(
     payload: dict[str, Any],
     state: dict[str, Any],
     forced_record_ids: set[str] | None = None,
+    approved_council_urls: Iterable[str] = (),
 ) -> tuple[list[dict[str, Any]], list[str], int]:
     activation = parse_datetime(state.get("activation_at"))
     if activation is None:
@@ -167,7 +171,7 @@ def eligible_records(
             and clean_text(record.get("id")) not in forced_record_ids
         ):
             continue
-        if not verified_record(record):
+        if not verified_record(record) or editorial_hold(record, approved_council_urls):
             rejected += 1
             continue
         record_id = clean_text(record["id"])
@@ -241,9 +245,10 @@ def plan_notifications(records: list[dict[str, Any]], max_messages: int) -> list
 
 
 def entry_url(record: dict[str, Any], base_url: str) -> str:
-    record_id = urllib.parse.quote(clean_text(record["id"]), safe="-._~")
+    entry_id = clean_text(record.get("public_entry_id")) or f"pradata-{clean_text(record['id'])}"
+    entry_id = urllib.parse.quote(entry_id, safe="-._~")
     return (
-        f"{base_url.rstrip('/')}/fitxa/pradata-{record_id}"
+        f"{base_url.rstrip('/')}/fitxa/{entry_id}"
         "?utm_source=telegram&utm_medium=channel&utm_campaign=pradata&preview=4"
     )
 
@@ -279,19 +284,23 @@ def render_notification(notification: Notification, base_url: str, channel_url: 
 
     if len(records) == 1:
         record = records[0]
-        summary = shorten(clean_text(record.get("summary")) or "Consulta la fitxa per veure'n el detall.", width=560, placeholder="…")
         recovery = "\nRecuperada en la revisió retrospectiva de 7 dies." if record.get("recovered") else ""
-        message = (
+        title = shorten(clean_text(record["title"]), width=200, placeholder="…")
+        source = shorten(clean_text(record["source_name"]), width=120, placeholder="…")
+        heading = (
             "🟢 Nova publicació verificada\n\n"
-            f"{clean_text(record['title'])}\n\n"
+            f"{title}\n\n"
             f"{record_dates(record)}\n"
-            f"Font: {clean_text(record['source_name'])}"
-            f"{recovery}\n\n"
-            f"{summary}\n\n"
-            "👉 Veure la publicació a Pradell360:\n"
-            f"{first_url}"
+            f"Font: {source}{recovery}\n\n"
         )
-        return append_subscription(message, channel_url), first_url
+        link = f"\n\n👉 Veure la publicació a Pradell360:\n{first_url}"
+        budget = MAX_TELEGRAM_CAPTION - len(append_subscription(heading + link, channel_url))
+        summary = shorten(
+            clean_text(record.get("summary")) or "Consulta la fitxa per veure'n el detall.",
+            width=max(1, budget),
+            placeholder="…",
+        )
+        return append_subscription(heading + summary + link, channel_url), first_url
 
     lines = [f"🟢 {len(records)} noves publicacions verificades · {notification.label}", ""]
     visible = records[:8]
@@ -340,29 +349,59 @@ def wait_for_payload(
 ) -> dict[str, Any]:
     expected = parse_datetime(expected_updated_at)
     deadline = time.monotonic() + max(0, wait_seconds)
-    last_updated = ""
+    detail = "sense resposta"
 
     while True:
-        payload = fetch_json(api_url)
-        last_updated = clean_text(payload.get("meta", {}).get("updated_at"))
-        current = parse_datetime(last_updated)
-        if expected is None or (current is not None and current >= expected):
-            return payload
-        if time.monotonic() >= deadline:
+        seconds_left = deadline - time.monotonic()
+        try:
+            payload = fetch_json(api_url, timeout=max(1, min(30, seconds_left)))
+            last_updated = clean_text(payload.get("meta", {}).get("updated_at"))
+            current = parse_datetime(last_updated)
+            if expected is None or (current is not None and current >= expected):
+                return payload
+            detail = f"versió disponible: {last_updated or 'sense data'}"
+        except (OSError, ValueError) as error:
+            detail = clean_text(error)
+        seconds_left = deadline - time.monotonic()
+        if seconds_left <= 0:
             raise RuntimeError(
-                "Pradell360 encara no reflecteix l'última execució de PRADATA "
-                f"(esperada {expected_updated_at}; disponible {last_updated or 'sense data'})."
+                f"Pradell360 no confirma l’actualització {expected_updated_at} ({detail})."
             )
-        time.sleep(max(1, poll_seconds))
+        time.sleep(min(max(1, poll_seconds), seconds_left))
+
+
+class EntryMetadata(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.canonical = ""
+        self.image = ""
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = dict(attrs)
+        if tag == "link" and "canonical" in (values.get("rel") or "").lower().split():
+            self.canonical = values.get("href") or ""
+        if tag == "meta" and values.get("property") == "og:image":
+            self.image = values.get("content") or ""
 
 
 def entry_page_ready(html: str, url: str) -> bool:
-    parsed = urllib.parse.urlsplit(url)
-    canonical_url = urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path, "", ""))
-    escaped_url = re.escape(canonical_url)
-    has_canonical = bool(re.search(rf'<link[^>]+rel="canonical"[^>]+href="{escaped_url}"', html, re.IGNORECASE))
-    has_image = bool(re.search(r'<meta[^>]+property="og:image"[^>]+content="https://pradell360\.cat/[^\"]+"', html, re.IGNORECASE))
-    return has_canonical and has_image
+    metadata = EntryMetadata()
+    metadata.feed(html.split("</head>", 1)[0])
+    try:
+        requested = urllib.parse.urlsplit(url)
+        canonical = urllib.parse.urlsplit(metadata.canonical)
+        image = urllib.parse.urlsplit(metadata.image)
+    except ValueError:
+        return False
+
+    hostname = (requested.hostname or "").removeprefix("www.")
+    return (
+        canonical.scheme == image.scheme == "https"
+        and (canonical.hostname or "").removeprefix("www.") == hostname
+        and (image.hostname or "").removeprefix("www.") == hostname
+        and canonical.path.rstrip("/") == requested.path.rstrip("/")
+        and bool(image.path.strip("/"))
+    )
 
 
 def wait_for_entry_page(url: str, wait_seconds: int, poll_seconds: int) -> None:
@@ -535,23 +574,26 @@ def delete_telegram_message(token: str, channel: str, message_id: int) -> None:
         raise RuntimeError(f"Telegram no ha confirmat l'eliminació del missatge {message_id}.")
 
 
-def edit_telegram_message(token: str, channel: str, message_id: int, text: str, preview_url: str) -> int:
-    endpoint = f"https://api.telegram.org/bot{token}/editMessageText"
+def edit_telegram_photo(token: str, channel: str, message_id: int, text: str, photo_url: str) -> int:
     body = json.dumps(
         {
             "chat_id": channel,
             "message_id": message_id,
-            "text": text,
-            "link_preview_options": {
-                "is_disabled": False,
-                "url": preview_url,
-                "prefer_large_media": True,
-                "show_above_text": True,
+            "media": {
+                "type": "photo",
+                "media": photo_url,
+                "caption": telegram_photo_caption(text),
+                "show_caption_above_media": False,
             },
         },
         ensure_ascii=False,
     ).encode("utf-8")
-    request = urllib.request.Request(endpoint, data=body, headers={"Content-Type": "application/json"}, method="POST")
+    request = urllib.request.Request(
+        f"https://api.telegram.org/bot{token}/editMessageMedia",
+        data=body,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
             payload = json.load(response)
@@ -561,13 +603,17 @@ def edit_telegram_message(token: str, channel: str, message_id: int, text: str, 
             description = clean_text(json.loads(error.read().decode("utf-8")).get("description"))
         except (UnicodeDecodeError, json.JSONDecodeError):
             pass
+        if error.code == 400 and "message is not modified" in description.lower():
+            return message_id
         raise RuntimeError(f"Telegram ha respost HTTP {error.code}: {description or 'error no detallat'}") from None
-    if not payload.get("ok") or not isinstance(payload.get("result"), dict):
-        raise RuntimeError("Telegram no ha confirmat l’edició del missatge.")
-    edited_id = payload["result"].get("message_id")
-    if edited_id != message_id:
-        raise RuntimeError("Telegram no ha retornat l’identificador esperat del missatge editat.")
-    return edited_id
+    except urllib.error.URLError as error:
+        raise RuntimeError(f"No s'ha pogut contactar amb Telegram: {clean_text(error.reason)}") from None
+
+    result = payload.get("result")
+    if (not payload.get("ok") or not isinstance(result, dict)
+            or result.get("message_id") != message_id or not result.get("photo")):
+        raise RuntimeError("Telegram no ha confirmat l’edició amb foto del missatge.")
+    return message_id
 
 
 def publish_payload(
@@ -586,9 +632,14 @@ def publish_payload(
         if clean_text(value)
     }
     candidates, ignored, rejected = eligible_records(
-        payload, state, forced_record_ids
+        payload, state, forced_record_ids, config.get("approved_council_urls", [])
     )
-    notifications = plan_notifications(candidates, int(config.get("max_messages_per_run", 3)))
+    limit = max(1, int(config.get("max_messages_per_run", 3)))
+    notifications = [
+        Notification(key, label, (record,))
+        for record in candidates[:limit]
+        for key, label in [theme_for(record)]
+    ]
     base_url = clean_text(config.get("pradell360_base_url"))
     channel = clean_text(config.get("channel"))
     channel_url = clean_text(config.get("channel_url"))

@@ -20,6 +20,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Iterable
 
+from pradata.publication_policy import editorial_hold
+
 try:
     from zoneinfo import ZoneInfo
 except ImportError:  # pragma: no cover - Python 3.9+ ja ho incorpora
@@ -1383,8 +1385,28 @@ def run_collection(root: Path) -> dict[str, Any]:
     history_doc = load_json(data / "history.json", {"meta": {}, "events": []})
     state_doc = load_json(data / "state.json", {"sources": {}})
 
-    collected = [
-        collect_source(source, config, run_time) for source in config.get("sources", [])
+    editorial = load_json(root / "config" / "editorial.json", {})
+    approved = editorial.get("approved_council_urls", [])
+    blocked_ids = set()
+
+    def public_records(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        allowed = []
+        for record in items:
+            if editorial_hold(record, approved):
+                blocked_ids.add(record["id"])
+            else:
+                allowed.append(record)
+        return allowed
+
+    records_doc["records"] = public_records(records_doc.get("records", []))
+    collected = []
+    for source in config.get("sources", []):
+        items, status = collect_source(source, config, run_time)
+        collected.append((public_records(items), status))
+
+    history_doc["events"] = [
+        event for event in history_doc.get("events", [])
+        if event.get("record_id") not in blocked_ids
     ]
     records_doc, history_doc, state_doc, statuses = merge_results(
         records_doc, history_doc, state_doc, collected, run_time

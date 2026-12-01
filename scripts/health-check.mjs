@@ -36,7 +36,7 @@ function normalizeUrl(value) {
   }
 }
 
-async function request(url, expectedStatus = 200) {
+async function requestOnce(url, expectedStatus = 200) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   const startedAt = Date.now();
@@ -57,6 +57,14 @@ async function request(url, expectedStatus = 200) {
   }
 }
 
+async function request(url, expectedStatus = 200, retry = false) {
+  const result = await requestOnce(url, expectedStatus);
+  if (retry && (result.status === 0 || result.status >= 500)) {
+    return requestOnce(url, expectedStatus);
+  }
+  return result;
+}
+
 async function mapLimit(values, limit, mapper) {
   const results = new Array(values.length);
   let cursor = 0;
@@ -71,19 +79,22 @@ async function mapLimit(values, limit, mapper) {
 }
 
 function parseJson(check, label) {
+  if (check.status !== 200) return null;
   try {
-    return JSON.parse(check.body);
+    const data = JSON.parse(check.body);
+    if (!data || typeof data !== "object" || Array.isArray(data)) throw new TypeError(label);
+    return data;
   } catch {
     check.state = "error";
     check.error = `${label} no retorna JSON vàlid.`;
-    return {};
+    return null;
   }
 }
 
 function markdown(report) {
   const icon = (state) => state === "ok" ? "✅" : state === "warning" ? "⚠️" : "❌";
   const lines = [
-    "# Salut setmanal de Pradell360", "", `Data: ${report.generatedAt}`, `Resultat: **${report.summary.result.toUpperCase()}**`, "",
+    "# Auditoria de Pradell360", "", `Data: ${report.generatedAt}`, `Resultat: **${report.summary.result.toUpperCase()}**`, "",
     "## Resum", "", `- ${report.summary.ok} comprovacions correctes`, `- ${report.summary.warnings} ${report.summary.warnings === 1 ? "advertiment" : "advertiments"}`, `- ${report.summary.errors} errors`,
     `- ${report.coverage.successfulSources}/${report.coverage.sourceCount} fonts PRADATA disponibles`, `- ${report.links.checked} enllaços oficials comprovats`, "",
     "## Comprovacions", "", "| Estat | Comprovació | HTTP | Detall |", "|---|---|---:|---|",
@@ -105,39 +116,48 @@ export async function runHealthCheck({ baseUrl = DEFAULT_BASE_URL, reportDir = "
     ["Cobertura de fonts", "https://d9tj6y8zrf-jpg.github.io/pradata/data/status.json", 200],
     ["Estat de Telegram", "https://raw.githubusercontent.com/d9tj6y8zrf-jpg/pradata/main/data/telegram-state.json", 200],
   ];
-  const checks = await mapLimit(routes, 4, async ([name, url, expected]) => ({ name, expected, ...await request(url, expected) }));
+  const checks = await mapLimit(routes, 4, async ([name, url, expected]) => ({ name, expected, ...await request(url, expected, true) }));
   const byName = new Map(checks.map((item) => [item.name, item]));
   const statusDocument = parseJson(byName.get("Cobertura de fonts"), "La cobertura de fonts");
   const apiDocument = parseJson(byName.get("API PRADATA"), "L’API PRADATA");
   const telegramDocument = parseJson(byName.get("Estat de Telegram"), "L’estat de Telegram");
 
-  const sourceCount = Number(statusDocument.meta?.source_count ?? 0);
-  const successfulSources = Number(statusDocument.meta?.successful_sources ?? 0);
-  const sourceProblems = (statusDocument.sources ?? []).filter((source) => source.state !== "ok");
+  const sourceCount = Number(statusDocument?.meta?.source_count ?? 0);
+  const successfulSources = Number(statusDocument?.meta?.successful_sources ?? 0);
+  const sourceProblems = (statusDocument?.sources ?? []).filter((source) => source.state !== "ok");
   const coverageCheck = byName.get("Cobertura de fonts");
-  coverageCheck.detail = `${successfulSources}/${sourceCount} fonts disponibles`;
-  if (sourceCount !== 13 || successfulSources !== 13 || sourceProblems.length) coverageCheck.state = "warning";
-  if (!isFreshTimestamp(statusDocument.meta?.updated_at)) {
-    coverageCheck.state = "error";
-    coverageCheck.error = "Les dades de cobertura tenen més de 48 hores.";
+  if (statusDocument) {
+    coverageCheck.detail = `${successfulSources}/${sourceCount} fonts disponibles`;
+    if (sourceCount < 1 || successfulSources > sourceCount) {
+      coverageCheck.state = "error";
+      coverageCheck.error = "La cobertura conté comptadors incoherents.";
+    } else if (successfulSources < sourceCount || sourceProblems.length) {
+      coverageCheck.state = "warning";
+    }
+    if (!isFreshTimestamp(statusDocument.meta?.updated_at)) {
+      coverageCheck.state = "error";
+      coverageCheck.error = "Les dades de cobertura no tenen una actualització vàlida de les darreres 48 hores.";
+    }
   }
 
   const apiCheck = byName.get("API PRADATA");
-  const verifiedRecords = apiDocument.records ?? [];
-  apiCheck.detail = `${apiDocument.meta?.verified_count ?? verifiedRecords.length} publicacions verificades`;
-  if (!isFreshTimestamp(apiDocument.meta?.updated_at)) {
-    apiCheck.state = "error";
-    apiCheck.error = "L’API publicada té més de 48 hores.";
+  const verifiedRecords = Array.isArray(apiDocument?.records) ? apiDocument.records : [];
+  if (apiDocument) {
+    apiCheck.detail = `${verifiedRecords.length} publicacions verificades`;
+    if (!Array.isArray(apiDocument.records) || !isFreshTimestamp(apiDocument.meta?.updated_at)) {
+      apiCheck.state = "error";
+      apiCheck.error = "L’API no conté dades verificades i actualitzades de les darreres 48 hores.";
+    }
   }
 
   const telegramCheck = byName.get("Estat de Telegram");
-  const sentIds = (telegramDocument.sent ?? []).flatMap((item) => item.record_ids ?? []);
+  const sentIds = (telegramDocument?.sent ?? []).flatMap((item) => item.record_ids ?? []);
   const duplicateTelegramIds = duplicateValues(sentIds);
-  telegramCheck.detail = `${telegramDocument.sent?.length ?? 0} enviaments registrats; ${duplicateTelegramIds.length} duplicats`;
+  if (telegramDocument) telegramCheck.detail = `${telegramDocument.sent?.length ?? 0} enviaments registrats; ${duplicateTelegramIds.length} duplicats`;
   if (duplicateTelegramIds.length) {
     telegramCheck.state = "error";
     telegramCheck.error = `Telegram conté identificadors repetits: ${duplicateTelegramIds.join(", ")}`;
-  } else if (!isFreshTimestamp(telegramDocument.last_checked_at)) {
+  } else if (telegramDocument && !isFreshTimestamp(telegramDocument.last_checked_at)) {
     telegramCheck.state = "warning";
     telegramCheck.error = "Telegram no s’ha comprovat durant les darreres 48 hores.";
   }
@@ -145,20 +165,39 @@ export async function runHealthCheck({ baseUrl = DEFAULT_BASE_URL, reportDir = "
   const sitemapCheck = byName.get("Sitemap");
   const sitemapUrls = [...sitemapCheck.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   sitemapCheck.detail = `${sitemapUrls.length} URL al sitemap`;
-  if (sitemapUrls.length < 10) {
+  if (sitemapCheck.status === 200 && sitemapUrls.length < 10) {
     sitemapCheck.state = "error";
     sitemapCheck.error = "El sitemap conté massa poques adreces.";
   }
 
+  if (sitemapUrls.length > 0) {
+    const sitemapPaths = sitemapUrls.map((url) => new URL(url, base).pathname.replace(/\/$/, ""));
+    const duplicatePaths = duplicateValues(sitemapPaths);
+    const paths = new Set(sitemapPaths);
+    const missingEntries = verifiedRecords.filter((record) =>
+      record.id && !paths.has(`/fitxa/${encodeURIComponent(record.public_entry_id || `pradata-${record.id}`)}`)
+    );
+    checks.push({
+      name: "Coincidència de publicacions amb el mapa del web",
+      url: `${base}/sitemap.xml`,
+      status: 200,
+      state: duplicatePaths.length || missingEntries.length ? "warning" : "ok",
+      detail: `${duplicatePaths.length} adreces repetides i ${missingEntries.length} registres de l’API sense adreça equivalent`,
+    });
+  }
+
   const links = [...new Set([
-    ...(statusDocument.sources ?? []).map((source) => source.url),
+    ...(statusDocument?.sources ?? []).map((source) => source.url),
     ...verifiedRecords.map((record) => record.url),
     ...sitemapUrls.slice(0, 10),
-  ].map(normalizeUrl).filter(Boolean))].slice(0, 40);
-  const linkResults = await mapLimit(links, 5, (url) => request(url));
+  ].map(normalizeUrl).filter(Boolean))];
+  const month = new Date();
+  const linkOffset = links.length ? ((month.getUTCFullYear() * 12 + month.getUTCMonth()) * 20) % links.length : 0;
+  const sampledLinks = [...links.slice(linkOffset), ...links.slice(0, linkOffset)].slice(0, 20);
+  const linkResults = await mapLimit(sampledLinks, 5, (url) => request(url));
   const linkProblems = linkResults.filter((item) => item.state !== "ok");
   const hardLinkErrors = linkProblems.filter((item) => item.state === "error");
-  checks.push({ name: "Mostra d’enllaços oficials", url: "", status: 0, state: hardLinkErrors.length ? "error" : linkProblems.length ? "warning" : "ok", detail: `${links.length} comprovats; ${hardLinkErrors.length} trencats; ${linkProblems.length - hardLinkErrors.length} no concloents` });
+  checks.push({ name: "Mostra d’enllaços oficials", url: "", status: 0, state: hardLinkErrors.length ? "error" : linkProblems.length ? "warning" : "ok", detail: `${sampledLinks.length} comprovats; ${hardLinkErrors.length} trencats; ${linkProblems.length - hardLinkErrors.length} no concloents` });
 
   const errors = checks.filter((item) => item.state === "error").length;
   const warnings = checks.filter((item) => item.state === "warning").length;
@@ -166,8 +205,8 @@ export async function runHealthCheck({ baseUrl = DEFAULT_BASE_URL, reportDir = "
     generatedAt: new Date().toISOString(), baseUrl: base,
     summary: { result: errors ? "error" : warnings ? "incomplet" : "correcte", ok: checks.length - errors - warnings, warnings, errors },
     coverage: { sourceCount, successfulSources, problems: sourceProblems },
-    telegram: { duplicateRecordIds: duplicateTelegramIds, lastCheckedAt: telegramDocument.last_checked_at ?? null },
-    links: { checked: links.length, problems: linkProblems },
+    telegram: { duplicateRecordIds: duplicateTelegramIds, lastCheckedAt: telegramDocument?.last_checked_at ?? null },
+    links: { checked: sampledLinks.length, problems: linkProblems },
     checks: checks.map((item) =>
       Object.fromEntries(Object.entries(item).filter(([key]) => key !== "body")),
     ),

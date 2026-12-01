@@ -1,16 +1,21 @@
-name: Pradell360 · control setmanal de salut
+name: Pradell360 · Auditoria mensual
 
 on:
   schedule:
-    - cron: "30 8 * * 1"
+    - cron: "11 8 6 * *"
       timezone: "Europe/Madrid"
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/health-check.mjs'
+      - '.github/workflows/salut-setmanal.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: "pradell360-salut-setmanal"
+  group: "pradell360-auditoria-mensual"
   cancel-in-progress: true
 
 jobs:

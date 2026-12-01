@@ -1,6 +1,10 @@
 name: Repara un avís de Telegram
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/repara-telegram.yml'
   workflow_dispatch:
     inputs:
       message_id:
@@ -30,7 +34,9 @@ jobs:
       - name: Repara el missatge existent
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_MESSAGE_ID: ${{ inputs.message_id || '82' }}
+          PRADATA_RECORD_ID: ${{ inputs.record_id || 'piscina-licitacio-deserta-2026' }}
         run: >-
           python scripts/repair_telegram_message.py
-          --message-id "${{ inputs.message_id }}"
-          --record-id "${{ inputs.record_id }}"
+          --message-id "$TELEGRAM_MESSAGE_ID"
+          --record-id "$PRADATA_RECORD_ID"

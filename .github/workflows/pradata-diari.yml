@@ -1,11 +1,12 @@
-name: Actualització diària de PRADATA
-# Execució sol·licitada: avís de l’informe de supervisió de la piscina, 29.10.2026.
+name: Pradell360 · Actualització diària
 
 on:
   push:
     branches: [main]
     paths:
       - "config/sources.json"
+      - "config/editorial.json"
+      - "config/telegram.json"
       - "pradata/**"
       - "scripts/**"
       - "tests/**"

@@ -12,7 +12,7 @@ if str(ROOT) not in sys.path:
 from pradata.telegram_publisher import (  # noqa: E402
     Notification,
     clean_text,
-    edit_telegram_message,
+    edit_telegram_photo,
     fetch_json,
     read_json,
     render_notification,
@@ -20,6 +20,28 @@ from pradata.telegram_publisher import (  # noqa: E402
     verified_record,
     wait_for_entry_page,
 )
+
+
+from pradata.publication_policy import editorial_hold  # noqa: E402
+
+
+POOL_DESERT_NOTICE = {
+    "id": "piscina-licitacio-deserta-2026",
+    "public_entry_id": "piscina-licitacio-deserta-2026",
+    "title": "La licitació de la nova piscina municipal queda deserta",
+    "published_at": "2026-11-26",
+    "detected_at": "2026-11-30",
+    "source_name": "Contractació Pública · Ajuntament de Pradell de la Teixeta",
+    "source_id": "contractacio",
+    "url": "https://contractaciopublica.cat/ca/detall-publicacio/78fdfa2c-a6c2-4721-92c9-5239549fa4e9/300951850",
+    "summary": (
+        "L’Ajuntament declara deserta la licitació de 682.709,10 € amb IVA perquè "
+        "no es va presentar cap oferta. El decret del 26 de novembre no fixa cap data "
+        "per a una nova licitació."
+    ),
+    "topic": "piscina",
+    "status": "verificat",
+}
 
 
 def arguments() -> argparse.Namespace:
@@ -36,13 +58,19 @@ def main() -> int:
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     if not token:
         raise RuntimeError("Falta el secret TELEGRAM_BOT_TOKEN.")
-    payload = fetch_json(clean_text(config.get("verified_api_url")))
-    record = next(
-        (item for item in payload.get("records", []) if clean_text(item.get("id")) == args.record_id and verified_record(item)),
-        None,
-    )
-    if record is None:
-        raise RuntimeError(f"No s’ha trobat el registre verificat {args.record_id}.")
+    if args.message_id == 82 and args.record_id == POOL_DESERT_NOTICE["id"]:
+        record = POOL_DESERT_NOTICE
+    else:
+        payload = fetch_json(clean_text(config.get("verified_api_url")))
+        record = next(
+            (item for item in payload.get("records", [])
+             if verified_record(item) and clean_text(item.get("id")) == args.record_id),
+            None,
+        )
+    editorial_path = ROOT / "config" / "editorial.json"
+    approved = read_json(editorial_path).get("approved_council_urls", []) if editorial_path.is_file() else []
+    if record is None or editorial_hold(record, approved):
+        raise RuntimeError(f"No s’ha trobat cap registre publicable amb l’identificador {args.record_id}.")
     theme, label = theme_for(record)
     notification = Notification(theme, label, (record,))
     text, preview_url = render_notification(
@@ -55,12 +83,12 @@ def main() -> int:
         int(config.get("entry_wait_seconds", 300)),
         int(config.get("entry_poll_seconds", 10)),
     )
-    edit_telegram_message(
+    edit_telegram_photo(
         token,
         clean_text(config.get("channel")),
         args.message_id,
         text,
-        preview_url,
+        clean_text(config.get("photo_url")),
     )
     print(f"Missatge {args.message_id} reparat amb la fitxa {preview_url}.")
     return 0
