@@ -8,18 +8,14 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import unicodedata
-from dataclasses import dataclass
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from textwrap import shorten
 from typing import Any, Callable, Iterable
 
 from pradata.publication_policy import editorial_hold
 
 
-MAX_TELEGRAM_TEXT = 4096
-SAFE_TELEGRAM_TEXT = 3900
 MAX_TELEGRAM_CAPTION = 1024
 PRIORITY_ORDER = {
     "critica": 0,
@@ -52,13 +48,6 @@ THEMES: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("fiscalitat", "Fiscalitat municipal", (r"impost", r"fiscal", r"padr[oó]")),
     ("personal", "Personal i ocupació", (r"ocupaci[oó]", r"personal", r"convocat[oò]ria", r"pla[cç]a")),
 )
-
-
-@dataclass(frozen=True)
-class Notification:
-    key: str
-    label: str
-    records: tuple[dict[str, Any], ...]
 
 
 def clean_text(value: Any) -> str:
@@ -208,42 +197,6 @@ def theme_for(record: dict[str, Any]) -> tuple[str, str]:
     return f"record:{clean_text(record['id'])}", TOPIC_LABELS.get(topic, "Informació pública")
 
 
-def plan_notifications(records: list[dict[str, Any]], max_messages: int) -> list[Notification]:
-    if max_messages < 1:
-        raise ValueError("El límit de missatges ha de ser com a mínim 1.")
-
-    grouped: dict[str, tuple[str, list[dict[str, Any]]]] = {}
-    for record in records:
-        key, label = theme_for(record)
-        if key not in grouped:
-            grouped[key] = (label, [])
-        grouped[key][1].append(record)
-
-    notifications = [
-        Notification(key=key, label=label, records=tuple(items))
-        for key, (label, items) in grouped.items()
-    ]
-    notifications.sort(
-        key=lambda item: (
-            min(PRIORITY_ORDER.get(clean_text(record.get("priority")), 9) for record in item.records),
-            min(clean_text(record.get("detected_at")) for record in item.records),
-            item.key,
-        )
-    )
-
-    if len(notifications) <= max_messages:
-        return notifications
-    if max_messages == 1:
-        merged = tuple(record for notification in notifications for record in notification.records)
-        return [Notification("digest", "Resum de novetats verificades", merged)]
-
-    leading = notifications[: max_messages - 1]
-    remaining = tuple(
-        record for notification in notifications[max_messages - 1 :] for record in notification.records
-    )
-    return [*leading, Notification("digest", "Altres novetats verificades", remaining)]
-
-
 def entry_url(record: dict[str, Any], base_url: str) -> str:
     entry_id = clean_text(record.get("public_entry_id")) or f"pradata-{clean_text(record['id'])}"
     entry_id = urllib.parse.quote(entry_id, safe="-._~")
@@ -267,61 +220,39 @@ def record_dates(record: dict[str, Any]) -> str:
     return f"Publicada: {published} · Detectada: {detected}"
 
 
-def append_subscription(message: str, channel_url: str) -> str:
-    call_to_action = (
-        "\n\n📲 Rep totes les novetats al canal de Telegram:\n"
-        f"{channel_url}"
+def caption_length(text: str) -> int:
+    return len(text.encode("utf-16-le")) // 2
+
+
+def shorten_caption_field(text: str, limit: int) -> str:
+    if caption_length(text) <= limit:
+        return text
+    prefix = text.encode("utf-16-le")[: (limit - 1) * 2].decode("utf-16-le", errors="ignore")
+    if text[len(prefix):] and not text[len(prefix):].startswith(" "):
+        prefix = prefix.rpartition(" ")[0] or prefix
+    return prefix.rstrip() + "…"
+
+
+def render_notification(record: dict[str, Any], base_url: str, channel_url: str) -> tuple[str, str]:
+    url = entry_url(record, base_url)
+    title = shorten_caption_field(clean_text(record["title"]), 200)
+    source = shorten_caption_field(clean_text(record["source_name"]), 120)
+    recovery = "\nRecuperada en la revisió retrospectiva de 7 dies." if record.get("recovered") else ""
+    heading = (
+        "🟢 Nova publicació verificada\n\n"
+        f"{title}\n\n"
+        f"{record_dates(record)}\n"
+        f"Font: {source}{recovery}\n\n"
     )
-    available = SAFE_TELEGRAM_TEXT - len(call_to_action)
-    if len(message) > available:
-        message = message[: max(0, available - 1)].rstrip() + "…"
-    return message.rstrip() + call_to_action
-
-
-def render_notification(notification: Notification, base_url: str, channel_url: str) -> tuple[str, str]:
-    records = list(notification.records)
-    first_url = entry_url(records[0], base_url)
-
-    if len(records) == 1:
-        record = records[0]
-        recovery = "\nRecuperada en la revisió retrospectiva de 7 dies." if record.get("recovered") else ""
-        title = shorten(clean_text(record["title"]), width=200, placeholder="…")
-        source = shorten(clean_text(record["source_name"]), width=120, placeholder="…")
-        heading = (
-            "🟢 Nova publicació verificada\n\n"
-            f"{title}\n\n"
-            f"{record_dates(record)}\n"
-            f"Font: {source}{recovery}\n\n"
-        )
-        link = f"\n\n👉 Veure la publicació a Pradell360:\n{first_url}"
-        budget = MAX_TELEGRAM_CAPTION - len(append_subscription(heading + link, channel_url))
-        summary = shorten(
-            clean_text(record.get("summary")) or "Consulta la fitxa per veure'n el detall.",
-            width=max(1, budget),
-            placeholder="…",
-        )
-        return append_subscription(heading + summary + link, channel_url), first_url
-
-    lines = [f"🟢 {len(records)} noves publicacions verificades · {notification.label}", ""]
-    visible = records[:8]
-    for index, record in enumerate(visible, start=1):
-        lines.extend(
-            [
-                f"{index}. {shorten(clean_text(record['title']), width=210, placeholder='…')}",
-                f"{record_dates(record)} · {clean_text(record['source_name'])}",
-                entry_url(record, base_url),
-                "",
-            ]
-        )
-    if len(records) > len(visible):
-        lines.extend(
-            [
-                f"I {len(records) - len(visible)} publicacions verificades més.",
-                f"Consulta-les a {base_url.rstrip('/')}/#arxiu",
-            ]
-        )
-    message = "\n".join(lines).strip()
-    return append_subscription(message, channel_url), first_url
+    footer = (
+        f"\n\n👉 Veure la publicació a Pradell360:\n{url}"
+        f"\n\n📲 Rep totes les novetats al canal de Telegram:\n{channel_url}"
+    )
+    budget = MAX_TELEGRAM_CAPTION - caption_length(heading + footer)
+    if budget < 1:
+        raise ValueError("Els enllaços i les dades del registre superen la mida del peu de foto de Telegram.")
+    summary = clean_text(record.get("summary")) or "Consulta la fitxa per veure'n el detall."
+    return heading + shorten_caption_field(summary, budget) + footer, url
 
 
 def fetch_json(url: str, timeout: int = 30) -> dict[str, Any]:
@@ -432,57 +363,10 @@ def wait_for_entry_page(url: str, wait_seconds: int, poll_seconds: int) -> None:
         time.sleep(max(1, poll_seconds))
 
 
-def send_telegram_message(token: str, channel: str, text: str, preview_url: str) -> int:
-    endpoint = f"https://api.telegram.org/bot{token}/sendMessage"
-    body = json.dumps(
-        {
-            "chat_id": channel,
-            "text": text,
-            "link_preview_options": {
-                "is_disabled": False,
-                "url": preview_url,
-                "prefer_large_media": True,
-                "show_above_text": True,
-            },
-        },
-        ensure_ascii=False,
-    ).encode("utf-8")
-    request = urllib.request.Request(
-        endpoint,
-        data=body,
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            payload = json.load(response)
-    except urllib.error.HTTPError as error:
-        description = ""
-        try:
-            description = clean_text(json.loads(error.read().decode("utf-8")).get("description"))
-        except (UnicodeDecodeError, json.JSONDecodeError):
-            pass
-        raise RuntimeError(f"Telegram ha respost HTTP {error.code}: {description or 'error no detallat'}") from None
-    except urllib.error.URLError as error:
-        raise RuntimeError(f"No s'ha pogut contactar amb Telegram: {clean_text(error.reason)}") from None
-
-    if not payload.get("ok") or not isinstance(payload.get("result"), dict):
-        raise RuntimeError("Telegram no ha confirmat l'enviament.")
-    message_id = payload["result"].get("message_id")
-    if not isinstance(message_id, int):
-        raise RuntimeError("Telegram no ha retornat l'identificador del missatge.")
-    return message_id
-
-
 def telegram_photo_caption(text: str) -> str:
-    """Fit a notification into Telegram's photo-caption limit."""
-    if len(text) <= MAX_TELEGRAM_CAPTION:
-        return text
-    marker = "\n\n📲 Rep totes les novetats al canal de Telegram:"
-    head, separator, tail = text.partition(marker)
-    preserved_tail = f"{separator}{tail}" if separator else ""
-    available = MAX_TELEGRAM_CAPTION - len(preserved_tail)
-    return head[: max(1, available - 1)].rstrip() + "…" + preserved_tail
+    if caption_length(text) > MAX_TELEGRAM_CAPTION:
+        raise ValueError("El peu de foto de Telegram supera el límit de 1024 caràcters.")
+    return text
 
 
 def fetch_telegram_photo(photo_url: str) -> tuple[bytes, str, str]:
@@ -505,7 +389,7 @@ def send_telegram_photo(
     text: str,
     photo_url: str,
 ) -> int:
-    """Upload a real photo so the post never depends on a link preview."""
+    caption = telegram_photo_caption(text)
     photo, content_type, filename = fetch_telegram_photo(photo_url)
     boundary = f"----PRADATA{int(time.time() * 1000)}"
     parts: list[bytes] = []
@@ -521,7 +405,8 @@ def send_telegram_photo(
         )
 
     field("chat_id", channel)
-    field("caption", telegram_photo_caption(text))
+    field("caption", caption)
+    field("show_caption_above_media", "false")
     parts.extend(
         [
             f"--{boundary}\r\n".encode(),
@@ -552,9 +437,10 @@ def send_telegram_photo(
         raise RuntimeError(
             f"Telegram ha respost HTTP {error.code}: {description or 'error no detallat'}"
         ) from None
-    if not payload.get("ok") or not isinstance(payload.get("result"), dict):
+    result = payload.get("result")
+    if not payload.get("ok") or not isinstance(result, dict) or not result.get("photo"):
         raise RuntimeError("Telegram no ha confirmat l'enviament de la foto.")
-    message_id = payload["result"].get("message_id")
+    message_id = result.get("message_id")
     if not isinstance(message_id, int):
         raise RuntimeError("Telegram no ha retornat l'identificador del missatge amb foto.")
     return message_id
@@ -636,11 +522,7 @@ def publish_payload(
         payload, state, forced_record_ids, config.get("approved_council_urls", [])
     )
     limit = max(1, int(config.get("max_messages_per_run", 3)))
-    notifications = [
-        Notification(key, label, (record,))
-        for record in candidates[:limit]
-        for key, label in [theme_for(record)]
-    ]
+    notifications = candidates[:limit]
     base_url = clean_text(config.get("pradell360_base_url"))
     channel = clean_text(config.get("channel"))
     channel_url = clean_text(config.get("channel_url"))
@@ -663,7 +545,7 @@ def publish_payload(
         "deferred": [],
     }
     if dry_run:
-        result["messages"] = [render_notification(item, base_url, channel_url)[0] for item in notifications]
+        result["messages"] = [render_notification(record, base_url, channel_url)[0] for record in notifications]
         return result
 
     acknowledged = {clean_text(item) for item in state.get("acknowledged_ids", []) if clean_text(item)}
@@ -684,10 +566,9 @@ def publish_payload(
         sent_log = []
         state["sent"] = sent_log
 
-    for notification in notifications:
-        text, preview_url = render_notification(notification, base_url, channel_url)
+    for record in notifications:
+        text, preview_url = render_notification(record, base_url, channel_url)
         if verify_entry is not None:
-            record = notification.records[0]
             try:
                 verify_entry(preview_url)
             except RuntimeError:
@@ -697,17 +578,17 @@ def publish_payload(
                 continue
         message_id = send(channel, text, preview_url)
         sent_at = iso_now()
-        ids = [clean_text(record["id"]) for record in notification.records]
-        publication_keys = [publication_key(record) for record in notification.records]
-        acknowledged.update(ids)
-        acknowledged_publications.update(publication_keys)
+        record_id = clean_text(record["id"])
+        key = publication_key(record)
+        acknowledged.add(record_id)
+        acknowledged_publications.add(key)
         sent_log.append(
             {
                 "sent_at": sent_at,
                 "message_id": message_id,
-                "record_ids": ids,
-                "publication_keys": publication_keys,
-                "theme": notification.key,
+                "record_ids": [record_id],
+                "publication_keys": [key],
+                "theme": theme_for(record)[0],
             }
         )
         state["acknowledged_ids"] = sorted(acknowledged)

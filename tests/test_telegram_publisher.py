@@ -1,18 +1,20 @@
 from __future__ import annotations
 
+import io
 import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from pradata.telegram_publisher import (
+    caption_length,
     eligible_records,
     entry_page_ready,
     entry_url,
-    plan_notifications,
     publish_payload,
     render_notification,
-    telegram_photo_caption,
+    send_telegram_photo,
 )
 
 
@@ -75,12 +77,36 @@ CONFIG = {
 
 
 class TelegramPublisherTests(unittest.TestCase):
-    def test_photo_caption_preserves_subscription_link_within_limit(self) -> None:
-        text = "X" * 1400 + "\n\n📲 Rep totes les novetats al canal de Telegram:\nhttps://t.me/pradellteixeta"
-        caption = telegram_photo_caption(text)
+    def test_long_caption_keeps_the_two_links_and_source(self) -> None:
+        item = record("long", "Anunci municipal")
+        item["summary"] = "La publicació tracta una qüestió municipal 🔎. " * 120
+        caption, url = render_notification(item, CONFIG["pradell360_base_url"], CONFIG["channel_url"])
 
-        self.assertLessEqual(len(caption), 1024)
-        self.assertIn("https://t.me/pradellteixeta", caption)
+        self.assertLessEqual(caption_length(caption), 1024)
+        self.assertTrue(caption.startswith("🟢 Nova publicació verificada\n\nAnunci municipal"))
+        self.assertIn("Font: BOPT · Diputació de Tarragona", caption)
+        self.assertTrue(caption.endswith(
+            f"👉 Veure la publicació a Pradell360:\n{url}"
+            f"\n\n📲 Rep totes les novetats al canal de Telegram:\n{CONFIG['channel_url']}"
+        ))
+
+    def test_photo_upload_uses_the_rendered_caption_below_the_image(self) -> None:
+        item = record("photo", "Anunci municipal")
+        caption, _url = render_notification(item, CONFIG["pradell360_base_url"], CONFIG["channel_url"])
+        reply = io.BytesIO(b'{"ok": true, "result": {"message_id": 45, "photo": [{"file_id": "photo"}]}}')
+        with (
+            patch("pradata.telegram_publisher.fetch_telegram_photo", return_value=(b"image", "image/jpeg", "photo.jpg")),
+            patch("pradata.telegram_publisher.urllib.request.urlopen", return_value=reply) as request,
+        ):
+            message_id = send_telegram_photo("test-token", CONFIG["channel"], caption, "https://example.test/photo.jpg")
+
+        self.assertEqual(message_id, 45)
+
+        upload = request.call_args.args[0]
+        self.assertTrue(upload.full_url.endswith("/sendPhoto"))
+        self.assertIn(b'name="photo"; filename="photo.jpg"', upload.data)
+        self.assertIn(b'name="show_caption_above_media"\r\n\r\nfalse', upload.data)
+        self.assertIn(caption.encode("utf-8"), upload.data)
 
     def test_only_new_verified_records_after_activation_are_eligible(self) -> None:
         payload = {
@@ -167,37 +193,32 @@ class TelegramPublisherTests(unittest.TestCase):
         item["public_entry_id"] = "piscina-licitacio-deserta-2026"
         self.assertIn("/fitxa/piscina-licitacio-deserta-2026?", entry_url(item, "https://pradell360.cat"))
 
-    def test_tv3223_records_from_different_sources_are_grouped(self) -> None:
-        records = [
-            record("one", "Aprovació del projecte de la TV-3223"),
-            record(
-                "two",
-                "Relació de béns afectats per la carretera 3223",
-                source_name="DOGC · Generalitat de Catalunya",
-            ),
-        ]
+    def test_each_record_keeps_its_own_caption_and_overflow_is_not_marked_sent(self) -> None:
+        items = [record(str(index), f"Carretera TV-3223 · Anunci {index}") for index in range(5)]
+        with tempfile.TemporaryDirectory() as directory:
+            state_path = Path(directory) / "state.json"
+            state_path.write_text(json.dumps(state()), encoding="utf-8")
+            messages: list[str] = []
 
-        notifications = plan_notifications(records, 3)
+            def send(_channel: str, caption: str, _url: str) -> int:
+                messages.append(caption)
+                return 100 + len(messages)
 
-        self.assertEqual(len(notifications), 1)
-        self.assertEqual(notifications[0].key, "tv-3223")
-        self.assertEqual(len(notifications[0].records), 2)
+            result = publish_payload({"records": items}, CONFIG, state_path, send)
+            self.assertEqual(result["eligible"], 5)
+            self.assertEqual(result["sent"], 3)
+            saved = json.loads(state_path.read_text(encoding="utf-8"))
 
-    def test_message_limit_combines_the_overflow_into_a_digest(self) -> None:
-        records = [record(str(index), f"Publicació independent {index}") for index in range(5)]
-
-        notifications = plan_notifications(records, 3)
-
-        self.assertEqual(len(notifications), 3)
-        self.assertEqual(notifications[-1].key, "digest")
-        self.assertEqual(len(notifications[-1].records), 3)
+        self.assertEqual([item["record_ids"] for item in saved["sent"]], [["0"], ["1"], ["2"]])
+        self.assertEqual(saved["acknowledged_ids"], ["0", "1", "2"])
+        for index, caption in enumerate(messages):
+            self.assertIn(f"\n\nCarretera TV-3223 · Anunci {index}\n\n", caption)
+            self.assertEqual(caption.count("/fitxa/"), 1)
 
     def test_notifications_link_to_pradell360_not_the_official_source(self) -> None:
         item = record("bopt-123", "Nova publicació")
-        notification = plan_notifications([item], 3)[0]
-
         message, preview = render_notification(
-            notification,
+            item,
             "https://pradell360.cat",
             "https://t.me/pradellteixeta",
         )
@@ -274,21 +295,6 @@ class TelegramPublisherTests(unittest.TestCase):
             self.assertEqual(saved["acknowledged_ids"], ["b"])
             self.assertEqual(saved["deferred_record_ids"], ["a"])
             self.assertNotIn("last_success_at", saved)
-
-    def test_digest_also_contains_one_subscription_link(self) -> None:
-        notification = plan_notifications(
-            [record("one", "Publicació A"), record("two", "Publicació B")],
-            3,
-        )[0]
-
-        message, _preview = render_notification(
-            notification,
-            "https://pradell360.cat",
-            "https://t.me/pradellteixeta",
-        )
-
-        self.assertEqual(message.count("https://t.me/pradellteixeta"), 1)
-        self.assertLessEqual(len(message), 3900)
 
     def test_dry_run_does_not_change_state_or_send(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

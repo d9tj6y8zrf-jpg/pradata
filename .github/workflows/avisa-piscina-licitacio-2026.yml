@@ -1,9 +1,5 @@
 name: Avís de la licitació de la piscina 2026
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/avisa-piscina-licitacio-2026.yml"
   workflow_dispatch:
 permissions:
   contents: write
@@ -26,9 +22,12 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           python - <<'PY'
-          import json, os
+          import os
           from pathlib import Path
-          from pradata.telegram_publisher import read_json, write_json_atomic, send_telegram_photo, wait_for_entry_page, iso_now
+          from pradata.telegram_publisher import (
+              iso_now, read_json, render_notification, send_telegram_photo,
+              wait_for_entry_page, write_json_atomic,
+          )
           record_id = "piscina-licitacio-obres-2026"
           state_path = Path("data/telegram-state.json")
           state = read_json(state_path)
@@ -38,21 +37,25 @@ jobs:
               print("Avís ja enviat; no es repeteix.")
               raise SystemExit(0)
           config = read_json(Path("config/telegram.json"))
+          if not config.get("enabled"):
+              print("Telegram desactivat a config/telegram.json.")
+              raise SystemExit(0)
           assert config["channel"] == "@pradellteixeta"
-          url = "https://pradell360.cat/fitxa/piscina-licitacio-obres-2026"
+          record = {
+              "id": record_id,
+              "public_entry_id": record_id,
+              "title": "Licitació de les obres de la nova piscina municipal",
+              "published_at": "2026-11-04",
+              "detected_at": "2026-11-05",
+              "source_name": "Plataforma de Contractació Pública",
+              "summary": (
+                  "Pressupost de 682.709,10 € amb IVA. Les ofertes es poden presentar fins al "
+                  "24 de novembre a les 23.59 h. El termini d’execució és de nou mesos des de "
+                  "la comprovació del replanteig."
+              ),
+          }
+          text, url = render_notification(record, config["pradell360_base_url"], config["channel_url"])
           wait_for_entry_page(url, 180, 10)
-          text = (
-              "🟢 Nova publicació verificada\n\n"
-              "🏊 Licitació de les obres de la nova piscina municipal\n\n"
-              "Publicada el 4 de novembre de 2026.\n"
-              "💶 Pressupost: 682.709,10 € amb IVA.\n"
-              "📅 Ofertes fins al 24/11/2026 a les 23.59 h.\n"
-              "⏱ Execució: 9 mesos des de la comprovació del replanteig.\n\n"
-              "És la selecció de l’empresa constructora: encara no és l’adjudicació ni l’inici de les obres.\n\n"
-              "Font: Plataforma de Contractació Pública · plec oficial enllaçat a la fitxa.\n\n"
-              "👉 Detalls i fonts a Pradell360:\n" + url + "\n\n"
-              "📲 Segueix el canal: https://t.me/pradellteixeta"
-          )
           token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
           if not token:
               raise RuntimeError("Falta la credencial configurada de Telegram; no s’ha enviat res.")

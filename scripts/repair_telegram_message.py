@@ -10,13 +10,11 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from pradata.telegram_publisher import (  # noqa: E402
-    Notification,
     clean_text,
     edit_telegram_photo,
     fetch_json,
     read_json,
     render_notification,
-    theme_for,
     verified_record,
     wait_for_entry_page,
 )
@@ -71,10 +69,8 @@ def main() -> int:
     approved = read_json(editorial_path).get("approved_council_urls", []) if editorial_path.is_file() else []
     if record is None or editorial_hold(record, approved):
         raise RuntimeError(f"No s’ha trobat cap registre publicable amb l’identificador {args.record_id}.")
-    theme, label = theme_for(record)
-    notification = Notification(theme, label, (record,))
     text, preview_url = render_notification(
-        notification,
+        record,
         clean_text(config.get("pradell360_base_url")),
         clean_text(config.get("channel_url")),
     )
