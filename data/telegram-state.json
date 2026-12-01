@@ -2,7 +2,7 @@
   "version": 1,
   "activation_at": "2026-08-13T14:47:56+02:00",
   "bootstrap_source_updated_at": "2026-08-13T11:41:29+02:00",
-  "source_updated_at": "2026-11-26T17:57:37+01:00",
+  "source_updated_at": "2026-12-01T08:12:34+01:00",
   "acknowledged_ids": [
     "aoc-actes-ple-15efb474d3d0e9c5ee",
     "aoc-actes-ple-a63bc59ed0c7331354",
@@ -202,7 +202,7 @@
       "theme": "pressupost"
     }
   ],
-  "last_checked_at": "2026-11-26T17:00:09Z",
+  "last_checked_at": "2026-12-01T07:15:35Z",
   "last_success_at": "2026-11-26T17:00:09Z",
   "last_sent_at": "2026-11-11T14:30:00Z",
   "pages_url": "https://d9tj6y8zrf-jpg.github.io/pradata/",
