@@ -1,9 +1,31 @@
 {
   "meta": {
-    "updated_at": "2026-12-01T08:25:43+01:00",
-    "event_count": 329
+    "updated_at": "2026-12-01T19:12:52+01:00",
+    "event_count": 331
   },
   "events": [
+    {
+      "id": "event-573a67d19c19d415c2fb",
+      "detected_at": "2026-12-01T19:12:52+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-8a4c9b2136467f2842",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Ajuntament de Pradell de la Teixeta",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/darreres-actualitzacions?p_p_auth=kcR5FHBO&p_p_id=49&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&_49_struts_action=%2Fmy_sites%2Fview&_49_groupId=1890047&_49_privateLayout=false"
+    },
+    {
+      "id": "event-2805b6b6bfc2b6a9f334",
+      "detected_at": "2026-12-01T19:12:52+01:00",
+      "type": "source_changed",
+      "record_id": "",
+      "source_id": "idescat-municipi",
+      "source_name": "Idescat · dades oficials del municipi",
+      "title": "Canvi detectat a Idescat · dades oficials del municipi",
+      "description": "La pàgina oficial ha canviat. El canvi tècnic no prova, per si sol, que hi hagi una decisió administrativa nova.",
+      "url": "https://www.idescat.cat/codis/?c=431153&id=50&n=9"
+    },
     {
       "id": "event-3c5804c656bb13c1dcec",
       "detected_at": "2026-12-01T08:25:43+01:00",
