@@ -2,7 +2,7 @@
   "version": 1,
   "activation_at": "2026-08-13T14:47:56+02:00",
   "bootstrap_source_updated_at": "2026-08-13T11:41:29+02:00",
-  "source_updated_at": "2026-12-01T19:12:52+01:00",
+  "source_updated_at": "2026-12-01T19:37:52+01:00",
   "acknowledged_ids": [
     "aoc-actes-ple-15efb474d3d0e9c5ee",
     "aoc-actes-ple-a63bc59ed0c7331354",
@@ -42,6 +42,7 @@
     "piscina-licitacio-deserta-2026",
     "piscina-licitacio-obres-2026",
     "piscina-supervisio-2026",
+    "proposta-ajuts-retirada-amiant-pradell-2026",
     "seed-basses-2026-00988",
     "seed-piscina-2026-04133",
     "seed-ppif-2026-00819",
@@ -55,6 +56,7 @@
   "acknowledged_publication_keys": [
     "aoc-pressupostos-plantilles|2026-08-26|pressupost i plantilla per a l'any 2025|https://cido.diba.cat/normativa_local/18983785",
     "aoc-pressupostos-plantilles|2026-11-09|pressupost i plantilla per a l'any 2026|https://cido.diba.cat/normativa_local/20850757",
+    "arc|2026-11-25|l’agencia de residus proposa 4.000 € per a dos expedients de retirada d’amiant a pradell|https://residus.gencat.cat/web/.content/home/consultes_i_tramits_-_nou/subvencions/subv_atorgades/mixtes/ajuts_2026/resol_TER_1547_2026_proposta_prov.pdf",
     "bopt|2026-11-27|la retribucio anual del lloc de secretaria puja a 48.000,06 €|https://aplicacions.dipta.cat/bopt/web/anunci/366929/increment-del-complement-de-desti-i-especific-del-lloc-de-treball-de-secretaria-aprovacio-ajuntament-pradell-de-la-teixeta"
   ],
   "sent": [
@@ -234,12 +236,23 @@
         "bopt|2026-11-27|la retribucio anual del lloc de secretaria puja a 48.000,06 €|https://aplicacions.dipta.cat/bopt/web/anunci/366929/increment-del-complement-de-desti-i-especific-del-lloc-de-treball-de-secretaria-aprovacio-ajuntament-pradell-de-la-teixeta"
       ],
       "theme": "record:bopt-5e6d37145563f40e52"
+    },
+    {
+      "sent_at": "2026-12-01T18:40:20Z",
+      "message_id": 87,
+      "record_ids": [
+        "proposta-ajuts-retirada-amiant-pradell-2026"
+      ],
+      "publication_keys": [
+        "arc|2026-11-25|l’agencia de residus proposa 4.000 € per a dos expedients de retirada d’amiant a pradell|https://residus.gencat.cat/web/.content/home/consultes_i_tramits_-_nou/subvencions/subv_atorgades/mixtes/ajuts_2026/resol_TER_1547_2026_proposta_prov.pdf"
+      ],
+      "theme": "record:proposta-ajuts-retirada-amiant-pradell-2026"
     }
   ],
-  "last_checked_at": "2026-12-01T18:15:05Z",
-  "last_success_at": "2026-12-01T18:15:05Z",
-  "last_sent_at": "2026-12-01T18:15:05Z",
+  "last_checked_at": "2026-12-01T18:40:20Z",
+  "last_success_at": "2026-12-01T18:40:20Z",
+  "last_sent_at": "2026-12-01T18:40:20Z",
   "pages_url": "https://d9tj6y8zrf-jpg.github.io/pradata/",
-  "pages_verified_at": "2026-12-01T18:15:05Z",
+  "pages_verified_at": "2026-12-01T18:40:20Z",
   "deferred_record_ids": []
 }
