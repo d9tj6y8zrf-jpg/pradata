@@ -1,9 +1,20 @@
 {
   "meta": {
-    "updated_at": "2026-12-01T19:12:52+01:00",
-    "event_count": 331
+    "updated_at": "2026-12-01T19:37:52+01:00",
+    "event_count": 332
   },
   "events": [
+    {
+      "id": "event-4dbae64e39eb2fa8bbe8",
+      "detected_at": "2026-12-01T19:37:52+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-6e8cfbee1cc2e319aa",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Ajuntament de Pradell de la Teixeta",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/darreres-actualitzacions?p_p_auth=ODPKs7f9&p_p_id=49&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&_49_struts_action=%2Fmy_sites%2Fview&_49_groupId=1890047&_49_privateLayout=false"
+    },
     {
       "id": "event-573a67d19c19d415c2fb",
       "detected_at": "2026-12-01T19:12:52+01:00",
