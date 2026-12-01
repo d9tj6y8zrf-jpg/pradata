@@ -251,6 +251,29 @@ class TelegramPublisherTests(unittest.TestCase):
                 ],
             )
 
+    def test_unavailable_entry_stays_pending_and_ready_entry_can_be_sent(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            state_path = Path(directory) / "state.json"
+            state_path.write_text(json.dumps(state()), encoding="utf-8")
+
+            def verify(url: str) -> None:
+                if "pradata-a?" in url:
+                    raise RuntimeError("fitxa pendent")
+
+            result = publish_payload(
+                {"records": [record("a", "Entrada A"), record("b", "Entrada B")]},
+                CONFIG,
+                state_path,
+                lambda *_args: 101,
+                verify_entry=verify,
+                defer_unavailable=True,
+            )
+            self.assertEqual(result["deferred"], [{"id": "a"}])
+            self.assertEqual(result["sent"], 1)
+            saved = json.loads(state_path.read_text(encoding="utf-8"))
+            self.assertEqual(saved["acknowledged_ids"], ["b"])
+            self.assertNotIn("last_success_at", saved)
+
     def test_digest_also_contains_one_subscription_link(self) -> None:
         notification = plan_notifications(
             [record("one", "Publicació A"), record("two", "Publicació B")],

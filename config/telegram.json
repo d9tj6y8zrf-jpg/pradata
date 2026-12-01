@@ -10,8 +10,8 @@
     "aoc-actes-ple-15efb474d3d0e9c5ee",
     "aoc-actes-ple-a63bc59ed0c7331354"
   ],
-  "api_wait_seconds": 180,
+  "api_wait_seconds": 60,
   "api_poll_seconds": 10,
-  "entry_wait_seconds": 90,
+  "entry_wait_seconds": 45,
   "entry_poll_seconds": 10
 }

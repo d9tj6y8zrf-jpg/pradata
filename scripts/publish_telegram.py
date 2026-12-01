@@ -46,12 +46,18 @@ def main() -> int:
 
     expected = read_json(args.expected_data)
     expected_updated_at = clean_text(expected.get("meta", {}).get("updated_at"))
-    payload = wait_for_payload(
-        clean_text(config.get("verified_api_url")),
-        expected_updated_at,
-        int(config.get("api_wait_seconds", 180)),
-        int(config.get("api_poll_seconds", 10)),
-    )
+    try:
+        payload = wait_for_payload(
+            clean_text(config.get("verified_api_url")),
+            expected_updated_at,
+            int(config.get("api_wait_seconds", 60)),
+            int(config.get("api_poll_seconds", 10)),
+        )
+    except RuntimeError as error:
+        if not args.pages_url.strip():
+            raise
+        print(f"::warning::{error} Es consultaran els registres verificats de GitHub Pages.")
+        payload = expected
 
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     if not token and not args.dry_run:
@@ -81,6 +87,7 @@ def main() -> int:
         send,
         verify_entry=verify_entry if not args.dry_run else None,
         dry_run=args.dry_run,
+        defer_unavailable=True,
     )
     if not args.dry_run and args.pages_url.strip():
         state = read_json(args.state)
@@ -96,6 +103,8 @@ def main() -> int:
         f"{result['ignored_before_activation']} anteriors a l'activació ignorats, "
         f"{result['rejected']} registres descartats."
     )
+    for item in result.get("deferred", []):
+        print(f"::warning::Avís pendent: {item['id']}. La fitxa pública encara no s’ha pogut confirmar.")
     if args.dry_run and result.get("messages"):
         for index, message in enumerate(result["messages"], start=1):
             print(f"\n--- Simulació {index} ---\n{message}")

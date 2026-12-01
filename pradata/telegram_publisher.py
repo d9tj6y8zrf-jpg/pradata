@@ -624,6 +624,7 @@ def publish_payload(
     *,
     verify_entry: Callable[[str], None] | None = None,
     dry_run: bool = False,
+    defer_unavailable: bool = False,
 ) -> dict[str, Any]:
     state = read_json(state_path)
     forced_record_ids = {
@@ -659,6 +660,7 @@ def publish_payload(
         "rejected": rejected,
         "notifications": len(notifications),
         "sent": 0,
+        "deferred": [],
     }
     if dry_run:
         result["messages"] = [render_notification(item, base_url, channel_url)[0] for item in notifications]
@@ -685,8 +687,14 @@ def publish_payload(
     for notification in notifications:
         text, preview_url = render_notification(notification, base_url, channel_url)
         if verify_entry is not None:
-            for record in notification.records:
-                verify_entry(entry_url(record, base_url))
+            record = notification.records[0]
+            try:
+                verify_entry(preview_url)
+            except RuntimeError:
+                if not defer_unavailable:
+                    raise
+                result["deferred"].append({"id": clean_text(record["id"])})
+                continue
         message_id = send(channel, text, preview_url)
         sent_at = iso_now()
         ids = [clean_text(record["id"]) for record in notification.records]
@@ -712,7 +720,8 @@ def publish_payload(
     state["acknowledged_ids"] = sorted(acknowledged)
     state["acknowledged_publication_keys"] = sorted(acknowledged_publications)
     state["last_checked_at"] = iso_now()
-    state["last_success_at"] = state["last_checked_at"]
+    if not result["deferred"]:
+        state["last_success_at"] = state["last_checked_at"]
     state["source_updated_at"] = clean_text(payload.get("meta", {}).get("updated_at"))
     write_json_atomic(state_path, state)
     return result
