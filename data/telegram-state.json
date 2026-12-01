@@ -2,7 +2,7 @@
   "version": 1,
   "activation_at": "2026-08-13T14:47:56+02:00",
   "bootstrap_source_updated_at": "2026-08-13T11:41:29+02:00",
-  "source_updated_at": "2026-12-01T08:25:43+01:00",
+  "source_updated_at": "2026-12-01T19:12:52+01:00",
   "acknowledged_ids": [
     "aoc-actes-ple-15efb474d3d0e9c5ee",
     "aoc-actes-ple-a63bc59ed0c7331354",
@@ -10,11 +10,13 @@
     "aoc-pressupostos-plantilles-12867",
     "aoc-pressupostos-plantilles-12871",
     "aoc-pressupostos-plantilles-12887",
+    "aoc-pressupostos-plantilles-43a20ee85358c1a2e9",
     "bopt-141566f61c2ea5d2ec",
     "bopt-1e4a02f5489c744c75",
     "bopt-235e94d30cd1845d39",
     "bopt-2f2a70569ffe929bcb",
     "bopt-5a2ffafe57f582ab56",
+    "bopt-5e6d37145563f40e52",
     "bopt-625885be56caaf848a",
     "bopt-b52a725ad4970e7e42",
     "bopt-e2d93414fe432126ce",
@@ -52,7 +54,9 @@
     "web-municipal-a8f8aaa36645d0edff"
   ],
   "acknowledged_publication_keys": [
-    "aoc-pressupostos-plantilles|2026-11-09|pressupost i plantilla per a l'any 2026|https://cido.diba.cat/normativa_local/20850757"
+    "aoc-pressupostos-plantilles|2026-08-26|pressupost i plantilla per a l'any 2025|https://cido.diba.cat/normativa_local/18983785",
+    "aoc-pressupostos-plantilles|2026-11-09|pressupost i plantilla per a l'any 2026|https://cido.diba.cat/normativa_local/20850757",
+    "bopt|2026-11-27|la retribucio anual del lloc de secretaria puja a 48.000,06 €|https://aplicacions.dipta.cat/bopt/web/anunci/366929/increment-del-complement-de-desti-i-especific-del-lloc-de-treball-de-secretaria-aprovacio-ajuntament-pradell-de-la-teixeta"
   ],
   "sent": [
     {
@@ -200,14 +204,34 @@
         "aoc-pressupostos-plantilles-12871"
       ],
       "theme": "pressupost"
+    },
+    {
+      "sent_at": "2026-12-01T18:14:59Z",
+      "message_id": 85,
+      "record_ids": [
+        "aoc-pressupostos-plantilles-43a20ee85358c1a2e9"
+      ],
+      "publication_keys": [
+        "aoc-pressupostos-plantilles|2026-08-26|pressupost i plantilla per a l'any 2025|https://cido.diba.cat/normativa_local/18983785"
+      ],
+      "theme": "pressupost"
+    },
+    {
+      "sent_at": "2026-12-01T18:15:05Z",
+      "message_id": 86,
+      "record_ids": [
+        "bopt-5e6d37145563f40e52"
+      ],
+      "publication_keys": [
+        "bopt|2026-11-27|la retribucio anual del lloc de secretaria puja a 48.000,06 €|https://aplicacions.dipta.cat/bopt/web/anunci/366929/increment-del-complement-de-desti-i-especific-del-lloc-de-treball-de-secretaria-aprovacio-ajuntament-pradell-de-la-teixeta"
+      ],
+      "theme": "record:bopt-5e6d37145563f40e52"
     }
   ],
-  "last_checked_at": "2026-12-01T07:29:05Z",
-  "last_success_at": "2026-11-26T17:00:09Z",
-  "last_sent_at": "2026-11-11T14:30:00Z",
+  "last_checked_at": "2026-12-01T18:15:05Z",
+  "last_success_at": "2026-12-01T18:15:05Z",
+  "last_sent_at": "2026-12-01T18:15:05Z",
   "pages_url": "https://d9tj6y8zrf-jpg.github.io/pradata/",
-  "pages_verified_at": "2026-11-26T17:00:09Z",
-  "deferred_record_ids": [
-    "bopt-5e6d37145563f40e52"
-  ]
+  "pages_verified_at": "2026-12-01T18:15:05Z",
+  "deferred_record_ids": []
 }
