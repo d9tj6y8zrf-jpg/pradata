@@ -179,14 +179,13 @@ pendent o sense data de publicació verificada no es pot enviar.
 
 Proteccions incorporades:
 
-- l'historial existent abans de l'activació queda registrat com a ja vist i no
-  es publica retrospectivament;
+- els avisos es limiten a publicacions oficials dels darrers 14 dies, segons la
+  data de publicació original i el calendari d’Europa/Madrid;
 - cada identificador només es publica una vegada;
-- les publicacions sobre un mateix tema, com la TV-3223, s'agrupen;
-- hi ha un màxim de tres missatges per execució i l'excés es converteix en un
-  resum;
-- cada avís mostra la data real de publicació i la data de detecció;
-- els enllaços porten a la fitxa de Pradell360, no directament a la font final;
+- cada publicació té un avís amb la foto adjunta a sobre del text;
+- el límit d’enviaments per execució es configura a `config/telegram.json`;
+- cada avís mostra la data de publicació, la data de detecció, la font i un resum;
+- els enllaços porten a la fitxa de Pradell360 i al canal de Telegram;
 - el testimoni del bot no es desa mai al repositori ni als logs.
 
 ### Configuració segura del bot
@@ -206,9 +205,10 @@ publicació de Pradell360 continuaran funcionant.
 
 ### Com verificar-ho
 
-- a **Actions**, els tres treballs `Consulta les fonts i prepara la web`,
-  `Publica a GitHub Pages` i `Avisa al canal de Telegram` han d'acabar en verd;
-- el log de Telegram indica quants registres verificats, elegibles, agrupats i
+- a **Actions**, els treballs `Consulta les fonts i prepara la web`,
+  `Publica a GitHub Pages`, `Confirma que Pages ja serveix les dades actuals` i
+  `Avisa al canal de Telegram` han d’acabar en verd;
+- el log de Telegram indica quants registres verificats, elegibles, preparats i
   enviats hi ha, sense mostrar el testimoni;
 - una passada sense novetats ha d'indicar `0 novetats elegibles` i no ha
   d'afegir cap missatge al canal;
@@ -218,16 +218,9 @@ publicació de Pradell360 continuaran funcionant.
 
 Abans d’enviar cada avís, el publicador exigeix que la fitxa corresponent de
 Pradell360 respongui HTTP 200, tingui la seva adreça canònica i publiqui una
-imatge social. El missatge, la previsualització i els enllaços compartits
-apunten sempre a Pradell360; la font oficial es consulta des de dins de la
-fitxa. Si la fitxa encara no està disponible, Telegram no publica res i
-l’execució queda marcada com a fallida per poder-la revisar sense difondre un
-enllaç incorrecte.
-
-Els avisos utilitzen una variant interna de la fitxa amb
-`utm_source=telegram` i una versió `preview` renovable. Això manté el recorregut dins de
-Pradell360 i evita que Telegram reutilitzi una previsualització antiga sense
-imatge. La web reflecteix aquesta variant a `og:url` i manté la canònica neta.
+imatge social. Si la fitxa encara no està disponible, l’avís queda pendent per
+a la propera execució. La foto s’adjunta des de la URL configurada i la font
+oficial es consulta a la fitxa de Pradell360.
 
 El Bot API de Telegram, els executors estàndard d'un repositori públic i aquest
 publicador amb biblioteca estàndard de Python no requereixen cap servei de

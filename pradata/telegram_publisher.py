@@ -8,15 +8,17 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import unicodedata
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Callable, Iterable
+from zoneinfo import ZoneInfo
 
 from pradata.publication_policy import editorial_hold
 
 
 MAX_TELEGRAM_CAPTION = 1024
+MAX_PUBLICATION_AGE_DAYS = 14
 PRIORITY_ORDER = {
     "critica": 0,
     "alta": 1,
@@ -119,6 +121,17 @@ def publication_key(record: dict[str, Any]) -> str:
     return "|".join((source_id, published, title, url))
 
 
+def notification_date() -> date:
+    return datetime.now(ZoneInfo("Europe/Madrid")).date()
+
+
+def recent_publication(record: dict[str, Any], today: date) -> bool:
+    published_at = parse_datetime(record.get("published_at") or record.get("date"))
+    if published_at is None:
+        return False
+    return 0 <= (today - published_at.date()).days <= MAX_PUBLICATION_AGE_DAYS
+
+
 def eligible_records(
     payload: dict[str, Any],
     state: dict[str, Any],
@@ -152,6 +165,7 @@ def eligible_records(
         raise ValueError("La resposta verificada no conté una llista de registres.")
 
     forced_record_ids = forced_record_ids or set()
+    today = notification_date()
     for record in records:
         # Les actes històriques recuperades s'incorporen a l'arxiu, sense avís.
         if (
@@ -165,6 +179,8 @@ def eligible_records(
             continue
         record_id = clean_text(record["id"])
         if record_id in already_published or publication_key(record) in acknowledged_publications:
+            continue
+        if not recent_publication(record, today):
             continue
         detected_at = parse_datetime(record.get("detected_at"))
         if detected_at is None:

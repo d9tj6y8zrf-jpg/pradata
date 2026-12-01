@@ -25,8 +25,8 @@ jobs:
           import os
           from pathlib import Path
           from pradata.telegram_publisher import (
-              iso_now, read_json, render_notification, send_telegram_photo,
-              wait_for_entry_page, write_json_atomic,
+              iso_now, notification_date, read_json, recent_publication, render_notification,
+              send_telegram_photo, wait_for_entry_page, write_json_atomic,
           )
           record_id = "piscina-licitacio-obres-2026"
           state_path = Path("data/telegram-state.json")
@@ -54,6 +54,9 @@ jobs:
                   "la comprovació del replanteig."
               ),
           }
+          if not recent_publication(record, notification_date()):
+              print("La publicació té més de dues setmanes i es conserva a l’arxiu.")
+              raise SystemExit(0)
           text, url = render_notification(record, config["pradell360_base_url"], config["channel_url"])
           wait_for_entry_page(url, 180, 10)
           token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()

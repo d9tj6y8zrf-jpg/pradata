@@ -42,7 +42,6 @@
     "piscina-licitacio-deserta-2026",
     "piscina-licitacio-obres-2026",
     "piscina-supervisio-2026",
-    "proposta-ajuts-retirada-amiant-pradell-2026",
     "seed-basses-2026-00988",
     "seed-piscina-2026-04133",
     "seed-ppif-2026-00819",
@@ -204,6 +203,15 @@
         "aoc-pressupostos-plantilles-12871"
       ],
       "theme": "pressupost"
+    },
+    {
+      "sent_at": "2026-11-30T19:49:50Z",
+      "message_id": 82,
+      "record_ids": [
+        "piscina-licitacio-deserta-2026"
+      ],
+      "theme": "piscina",
+      "reason": "Avís manual comprovat al canal públic"
     },
     {
       "sent_at": "2026-12-01T18:14:59Z",

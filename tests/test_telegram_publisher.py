@@ -4,6 +4,7 @@ import io
 import json
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 
@@ -77,6 +78,24 @@ CONFIG = {
 
 
 class TelegramPublisherTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.enterContext(patch("pradata.telegram_publisher.notification_date", return_value=date(2026, 8, 14)))
+
+    def test_only_publications_from_the_last_two_weeks_are_eligible(self) -> None:
+        payload = {
+            "records": [
+                record("expired", "Arxiu", published_at="2026-11-16", detected_at="2026-12-01"),
+                record("boundary", "Anunci de fa dues setmanes", published_at="2026-11-17", detected_at="2026-11-17"),
+                record("today", "Anunci d'avui", published_at="2026-12-01", detected_at="2026-12-01"),
+                record("future", "Anunci amb data futura", published_at="2026-12-02", detected_at="2026-12-01"),
+            ]
+        }
+        queued = {**state(), "deferred_record_ids": ["expired"]}
+        with patch("pradata.telegram_publisher.notification_date", return_value=date(2026, 12, 1)):
+            candidates, _, _ = eligible_records(payload, queued, forced_record_ids={"expired"})
+
+        self.assertEqual([item["id"] for item in candidates], ["boundary", "today"])
+
     def test_long_caption_keeps_the_two_links_and_source(self) -> None:
         item = record("long", "Anunci municipal")
         item["summary"] = "La publicació tracta una qüestió municipal 🔎. " * 120

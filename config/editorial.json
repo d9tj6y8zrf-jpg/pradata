@@ -19,6 +19,42 @@
       "priority": "alta",
       "status": "verificat",
       "verification_method": "manual_document_review"
+    },
+    {
+      "id": "proposta-ajuts-retirada-amiant-pradell-2026",
+      "public_entry_id": "proposta-ajuts-retirada-amiant-pradell-2026",
+      "source_id": "arc",
+      "source_name": "Agència de Residus de Catalunya",
+      "source_url": "https://residus.gencat.cat/",
+      "url": "https://residus.gencat.cat/web/.content/home/consultes_i_tramits_-_nou/subvencions/subv_atorgades/mixtes/ajuts_2026/resol_TER_1547_2026_proposta_prov.pdf",
+      "title": "L’Agència de Residus proposa 4.000 € per a dos expedients de retirada d’amiant a Pradell",
+      "date": "2026-11-25",
+      "published_at": "2026-11-25",
+      "detected_at": "2026-11-30",
+      "registry": "TER/1547/2026 · proposta provisional",
+      "summary": "La proposta provisional inclou dos expedients de 2.000 € cadascun a Pradell. Un tercer expedient, de 2.000 €, queda pendent d’esmena. Els imports encara estan pendents de resolució definitiva.",
+      "topic": "subvencions",
+      "priority": "alta",
+      "status": "verificat",
+      "verification_method": "manual_document_review"
+    },
+    {
+      "id": "piscina-licitacio-deserta-2026",
+      "public_entry_id": "piscina-licitacio-deserta-2026",
+      "source_id": "contractacio",
+      "source_name": "Contractació Pública · Ajuntament de Pradell de la Teixeta",
+      "source_url": "https://contractaciopublica.cat/ca/perfils-contractant/detall/29706590",
+      "url": "https://contractaciopublica.cat/ca/detall-publicacio/78fdfa2c-a6c2-4721-92c9-5239549fa4e9/300951850",
+      "title": "La licitació de la nova piscina municipal queda deserta",
+      "date": "2026-11-26",
+      "published_at": "2026-11-26",
+      "detected_at": "2026-11-30",
+      "registry": "4311530008-2026-0000465 · declaració de desert",
+      "summary": "No es va presentar cap oferta per al contracte de 682.709,10 € amb IVA. El decret del 26 de novembre declara deserta la licitació i no fixa cap data per a una nova convocatòria.",
+      "topic": "contractacio",
+      "priority": "alta",
+      "status": "verificat",
+      "verification_method": "manual_document_review"
     }
   ]
 }
