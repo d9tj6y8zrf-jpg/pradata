@@ -18,7 +18,7 @@ from pradata.publication_policy import editorial_hold
 
 
 MAX_TELEGRAM_CAPTION = 1024
-MAX_PUBLICATION_AGE_DAYS = 14
+PUBLICATION_WINDOW_DAYS = 10
 PRIORITY_ORDER = {
     "critica": 0,
     "alta": 1,
@@ -129,7 +129,7 @@ def recent_publication(record: dict[str, Any], today: date) -> bool:
     published_at = parse_datetime(record.get("published_at") or record.get("date"))
     if published_at is None:
         return False
-    return 0 <= (today - published_at.date()).days <= MAX_PUBLICATION_AGE_DAYS
+    return 0 <= (today - published_at.date()).days < PUBLICATION_WINDOW_DAYS
 
 
 def eligible_records(
