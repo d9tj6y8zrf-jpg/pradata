@@ -179,7 +179,7 @@ pendent o sense data de publicació verificada no es pot enviar.
 
 Proteccions incorporades:
 
-- els avisos es limiten a publicacions oficials dels darrers 14 dies, segons la
+- els avisos es limiten a publicacions oficials dels darrers 10 dies (avui i els nou dies anteriors), segons la
   data de publicació original i el calendari d’Europa/Madrid;
 - cada identificador només es publica una vegada;
 - cada publicació té un avís amb la foto adjunta a sobre del text;
