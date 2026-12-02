@@ -1,9 +1,229 @@
 {
   "meta": {
-    "updated_at": "2026-12-01T19:37:52+01:00",
-    "event_count": 332
+    "updated_at": "2026-12-02T03:41:43+01:00",
+    "event_count": 352
   },
   "events": [
+    {
+      "id": "event-f68be339d8a9ec50fc29",
+      "detected_at": "2026-12-02T03:41:43+01:00",
+      "type": "source_changed",
+      "record_id": "",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Canvi detectat a Seu electrònica i transparència",
+      "description": "La pàgina oficial ha canviat. El canvi tècnic no prova, per si sol, que hi hagi una decisió administrativa nova.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/darreres-actualitzacions"
+    },
+    {
+      "id": "event-f7acf922ae2d952b0e8f",
+      "detected_at": "2026-12-02T03:41:43+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-92947177ba684a27f3",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Ajuntament de Pradell de la Teixeta",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/darreres-actualitzacions?p_p_auth=wnkl2xDx&p_p_id=49&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&_49_struts_action=%2Fmy_sites%2Fview&_49_groupId=1890047&_49_privateLayout=false"
+    },
+    {
+      "id": "event-39c92ccf8a82b295ddbd",
+      "detected_at": "2026-12-02T03:41:43+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-f0e5a466bb56531fd0",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Ordenances fiscals 01 de desembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/accio-de-govern-i-normativa/normativa-plans-i-programes/ordenances-fiscals"
+    },
+    {
+      "id": "event-ace7cd9b32623d2bf8c3",
+      "detected_at": "2026-12-02T03:41:43+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-830207d63b8523d9d1",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Calendari i padrons fiscals 01 de desembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/accio-de-govern-i-normativa/normativa-plans-i-programes/calendari-i-padrons-fiscals"
+    },
+    {
+      "id": "event-679d45759cddef448aa3",
+      "detected_at": "2026-12-02T03:41:43+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-a639398bfb5e15ad45",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Període Mitjà de Pagament a Proveïdors (PMP) 01 de desembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/gestio-economica/gestio-economica/periode-mitja-de-pagament-a-proveidors"
+    },
+    {
+      "id": "event-95c1ab3badf538f26a59",
+      "detected_at": "2026-12-02T03:41:43+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-54b4a54a19d65730aa",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Càrrecs electes 01 de desembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/informacio-institucional-i-organitzativa/organitzacio-politica-i-retribucions/carrecs-electes"
+    },
+    {
+      "id": "event-2cb1b647f1da21262f24",
+      "detected_at": "2026-12-02T03:41:43+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-1ae7c28f9bae4c04f5",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Registre de funcionaris habilitats 01 de desembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/informacio-institucional-i-organitzativa/informacio-institucional/registre-de-funcionaris-habilitats"
+    },
+    {
+      "id": "event-09d5116e5bb1ee6edf72",
+      "detected_at": "2026-12-02T03:41:43+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-53c3b55c9aa27b2353",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Ordenances reguladores i reglaments 01 de desembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/accio-de-govern-i-normativa/normativa-plans-i-programes/ordenances-reguladores-i-reglaments"
+    },
+    {
+      "id": "event-3fe168d634b419b253a4",
+      "detected_at": "2026-12-02T03:41:43+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-6e4b8aa1446c258b5b",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Grups polítics/municipals 01 de desembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/informacio-institucional-i-organitzativa/organitzacio-politica-i-retribucions/grups-politics-municipals"
+    },
+    {
+      "id": "event-2f6652facf9350fc6b74",
+      "detected_at": "2026-12-02T03:41:43+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-c825840aec9a2bd120",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Cartipàs: organització política 01 de desembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/informacio-institucional-i-organitzativa/organitzacio-politica-i-retribucions/cartipas-organitzacio-politica"
+    },
+    {
+      "id": "event-aef81bba8625bf6c7d4e",
+      "detected_at": "2026-12-02T03:41:43+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-c315b121fefd764f9c",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Pla de mesures antifrau 01 de desembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/informacio-institucional-i-organitzativa/bon-govern-i-integritat-publica/pla-de-mesures-antifrau"
+    },
+    {
+      "id": "event-17512041b65c9e19d0a4",
+      "detected_at": "2026-12-02T03:41:43+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-e752e69373e115f31e",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Actes de Ple 01 de desembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/accio-de-govern-i-normativa/accio-de-govern-i-grups-politics/actes-de-ple"
+    },
+    {
+      "id": "event-26d24882eaf17396bc6c",
+      "detected_at": "2026-12-02T03:41:43+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-79db43751404719621",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Resolucions de les sol·licituds d'accés a la informació pública 01 de desembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/accio-de-govern-i-normativa/accio-de-govern-i-grups-politics/resolucions-de-les-sol-licituds-d-acces-a-la-informacio-publica"
+    },
+    {
+      "id": "event-df8575f819980dbe9cc3",
+      "detected_at": "2026-12-02T03:41:43+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-725f6c5615e9e31790",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Atenció ciutadana 01 de desembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/serveis-i-tramits/serveis/atencio-ciutadana"
+    },
+    {
+      "id": "event-6a028371637bdc56af43",
+      "detected_at": "2026-12-02T03:41:43+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-1bd40f05a5b20bcc2c",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Dades generals de l'ens 01 de desembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/informacio-institucional-i-organitzativa/informacio-institucional/dades-generals-de-l-ens"
+    },
+    {
+      "id": "event-fb6a2abf1ac427bc8d7e",
+      "detected_at": "2026-12-02T03:41:43+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-73e1c3c87c9820cf88",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Convocatòries de sessions del Ple 01 de desembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/accio-de-govern-i-normativa/accio-de-govern-i-grups-politics/convocatories-de-sessions-del-ple"
+    },
+    {
+      "id": "event-6800dcc62eda671e31e1",
+      "detected_at": "2026-12-02T03:41:43+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-3efe526a7bd8cb5724",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Resultats de les convocatòries de personal 01 de desembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/informacio-institucional-i-organitzativa/empleats-publics/resultats-de-les-convocatories-de-personal"
+    },
+    {
+      "id": "event-c154b46ce0546802f550",
+      "detected_at": "2026-12-02T03:41:43+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-c4940048a7f3138fe7",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Convocatòries de personal 01 de desembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/informacio-institucional-i-organitzativa/empleats-publics/convocatories-de-personal"
+    },
+    {
+      "id": "event-ce0d1cebc9a9cee36c2d",
+      "detected_at": "2026-12-02T03:41:43+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-551de17fa0957ada28",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Plecs de clàusules generals 01 de desembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/accio-de-govern-i-normativa/normativa-plans-i-programes/plecs-de-clausules-generals"
+    },
+    {
+      "id": "event-6632a9e24f7e12339553",
+      "detected_at": "2026-12-02T03:41:43+01:00",
+      "type": "new",
+      "record_id": "seu-transparencia-1fefd51bcf9edabe01",
+      "source_id": "seu-transparencia",
+      "source_name": "Seu electrònica i transparència",
+      "title": "Convenis, acords, pactes de caràcter funcionarial, laboral o sindical 01 de desembre 2026",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://seu-e.cat/ca/web/pradelldelateixeta/govern-obert-i-transparencia/informacio-institucional-i-organitzativa/empleats-publics/convenis-acords-pactes-de-caracter-funcionarial-laboral-o-sindical"
+    },
     {
       "id": "event-4dbae64e39eb2fa8bbe8",
       "detected_at": "2026-12-01T19:37:52+01:00",
