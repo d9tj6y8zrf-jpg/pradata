@@ -81,11 +81,11 @@ class TelegramPublisherTests(unittest.TestCase):
     def setUp(self) -> None:
         self.enterContext(patch("pradata.telegram_publisher.notification_date", return_value=date(2026, 8, 14)))
 
-    def test_only_publications_from_the_last_two_weeks_are_eligible(self) -> None:
+    def test_only_publications_from_the_last_ten_days_are_eligible(self) -> None:
         payload = {
             "records": [
-                record("expired", "Arxiu", published_at="2026-11-16", detected_at="2026-12-01"),
-                record("boundary", "Anunci de fa dues setmanes", published_at="2026-11-17", detected_at="2026-11-17"),
+                record("expired", "Arxiu", published_at="2026-11-21", detected_at="2026-12-01"),
+                record("boundary", "Anunci de fa nou dies", published_at="2026-11-22", detected_at="2026-11-22"),
                 record("today", "Anunci d'avui", published_at="2026-12-01", detected_at="2026-12-01"),
                 record("future", "Anunci amb data futura", published_at="2026-12-02", detected_at="2026-12-01"),
             ]
