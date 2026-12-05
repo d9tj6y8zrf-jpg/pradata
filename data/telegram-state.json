@@ -2,7 +2,7 @@
   "version": 1,
   "activation_at": "2026-08-13T14:47:56+02:00",
   "bootstrap_source_updated_at": "2026-08-13T11:41:29+02:00",
-  "source_updated_at": "2026-12-04T15:54:46+01:00",
+  "source_updated_at": "2026-12-05T16:40:53+01:00",
   "acknowledged_ids": [
     "aoc-actes-ple-15efb474d3d0e9c5ee",
     "aoc-actes-ple-a63bc59ed0c7331354",
@@ -249,10 +249,10 @@
       "theme": "record:proposta-ajuts-retirada-amiant-pradell-2026"
     }
   ],
-  "last_checked_at": "2026-12-04T14:56:38Z",
-  "last_success_at": "2026-12-04T14:56:38Z",
+  "last_checked_at": "2026-12-05T15:43:03Z",
+  "last_success_at": "2026-12-05T15:43:03Z",
   "last_sent_at": "2026-12-01T18:40:20Z",
   "pages_url": "https://d9tj6y8zrf-jpg.github.io/pradata/",
-  "pages_verified_at": "2026-12-04T14:56:38Z",
+  "pages_verified_at": "2026-12-05T15:43:03Z",
   "deferred_record_ids": []
 }
