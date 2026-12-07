@@ -221,6 +221,32 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(fetch_source_page(source), expected)
         self.assertEqual(mocked_fetch.call_args_list[-1].args[0], "https://alternative.example.test/ca")
 
+    @patch("pradata.collector.fetch")
+    def test_source_page_tries_official_fallback_after_missing_url(self, mocked_fetch) -> None:
+        primary = "https://seu.example.test/old"
+        alternative = "https://seu.example.test/new"
+        response = FetchResult(alternative, 200, "text/html", b"<html></html>")
+        mocked_fetch.side_effect = [
+            urllib.error.HTTPError(primary, 404, "Not Found", {}, None),
+            response,
+        ]
+        self.assertEqual(fetch_source_page({"url": primary, "fallback_urls": [alternative]}), response)
+        self.assertEqual([call.args[0] for call in mocked_fetch.call_args_list], [primary, alternative])
+
+    @patch("pradata.collector.fetch_source_page")
+    def test_source_records_http_failure_without_marking_it_success(self, mocked_fetch) -> None:
+        url = "https://seu.example.test/"
+        mocked_fetch.side_effect = urllib.error.HTTPError(url, 503, "Unavailable", {}, None)
+        records, status = collect_source(
+            {"id": "seu", "name": "Seu", "url": url, "kind": "links"},
+            {},
+            datetime(2026, 12, 7),
+        )
+        self.assertEqual(records, [])
+        self.assertEqual(status["state"], "error")
+        self.assertEqual(status["http_status"], 503)
+        self.assertIn("HTTP 503", status["message"])
+
     def test_extracts_bopt_card(self) -> None:
         body = """
         <div class="card bg-white mb-4">

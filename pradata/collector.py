@@ -151,6 +151,9 @@ def fetch_source_page(
                 return fetch(url, accept=accept)
             except urllib.error.HTTPError as error:
                 last_error = error
+                if error.code in {404, 410}:
+                    # An obsolete public URL must not prevent the next official URL.
+                    break
                 if error.code < 500 and error.code not in {408, 429}:
                     raise
             except (urllib.error.URLError, TimeoutError) as error:
@@ -233,6 +236,11 @@ def fetch_with_curl(
             check=False,
         )
         if completed.returncode != 0:
+            # curl still writes HTTP status with --fail. Keep it as a typed
+            # error instead of losing it as a generic transport failure.
+            status_line = completed.stdout.split("\n")[1:2]
+            if status_line and status_line[0].isdigit() and int(status_line[0]) >= 400:
+                raise urllib.error.HTTPError(url, int(status_line[0]), "", {}, None)
             detail = compact_text(completed.stderr)[:180] or "curl no ha pogut completar la consulta"
             raise urllib.error.URLError(detail)
         metadata = completed.stdout.splitlines()
@@ -944,6 +952,7 @@ def collect_source(
     requests_ok = 0
     messages: list[str] = []
     last_http_status = 0
+    last_http_error = 0
 
     def remember(result: FetchResult) -> None:
         nonlocal requests_ok, last_http_status
@@ -957,8 +966,13 @@ def collect_source(
                 try:
                     result = fetch_source_page(page_source)
                 except (urllib.error.URLError, TimeoutError, ValueError) as error:
+                    if isinstance(error, urllib.error.HTTPError):
+                        last_http_error = error.code
+                        detail = f"HTTP {error.code}"
+                    else:
+                        detail = type(error).__name__
                     messages.append(
-                        f"No s'ha pogut llegir {page_source['url']}: {type(error).__name__}"
+                        f"No s'ha pogut llegir {page_source['url']}: {detail}"
                     )
                     continue
                 remember(result)
@@ -1119,7 +1133,7 @@ def collect_source(
         "url": source["url"],
         "state": state,
         "checked_at": detected_at,
-        "http_status": last_http_status or "",
+        "http_status": last_http_status or last_http_error or "",
         "message": " ".join(dict.fromkeys(messages))
         or (
             "Font consultada correctament."
