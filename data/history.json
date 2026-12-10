@@ -1,9 +1,20 @@
 {
   "meta": {
-    "updated_at": "2026-12-09T22:08:13+01:00",
-    "event_count": 353
+    "updated_at": "2026-12-10T23:52:19+01:00",
+    "event_count": 354
   },
   "events": [
+    {
+      "id": "event-b2369a3547fa6bc05502",
+      "detected_at": "2026-12-10T23:52:19+01:00",
+      "type": "source_error",
+      "record_id": "",
+      "source_id": "cido",
+      "source_name": "CIDO · El meu municipi",
+      "title": "No s'ha pogut consultar CIDO · El meu municipi",
+      "description": "La cobertura d'aquesta execució és incompleta. No s'interpreta com a absència de novetats.",
+      "url": "https://cido.diba.cat/el-meu-municipi/43115/pradell-de-la-teixeta"
+    },
     {
       "id": "event-43001179ff8608ade95f",
       "detected_at": "2026-12-03T21:01:46+01:00",

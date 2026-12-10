@@ -1,75 +1,75 @@
 {
-  "updated_at": "2026-12-09T22:08:13+01:00",
+  "updated_at": "2026-12-10T23:52:19+01:00",
   "sources": {
     "web-municipal": {
       "fingerprint": "",
       "state": "error",
-      "checked_at": "2026-12-09T22:08:13+01:00"
+      "checked_at": "2026-12-10T23:52:19+01:00"
     },
     "subvencions-municipals": {
       "fingerprint": "a58bfade8847cb04061d34a4b15e11ac",
       "state": "ok",
-      "checked_at": "2026-12-09T22:08:13+01:00"
+      "checked_at": "2026-12-10T23:52:19+01:00"
     },
     "seu-transparencia": {
       "fingerprint": "",
       "state": "error",
-      "checked_at": "2026-12-09T22:08:13+01:00"
+      "checked_at": "2026-12-10T23:52:19+01:00"
     },
     "cido": {
-      "fingerprint": "59a4e8ed7ec39469aeb7af879139d6cc",
-      "state": "ok",
-      "checked_at": "2026-12-09T22:08:13+01:00"
+      "fingerprint": "",
+      "state": "error",
+      "checked_at": "2026-12-10T23:52:19+01:00"
     },
     "bopt": {
-      "fingerprint": "11438a393b6dc5d812d2fa7fdc0fddbc",
+      "fingerprint": "cb5291096be5c439860b742a046b3b45",
       "state": "ok",
-      "checked_at": "2026-12-09T22:08:13+01:00"
+      "checked_at": "2026-12-10T23:52:19+01:00"
     },
     "boe": {
-      "fingerprint": "d8d9730972f7faaf02235ce427919818",
+      "fingerprint": "0462423cbe5266c8b1aaf176330781c8",
       "state": "ok",
-      "checked_at": "2026-12-09T22:08:13+01:00"
+      "checked_at": "2026-12-10T23:52:19+01:00"
     },
     "contractacio": {
       "fingerprint": "a1231213062f8159d30dc26a4c0c252a",
       "state": "ok",
-      "checked_at": "2026-12-09T22:08:13+01:00"
+      "checked_at": "2026-12-10T23:52:19+01:00"
     },
     "aoc-actes-ple": {
       "fingerprint": "80fda2e6fc1ef4263713cb080ffa20e3",
       "state": "ok",
-      "checked_at": "2026-12-09T22:08:13+01:00"
+      "checked_at": "2026-12-10T23:52:19+01:00"
     },
     "aoc-pressupostos-plantilles": {
-      "fingerprint": "0e45c3391652b7bd23ab2cd3d58ee69b",
+      "fingerprint": "96d9f2777729c0ad6f2aee086df669e4",
       "state": "ok",
-      "checked_at": "2026-12-09T22:08:13+01:00"
+      "checked_at": "2026-12-10T23:52:19+01:00"
     },
     "aoc-convocatories-personal": {
-      "fingerprint": "c13e5dfd681642991940fe4030e1d242",
+      "fingerprint": "6f9677212a9239e630a5052f9156ec9e",
       "state": "ok",
-      "checked_at": "2026-12-09T22:08:13+01:00"
+      "checked_at": "2026-12-10T23:52:19+01:00"
     },
     "consell-priorat": {
       "fingerprint": "66c0bc8e49b626811dccad207be8483b",
       "state": "ok",
-      "checked_at": "2026-12-09T22:08:13+01:00"
+      "checked_at": "2026-12-10T23:52:19+01:00"
     },
     "idescat-municipi": {
       "fingerprint": "eb166cce6a9b66af81474d9b7a9f2783",
       "state": "ok",
-      "checked_at": "2026-12-09T22:08:13+01:00"
+      "checked_at": "2026-12-10T23:52:19+01:00"
     },
     "base-pradell": {
       "fingerprint": "8642a3a49dd5520ad3ba63f8acd474d6",
       "state": "ok",
-      "checked_at": "2026-12-09T22:08:13+01:00"
+      "checked_at": "2026-12-10T23:52:19+01:00"
     },
     "borme": {
-      "fingerprint": "0ff43439521f17f7830c4f5080a72c3e",
+      "fingerprint": "1d81e427fb11d0ebf4e6e0377dcc4e5b",
       "state": "ok",
-      "checked_at": "2026-12-09T22:08:13+01:00"
+      "checked_at": "2026-12-10T23:52:19+01:00"
     }
   }
 }
