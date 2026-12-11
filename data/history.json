@@ -1,9 +1,20 @@
 {
   "meta": {
-    "updated_at": "2026-12-10T23:52:19+01:00",
-    "event_count": 354
+    "updated_at": "2026-12-12T00:36:00+01:00",
+    "event_count": 355
   },
   "events": [
+    {
+      "id": "event-1bdbd846447dcefe31b6",
+      "detected_at": "2026-12-12T00:36:00+01:00",
+      "type": "source_error",
+      "record_id": "",
+      "source_id": "subvencions-municipals",
+      "source_name": "Subvencions publicades per l'Ajuntament",
+      "title": "No s'ha pogut consultar Subvencions publicades per l'Ajuntament",
+      "description": "La cobertura d'aquesta execució és incompleta. No s'interpreta com a absència de novetats.",
+      "url": "https://www.pradelldelateixeta.cat/ca/ajuntament/subvencions-rebudes"
+    },
     {
       "id": "event-b2369a3547fa6bc05502",
       "detected_at": "2026-12-10T23:52:19+01:00",
