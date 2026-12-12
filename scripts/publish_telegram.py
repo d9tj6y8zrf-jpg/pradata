@@ -4,7 +4,9 @@ import argparse
 import json
 import os
 import sys
+from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -30,6 +32,15 @@ def arguments() -> argparse.Namespace:
     parser.add_argument("--pages-url", default="")
     parser.add_argument("--dry-run", action="store_true")
     return parser.parse_args()
+
+
+def notification_photo_url(config: dict, today: date | None = None) -> str:
+    """Use the corrected seasonal artwork through Epiphany, then restore the default."""
+    today = today or datetime.now(ZoneInfo("Europe/Madrid")).date()
+    base_url = clean_text(config.get("pradell360_base_url")).rstrip("/")
+    if base_url == "https://pradell360.cat" and date(2026, 12, 12) <= today < date(2027, 1, 7):
+        return f"{base_url}/pradell360-nadal-degradat-escut-2026.png"
+    return clean_text(config.get("photo_url"))
 
 
 def main() -> int:
@@ -70,7 +81,7 @@ def main() -> int:
             token,
             channel,
             text,
-            clean_text(config.get("photo_url")),
+            notification_photo_url(config),
         )
 
     def verify_entry(url: str) -> None:
