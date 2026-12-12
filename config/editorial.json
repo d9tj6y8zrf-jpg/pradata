@@ -55,6 +55,154 @@
       "priority": "alta",
       "status": "verificat",
       "verification_method": "manual_document_review"
+    },
+    {
+      "id": "ftn-2023-reformulacio-pradell",
+      "public_entry_id": "pradata-ftn-2023-reformulacio-pradell",
+      "source_id": "generalitat-ftn",
+      "source_name": "Generalitat de Catalunya · Departament d’Empresa i Treball",
+      "source_url": "https://empresa.gencat.cat/web/.content/00_ACTUALITAT/especials/fons-transicio-nuclear/documentacio/resolucio_emt_ftn25_signed-1.pdf",
+      "primary_source_url": "https://empresa.gencat.cat/web/.content/00_ACTUALITAT/especials/fons-transicio-nuclear/documentacio/resolucio_emt_ftn25_signed-1.pdf",
+      "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-reformulacio-resum.pdf",
+      "related_sources": [
+        {
+          "label": "Memòria i pressupost de la reformulació · extracte",
+          "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-reformulacio-resum.pdf"
+        },
+        {
+          "label": "Memòria i pressupost del projecte inicial · extracte",
+          "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-projecte-inicial.pdf"
+        },
+        {
+          "label": "191.045,52 € del Fons de Transició Nuclear per a l’aparcament fotovoltaic",
+          "url": "https://pradell360.cat/fitxa/pradata-ftn-2023-aparcament-fotovoltaic"
+        },
+        {
+          "label": "131.980,83 € del Fons de Transició Nuclear per a l’eficiència energètica de la piscina",
+          "url": "https://pradell360.cat/fitxa/pradata-ftn-2023-eficiencia-piscina"
+        },
+        {
+          "label": "130.610,27 € del Fons de Transició Nuclear per al parc solar municipal",
+          "url": "https://pradell360.cat/fitxa/pradata-ftn-2023-parc-solar-municipal"
+        },
+        {
+          "label": "Llicència oberta d’ús d’informació — Catalunya",
+          "url": "https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies"
+        }
+      ],
+      "title": "El Fons de Transició Nuclear de 2023 es reparteix en tres projectes a Pradell",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12",
+      "detected_at": "2026-12-12T15:30:48.818Z",
+      "last_seen_at": "2026-12-12T15:30:48.818Z",
+      "registry": "SED280",
+      "summary": "Els 453.636,62 € previstos inicialment per cobrir la pista poliesportiva i instal·lar-hi plaques solars es reparteixen en tres actuacions: aparcament fotovoltaic (191.045,52 €), eficiència energètica de la piscina (131.980,83 €) i parc solar municipal (130.610,27 €). Documentació obtinguda mitjançant una sol·licitud d’accés a la informació pública al Departament d’Empresa i Treball de la Generalitat de Catalunya. Resposta de 3 de desembre de 2026. Expedient de l’ajut SED280.",
+      "topic": "subvencions",
+      "priority": "alta",
+      "status": "verificat",
+      "verification_method": "manual_document_review"
+    },
+    {
+      "id": "ftn-2023-aparcament-fotovoltaic",
+      "public_entry_id": "pradata-ftn-2023-aparcament-fotovoltaic",
+      "source_id": "generalitat-ftn",
+      "source_name": "Generalitat de Catalunya · Departament d’Empresa i Treball",
+      "source_url": "https://empresa.gencat.cat/web/.content/00_ACTUALITAT/especials/fons-transicio-nuclear/documentacio/resolucio_emt_ftn25_signed-1.pdf",
+      "primary_source_url": "https://empresa.gencat.cat/web/.content/00_ACTUALITAT/especials/fons-transicio-nuclear/documentacio/resolucio_emt_ftn25_signed-1.pdf",
+      "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-aparcament-fotovoltaic.pdf",
+      "related_sources": [
+        {
+          "label": "Actuació 1 · extracte de la memòria i del pressupost",
+          "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-aparcament-fotovoltaic.pdf"
+        },
+        {
+          "label": "El Fons de Transició Nuclear de 2023 es reparteix en tres projectes a Pradell",
+          "url": "https://pradell360.cat/fitxa/pradata-ftn-2023-reformulacio-pradell"
+        },
+        {
+          "label": "Llicència oberta d’ús d’informació — Catalunya",
+          "url": "https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies"
+        }
+      ],
+      "title": "191.045,52 € del Fons de Transició Nuclear per a l’aparcament fotovoltaic",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12",
+      "detected_at": "2026-12-12T15:30:48.818Z",
+      "last_seen_at": "2026-12-12T15:30:48.818Z",
+      "registry": "SED280 · actuació 1",
+      "summary": "La reformulació preveu pèrgoles amb plaques solars i punts de recàrrega de vehicles elèctrics en un nou aparcament municipal. El calendari de la memòria va de l’1 de febrer al 30 d’abril de 2027. La instal·lació aprofitaria la superfície de l’aparcament per generar electricitat renovable i incorporaria punts de recàrrega. El pressupost preveu 188.795,52 € d’inversió i 2.250,00 € de contractació de serveis externs. El cost total de 191.045,52 € s’imputa al Fons de Transició Nuclear. Documentació obtinguda mitjançant una sol·licitud d’accés a la informació pública al Departament d’Empresa i Treball de la Generalitat de Catalunya. Resposta de 3 de desembre de 2026. Expedient de l’ajut SED280.",
+      "topic": "subvencions",
+      "priority": "alta",
+      "status": "verificat",
+      "verification_method": "manual_document_review"
+    },
+    {
+      "id": "ftn-2023-eficiencia-piscina",
+      "public_entry_id": "pradata-ftn-2023-eficiencia-piscina",
+      "source_id": "generalitat-ftn",
+      "source_name": "Generalitat de Catalunya · Departament d’Empresa i Treball",
+      "source_url": "https://empresa.gencat.cat/web/.content/00_ACTUALITAT/especials/fons-transicio-nuclear/documentacio/resolucio_emt_ftn25_signed-1.pdf",
+      "primary_source_url": "https://empresa.gencat.cat/web/.content/00_ACTUALITAT/especials/fons-transicio-nuclear/documentacio/resolucio_emt_ftn25_signed-1.pdf",
+      "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-eficiencia-energetica-piscina.pdf",
+      "related_sources": [
+        {
+          "label": "Actuació 2 · extracte de la memòria i del pressupost",
+          "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-eficiencia-energetica-piscina.pdf"
+        },
+        {
+          "label": "El Fons de Transició Nuclear de 2023 es reparteix en tres projectes a Pradell",
+          "url": "https://pradell360.cat/fitxa/pradata-ftn-2023-reformulacio-pradell"
+        },
+        {
+          "label": "Llicència oberta d’ús d’informació — Catalunya",
+          "url": "https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies"
+        }
+      ],
+      "title": "131.980,83 € del Fons de Transició Nuclear per a l’eficiència energètica de la piscina",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12",
+      "detected_at": "2026-12-12T15:30:48.818Z",
+      "last_seen_at": "2026-12-12T15:30:48.818Z",
+      "registry": "SED280 · actuació 2",
+      "summary": "La reformulació preveu un sistema de filtració regenerativa amb perlita i aïllament tèrmic a la nova piscina municipal. A la memòria hi consten el 30 de novembre de 2026 com a inici i el 31 de juliol de 2026 com a fi. El calendari queda pendent d’aclarir perquè la data de fi és anterior a la d’inici. La filtració regenerativa està prevista per reduir el consum d’aigua, energia i productes químics. La memòria inclou l’aïllament de les façanes i les cobertes dels vestuaris, el bar i la caseta de socorrista. Dels 131.980,83 € previstos amb càrrec al fons, 114.230,83 € corresponen a inversió i 17.750,00 € a contractació de serveis externs. El pressupost complementari indica un cost total de 700.459,10 € i 568.478,27 € de cofinançament. Documentació obtinguda mitjançant una sol·licitud d’accés a la informació pública al Departament d’Empresa i Treball de la Generalitat de Catalunya. Resposta de 3 de desembre de 2026. Expedient de l’ajut SED280.",
+      "topic": "subvencions",
+      "priority": "alta",
+      "status": "verificat",
+      "verification_method": "manual_document_review"
+    },
+    {
+      "id": "ftn-2023-parc-solar-municipal",
+      "public_entry_id": "pradata-ftn-2023-parc-solar-municipal",
+      "source_id": "generalitat-ftn",
+      "source_name": "Generalitat de Catalunya · Departament d’Empresa i Treball",
+      "source_url": "https://empresa.gencat.cat/web/.content/00_ACTUALITAT/especials/fons-transicio-nuclear/documentacio/resolucio_emt_ftn25_signed-1.pdf",
+      "primary_source_url": "https://empresa.gencat.cat/web/.content/00_ACTUALITAT/especials/fons-transicio-nuclear/documentacio/resolucio_emt_ftn25_signed-1.pdf",
+      "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-parc-solar-municipal.pdf",
+      "related_sources": [
+        {
+          "label": "Actuació 3 · extracte de la memòria i del pressupost",
+          "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-parc-solar-municipal.pdf"
+        },
+        {
+          "label": "El Fons de Transició Nuclear de 2023 es reparteix en tres projectes a Pradell",
+          "url": "https://pradell360.cat/fitxa/pradata-ftn-2023-reformulacio-pradell"
+        },
+        {
+          "label": "Llicència oberta d’ús d’informació — Catalunya",
+          "url": "https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies"
+        }
+      ],
+      "title": "130.610,27 € del Fons de Transició Nuclear per al parc solar municipal",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12",
+      "detected_at": "2026-12-12T15:30:48.818Z",
+      "last_seen_at": "2026-12-12T15:30:48.818Z",
+      "registry": "SED280 · actuació 3",
+      "summary": "La reformulació preveu una instal·lació fotovoltaica municipal d’uns 150 kWp en una parcel·la del municipi. El calendari de la memòria va de l’1 d’octubre al 31 de desembre de 2027. La instal·lació es destina a generar electricitat d’origen renovable. El pressupost imputa els 130.610,27 € de cost total a despeses d’inversió amb càrrec al Fons de Transició Nuclear. Documentació obtinguda mitjançant una sol·licitud d’accés a la informació pública al Departament d’Empresa i Treball de la Generalitat de Catalunya. Resposta de 3 de desembre de 2026. Expedient de l’ajut SED280.",
+      "topic": "subvencions",
+      "priority": "alta",
+      "status": "verificat",
+      "verification_method": "manual_document_review"
     }
   ]
 }
