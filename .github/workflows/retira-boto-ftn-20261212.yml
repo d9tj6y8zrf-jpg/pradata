@@ -1,0 +1,44 @@
+name: Retira el botó de Telegram dels quatre avisos FTN
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/retira-boto-ftn-20261212.yml"]
+permissions:
+  contents: read
+jobs:
+  neteja:
+    if: github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Retira només el botó afegit
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.error, urllib.request
+          bot = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          if not bot:
+              sys.exit("Falta la credencial del bot de Telegram.")
+          failed = []
+          for i in (88, 89, 90, 91):
+              body = {"chat_id": "@pradellteixeta", "message_id": i, "reply_markup": {"inline_keyboard": []}}
+              req = urllib.request.Request(f"https://api.telegram.org/bot{bot}/editMessageReplyMarkup",
+                  data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=12) as res:
+                      result = json.load(res).get("result")
+                  if not isinstance(result, dict) or result.get("message_id") != i or result.get("reply_markup", {}).get("inline_keyboard"):
+                      raise ValueError("No s'ha verificat la retirada")
+                  print(f"Avís {i}: botó retirat.")
+              except urllib.error.HTTPError as error:
+                  msg = json.load(error).get("description", "").lower()
+                  if "message is not modified" in msg:
+                      print(f"Avís {i}: no tenia botó.")
+                  else:
+                      failed.append((i, error.code))
+              except (OSError,ValueError):
+                  failed.append((i, "no confirmat"))
+          if failed:
+              sys.exit(f"Retirada no verificada: {failed}")
+          PY
