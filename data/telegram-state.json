@@ -2,7 +2,7 @@
   "version": 1,
   "activation_at": "2026-08-13T14:47:56+02:00",
   "bootstrap_source_updated_at": "2026-08-13T11:41:29+02:00",
-  "source_updated_at": "2026-12-12T00:36:00+01:00",
+  "source_updated_at": "2026-12-12T16:34:00+01:00",
   "acknowledged_ids": [
     "aoc-actes-ple-15efb474d3d0e9c5ee",
     "aoc-actes-ple-a63bc59ed0c7331354",
@@ -38,6 +38,10 @@
     "consell-priorat-f054ea849f204452c5",
     "dipta-impulsdipta-2026-0005675-pradell",
     "dogc-pre-3390-2026-femr-pradell",
+    "ftn-2023-aparcament-fotovoltaic",
+    "ftn-2023-eficiencia-piscina",
+    "ftn-2023-parc-solar-municipal",
+    "ftn-2023-reformulacio-pradell",
     "manual-trucafort-naturgy-2026-09-14",
     "piscina-licitacio-deserta-2026",
     "piscina-licitacio-obres-2026",
@@ -57,7 +61,11 @@
     "aoc-pressupostos-plantilles|2026-08-26|pressupost i plantilla per a l'any 2025|https://cido.diba.cat/normativa_local/18983785",
     "aoc-pressupostos-plantilles|2026-11-09|pressupost i plantilla per a l'any 2026|https://cido.diba.cat/normativa_local/20850757",
     "arc|2026-11-25|l’agencia de residus proposa 4.000 € per a dos expedients de retirada d’amiant a pradell|https://residus.gencat.cat/web/.content/home/consultes_i_tramits_-_nou/subvencions/subv_atorgades/mixtes/ajuts_2026/resol_TER_1547_2026_proposta_prov.pdf",
-    "bopt|2026-11-27|la retribucio anual del lloc de secretaria puja a 48.000,06 €|https://aplicacions.dipta.cat/bopt/web/anunci/366929/increment-del-complement-de-desti-i-especific-del-lloc-de-treball-de-secretaria-aprovacio-ajuntament-pradell-de-la-teixeta"
+    "bopt|2026-11-27|la retribucio anual del lloc de secretaria puja a 48.000,06 €|https://aplicacions.dipta.cat/bopt/web/anunci/366929/increment-del-complement-de-desti-i-especific-del-lloc-de-treball-de-secretaria-aprovacio-ajuntament-pradell-de-la-teixeta",
+    "generalitat-ftn|2026-12-12|130.610,27 € del fons de transicio nuclear per al parc solar municipal|https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-parc-solar-municipal.pdf",
+    "generalitat-ftn|2026-12-12|131.980,83 € del fons de transicio nuclear per a l’eficiencia energetica de la piscina|https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-eficiencia-energetica-piscina.pdf",
+    "generalitat-ftn|2026-12-12|191.045,52 € del fons de transicio nuclear per a l’aparcament fotovoltaic|https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-aparcament-fotovoltaic.pdf",
+    "generalitat-ftn|2026-12-12|el fons de transicio nuclear de 2023 es reparteix en tres projectes a pradell|https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-reformulacio-resum.pdf"
   ],
   "sent": [
     {
@@ -247,12 +255,56 @@
         "arc|2026-11-25|l’agencia de residus proposa 4.000 € per a dos expedients de retirada d’amiant a pradell|https://residus.gencat.cat/web/.content/home/consultes_i_tramits_-_nou/subvencions/subv_atorgades/mixtes/ajuts_2026/resol_TER_1547_2026_proposta_prov.pdf"
       ],
       "theme": "record:proposta-ajuts-retirada-amiant-pradell-2026"
+    },
+    {
+      "sent_at": "2026-12-12T15:36:28Z",
+      "message_id": 88,
+      "record_ids": [
+        "ftn-2023-reformulacio-pradell"
+      ],
+      "publication_keys": [
+        "generalitat-ftn|2026-12-12|el fons de transicio nuclear de 2023 es reparteix en tres projectes a pradell|https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-reformulacio-resum.pdf"
+      ],
+      "theme": "energia"
+    },
+    {
+      "sent_at": "2026-12-12T15:36:29Z",
+      "message_id": 89,
+      "record_ids": [
+        "ftn-2023-aparcament-fotovoltaic"
+      ],
+      "publication_keys": [
+        "generalitat-ftn|2026-12-12|191.045,52 € del fons de transicio nuclear per a l’aparcament fotovoltaic|https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-aparcament-fotovoltaic.pdf"
+      ],
+      "theme": "energia"
+    },
+    {
+      "sent_at": "2026-12-12T15:36:31Z",
+      "message_id": 90,
+      "record_ids": [
+        "ftn-2023-eficiencia-piscina"
+      ],
+      "publication_keys": [
+        "generalitat-ftn|2026-12-12|131.980,83 € del fons de transicio nuclear per a l’eficiencia energetica de la piscina|https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-eficiencia-energetica-piscina.pdf"
+      ],
+      "theme": "aigua"
+    },
+    {
+      "sent_at": "2026-12-12T15:36:33Z",
+      "message_id": 91,
+      "record_ids": [
+        "ftn-2023-parc-solar-municipal"
+      ],
+      "publication_keys": [
+        "generalitat-ftn|2026-12-12|130.610,27 € del fons de transicio nuclear per al parc solar municipal|https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-parc-solar-municipal.pdf"
+      ],
+      "theme": "energia"
     }
   ],
-  "last_checked_at": "2026-12-11T23:39:18Z",
-  "last_success_at": "2026-12-11T23:39:18Z",
-  "last_sent_at": "2026-12-01T18:40:20Z",
+  "last_checked_at": "2026-12-12T15:36:33Z",
+  "last_success_at": "2026-12-12T15:36:33Z",
+  "last_sent_at": "2026-12-12T15:36:33Z",
   "pages_url": "https://d9tj6y8zrf-jpg.github.io/pradata/",
-  "pages_verified_at": "2026-12-11T23:39:18Z",
+  "pages_verified_at": "2026-12-12T15:36:33Z",
   "deferred_record_ids": []
 }
