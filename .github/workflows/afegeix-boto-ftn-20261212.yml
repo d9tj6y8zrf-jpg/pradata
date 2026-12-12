@@ -1,0 +1,58 @@
+name: Afegeix el botó de Pradell360 als quatre avisos FTN
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/afegeix-boto-ftn-20261212.yml"]
+permissions:
+  contents: read
+jobs:
+  boto:
+    if: github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Afegeix el botó sense editar el text ni la foto
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.error, urllib.request
+          bot = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          if not bot:
+              sys.exit("Falta la credencial del bot de Telegram.")
+          targets = {
+              88: "reformulacio-pradell",
+              89: "aparcament-fotovoltaic",
+              90: "eficiencia-piscina",
+              91: "parc-solar-municipal",
+          }
+          urls = {i: f"https://pradell360.cat/fitxa/pradata-ftn-2023-{slug}" for i, slug in targets.items()}
+          for i, url in urls.items():
+              with urllib.request.urlopen(url, timeout=12) as res:
+                  if res.status != 200 or b'ftn-annexes-title' not in res.read():
+                      sys.exit(f"Fitxa no disponible: {i}")
+          failures = []
+          for i, url in urls.items():
+              keyboard = [[{"text": "Obrir a Pradell360", "url": url}]]
+              body = {"chat_id": "@pradellteixeta", "message_id": i, "reply_markup": {"inline_keyboard": keyboard}}
+              request = urllib.request.Request(
+                  f"https://api.telegram.org/bot{bot}/editMessageReplyMarkup",
+                  data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(request, timeout=12) as response:
+                      data = json.load(response)
+                  result = data.get("result")
+                  if not isinstance(result, dict) or result.get("message_id") != i or result.get("reply_markup", {}).get("inline_keyboard") != keyboard:
+                      raise ValueError("Resposta sense el botó esperat")
+                  print(f"Avís {i}: botó verificat.")
+              except urllib.error.HTTPError as error:
+                  msg = json.load(error).get("description", "").lower()
+                  if "message is not modified" in msg:
+                      print(f"Avís {i}: ja tenia el mateix botó.")
+                  else:
+                      failures.append((i, error.code, msg if "message" in msg or "rights" in msg else "error"))
+              except (OSError, ValueError):
+                  failures.append((i, "no confirmat"))
+          if failures:
+              sys.exit(f"Botons no verificats: {failures}")
+          PY
