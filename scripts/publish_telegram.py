@@ -5,7 +5,6 @@ import json
 import os
 import sys
 from pathlib import Path
-from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -13,7 +12,6 @@ if str(ROOT) not in sys.path:
 
 from pradata.telegram_publisher import (  # noqa: E402
     clean_text,
-    entry_url,
     publish_payload,
     read_json,
     send_telegram_photo,
@@ -32,64 +30,6 @@ def arguments() -> argparse.Namespace:
     parser.add_argument("--pages-url", default="")
     parser.add_argument("--dry-run", action="store_true")
     return parser.parse_args()
-
-
-def pending_batch_records(config, payload, state_path):
-    batch = config.get("publication_batch")
-    if not batch:
-        return []
-    state = read_json(state_path)
-    sent = {
-        record_id
-        for message in state.get("sent", [])
-        for record_id in message.get("record_ids", [])
-    }
-    pending = [record_id for record_id in batch["record_ids"] if record_id not in sent]
-    if not pending:
-        return []
-    records = {record["id"]: record for record in payload.get("records", []) if record.get("id")}
-    missing = [record_id for record_id in pending if record_id not in records]
-    if missing:
-        raise RuntimeError("Les fitxes de la publicació encara no són al conjunt verificat: " + ", ".join(missing))
-    return [records[record_id] for record_id in pending]
-
-
-def verify_batch_documents(records):
-    urls = {
-        url
-        for record in records
-        for url in [record["url"], *(source["url"] for source in record.get("related_sources", []))]
-        if url.startswith("https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/") and url.endswith(".pdf")
-    }
-    if len({record["url"] for record in records} - urls):
-        raise RuntimeError("La publicació té un annex principal sense verificar.")
-    for url in sorted(urls):
-        with urlopen(url, timeout=30) as response:
-            if response.read(5) != b"%PDF-":
-                raise RuntimeError("El PDF encara no està disponible: " + url)
-
-
-def publish_batch(records, payload, config, state_path, send, verify_entry, dry_run):
-    batches = [{**payload, "records": [record]} for record in records]
-    simulations = [
-        publish_payload(batch, config, state_path, send, dry_run=True)
-        for batch in batches
-    ]
-    if any(item["notifications"] != 1 for item in simulations):
-        raise RuntimeError("Hi ha una fitxa del lot que no és elegible per a Telegram.")
-    if not dry_run:
-        verify_batch_documents(records)
-        for record in records:
-            verify_entry(entry_url(record, config["pradell360_base_url"]))
-        results = [publish_payload(batch, config, state_path, send) for batch in batches]
-    else:
-        results = simulations
-    counts = ("verified", "eligible", "ignored_before_activation", "rejected", "notifications", "sent")
-    return {
-        **{key: sum(item[key] for item in results) for key in counts},
-        "deferred": [value for item in results for value in item.get("deferred", [])],
-        "messages": [value for item in results for value in item.get("messages", [])],
-    }
 
 
 def main() -> int:
@@ -119,10 +59,6 @@ def main() -> int:
         print(f"::warning::{error} Es consultaran els registres verificats de GitHub Pages.")
         payload = expected
 
-    batch_records = pending_batch_records(config, payload, args.state)
-    if batch_records:
-        config["photo_url"] = config["publication_batch"]["photo_url"]
-
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     if not token and not args.dry_run:
         raise RuntimeError(
@@ -144,20 +80,15 @@ def main() -> int:
             int(config.get("entry_poll_seconds", 10)),
         )
 
-    if batch_records:
-        result = publish_batch(
-            batch_records, payload, config, args.state, send, verify_entry, args.dry_run,
-        )
-    else:
-        result = publish_payload(
-            payload,
-            config,
-            args.state,
-            send,
-            verify_entry=verify_entry if not args.dry_run else None,
-            dry_run=args.dry_run,
-            defer_unavailable=True,
-        )
+    result = publish_payload(
+        payload,
+        config,
+        args.state,
+        send,
+        verify_entry=verify_entry if not args.dry_run else None,
+        dry_run=args.dry_run,
+        defer_unavailable=True,
+    )
     if not args.dry_run and args.pages_url.strip():
         state = read_json(args.state)
         state["pages_url"] = args.pages_url.strip()

@@ -13,14 +13,5 @@
   "api_wait_seconds": 60,
   "api_poll_seconds": 10,
   "entry_wait_seconds": 45,
-  "entry_poll_seconds": 10,
-  "publication_batch": {
-    "record_ids": [
-      "ftn-2023-reformulacio-pradell",
-      "ftn-2023-aparcament-fotovoltaic",
-      "ftn-2023-eficiencia-piscina",
-      "ftn-2023-parc-solar-municipal"
-    ],
-    "photo_url": "https://pradell360.cat/pradell360-nadal-2026.jpg"
-  }
+  "entry_poll_seconds": 10
 }
