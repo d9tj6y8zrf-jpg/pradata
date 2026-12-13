@@ -39,7 +39,7 @@ def notification_photo_url(config: dict, today: date | None = None) -> str:
     today = today or datetime.now(ZoneInfo("Europe/Madrid")).date()
     base_url = clean_text(config.get("pradell360_base_url")).rstrip("/")
     if base_url == "https://pradell360.cat" and date(2026, 12, 12) <= today < date(2027, 1, 7):
-        return f"{base_url}/pradell360-nadal-escut-2026.png"
+        return f"{base_url}/pradell360-nadal-360graus-2026.png"
     return clean_text(config.get("photo_url"))
 
 
