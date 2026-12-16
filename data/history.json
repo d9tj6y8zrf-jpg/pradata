@@ -1,9 +1,20 @@
 {
   "meta": {
-    "updated_at": "2026-12-16T03:22:46+01:00",
-    "event_count": 356
+    "updated_at": "2026-12-16T18:17:27+01:00",
+    "event_count": 357
   },
   "events": [
+    {
+      "id": "event-dd25e4c57da648fa49a4",
+      "detected_at": "2026-12-16T18:17:27+01:00",
+      "type": "source_changed",
+      "record_id": "",
+      "source_id": "idescat-municipi",
+      "source_name": "Idescat · dades oficials del municipi",
+      "title": "Canvi detectat a Idescat · dades oficials del municipi",
+      "description": "La pàgina oficial ha canviat. El canvi tècnic no prova, per si sol, que hi hagi una decisió administrativa nova.",
+      "url": "https://www.idescat.cat/codis/?c=431153&id=50&n=9"
+    },
     {
       "id": "event-59a5c6fe15fbceae17b1",
       "detected_at": "2026-12-16T03:22:46+01:00",
