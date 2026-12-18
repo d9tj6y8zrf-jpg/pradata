@@ -222,6 +222,24 @@
       "priority": "alta",
       "status": "verificat",
       "verification_method": "manual_document_review"
+    },
+    {
+      "id": "enllumenat-formalitzacio-2026",
+      "public_entry_id": "enllumenat-formalitzacio-2026",
+      "source_id": "contractacio",
+      "source_name": "Contractació Pública · Ajuntament de Pradell de la Teixeta",
+      "source_url": "https://contractaciopublica.cat/ca/perfils-contractant/detall/29706590",
+      "url": "https://contractaciopublica.cat/ca/detall-publicacio/cc18ea7a-db2f-ae75-f4f2-8c41c006fd12/300971432",
+      "title": "Enllumenat públic de Pradell: es publica el 2026 la formalització del contracte del 2019",
+      "date": "2026-12-15",
+      "published_at": "2026-12-15",
+      "detected_at": "2026-12-18T22:14:51+01:00",
+      "registry": "1-2019",
+      "summary": "El perfil del contractant va publicar el 15 de desembre del 2026 la formalització del contracte d’enllumenat, que data del 28 de novembre del 2019. El contracte es va adjudicar a Electricitat Boquet, SL per 35.609,02 € amb IVA. No és una adjudicació nova.",
+      "topic": "contractacio",
+      "priority": "alta",
+      "status": "verificat",
+      "verification_method": "manual_document_review"
     }
   ]
 }
