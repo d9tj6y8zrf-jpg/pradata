@@ -1,9 +1,20 @@
 {
   "meta": {
-    "updated_at": "2026-12-21T22:35:12+01:00",
-    "event_count": 362
+    "updated_at": "2026-12-21T23:31:33+01:00",
+    "event_count": 363
   },
   "events": [
+    {
+      "id": "event-1c4fbc6cc134540dad89",
+      "detected_at": "2026-12-21T23:31:33+01:00",
+      "type": "source_error",
+      "record_id": "",
+      "source_id": "dogc",
+      "source_name": "DOGC · Diari Oficial de la Generalitat",
+      "title": "No s'ha pogut consultar DOGC · Diari Oficial de la Generalitat",
+      "description": "La cobertura d'aquesta execució és incompleta. No s'interpreta com a absència de novetats.",
+      "url": "https://dogc.gencat.cat/ca/inici/"
+    },
     {
       "id": "event-6063fa6f1e422ef111e4",
       "detected_at": "2026-12-21T22:35:12+01:00",
