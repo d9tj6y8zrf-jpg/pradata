@@ -1,9 +1,31 @@
 {
   "meta": {
-    "updated_at": "2026-12-21T22:31:57+01:00",
-    "event_count": 360
+    "updated_at": "2026-12-21T22:35:12+01:00",
+    "event_count": 362
   },
   "events": [
+    {
+      "id": "event-6063fa6f1e422ef111e4",
+      "detected_at": "2026-12-21T22:35:12+01:00",
+      "type": "source_error",
+      "record_id": "",
+      "source_id": "boe",
+      "source_name": "BOE · Dades obertes",
+      "title": "No s'ha pogut consultar BOE · Dades obertes",
+      "description": "La cobertura d'aquesta execució és incompleta. No s'interpreta com a absència de novetats.",
+      "url": "https://www.boe.es/datosabiertos/api/api.php"
+    },
+    {
+      "id": "event-e4ad64d1e3181f754904",
+      "detected_at": "2026-12-21T22:35:12+01:00",
+      "type": "source_error",
+      "record_id": "",
+      "source_id": "borme",
+      "source_name": "BORME · Registre Mercantil",
+      "title": "No s'ha pogut consultar BORME · Registre Mercantil",
+      "description": "La cobertura d'aquesta execució és incompleta. No s'interpreta com a absència de novetats.",
+      "url": "https://www.boe.es/datosabiertos/api/api.php"
+    },
     {
       "id": "event-ebe5e22067fea0983885",
       "detected_at": "2026-12-18T13:51:43+01:00",
