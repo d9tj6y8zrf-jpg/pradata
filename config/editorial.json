@@ -258,6 +258,23 @@
       "priority": "alta",
       "status": "verificat",
       "verification_method": "manual_document_review"
+    },
+    {
+      "id": "trucafort-declaracio-impacte-ambiental-2026",
+      "public_entry_id": "trucafort-declaracio-impacte-ambiental-2026",
+      "source_id": "dogc",
+      "source_name": "DOGC · Generalitat de Catalunya",
+      "url": "https://portaldogc.gencat.cat/utilsEADOP/PDF/9797/2180582.pdf",
+      "title": "Trucafort: declaració d’impacte ambiental favorable amb condicions",
+      "date": "2026-11-18",
+      "published_at": "2026-11-18",
+      "detected_at": "2026-12-21T22:25:17+01:00",
+      "registry": "TER/4149/2026 · FUE-2021-02170724 · OTAATA20240346",
+      "summary": "La declaració ambiental sobre la renovació de Trucafort és favorable amb condicions. El projecte situa un dels set molins nous a Pradell. Entre les mesures hi ha refer els murs de pedra seca que afectin les obres i concretar la compensació a les Serres de Pradell. No és l’aprovació urbanística ni el permís per construir.",
+      "topic": "territori",
+      "priority": "alta",
+      "status": "verificat",
+      "verification_method": "manual_document_review"
     }
   ]
 }

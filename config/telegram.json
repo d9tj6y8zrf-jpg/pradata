@@ -13,5 +13,8 @@
   "api_wait_seconds": 60,
   "api_poll_seconds": 10,
   "entry_wait_seconds": 45,
-  "entry_poll_seconds": 10
+  "entry_poll_seconds": 10,
+  "retrospective_record_ids": [
+    "trucafort-declaracio-impacte-ambiental-2026"
+  ]
 }

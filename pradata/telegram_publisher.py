@@ -137,6 +137,7 @@ def eligible_records(
     state: dict[str, Any],
     forced_record_ids: set[str] | None = None,
     approved_council_urls: Iterable[str] = (),
+    retrospective_record_ids: set[str] | None = None,
 ) -> tuple[list[dict[str, Any]], list[str], int]:
     activation = parse_datetime(state.get("activation_at"))
     if activation is None:
@@ -180,7 +181,14 @@ def eligible_records(
         record_id = clean_text(record["id"])
         if record_id in already_published or publication_key(record) in acknowledged_publications:
             continue
-        if not recent_publication(record, today):
+        published_at = parse_datetime(record.get('published_at') or record.get('date'))
+        approved_retrospective = (
+            record_id in (retrospective_record_ids or set())
+            and record.get('verification_method') == 'manual_document_review'
+            and published_at is not None
+            and published_at.date() <= today
+        )
+        if not recent_publication(record, today) and not approved_retrospective:
             continue
         detected_at = parse_datetime(record.get("detected_at"))
         if detected_at is None:
@@ -249,15 +257,23 @@ def shorten_caption_field(text: str, limit: int) -> str:
     return prefix.rstrip() + "…"
 
 
-def render_notification(record: dict[str, Any], base_url: str, channel_url: str) -> tuple[str, str]:
+def render_notification(
+    record: dict[str, Any], base_url: str, channel_url: str, *, retrospective: bool = False,
+) -> tuple[str, str]:
     url = entry_url(record, base_url)
     title = shorten_caption_field(clean_text(record["title"]), 200)
     source = shorten_caption_field(clean_text(record["source_name"]), 120)
     recovery = "\nRecuperada en la revisió retrospectiva de 7 dies." if record.get("recovered") else ""
+    notice = "🟢 Document oficial recuperat" if retrospective else "🟢 Nova publicació verificada"
+    dates = (
+        f"Publicat a la font oficial: {display_date(record.get('published_at') or record.get('date'))}\n"
+        f"Localitzat el {display_date(record.get('detected_at'))} en una revisió retrospectiva."
+        if retrospective else record_dates(record)
+    )
     heading = (
-        "🟢 Nova publicació verificada\n\n"
+        f"{notice}\n\n"
         f"{title}\n\n"
-        f"{record_dates(record)}\n"
+        f"{dates}\n"
         f"Font: {source}{recovery}\n\n"
     )
     footer = (
@@ -534,8 +550,14 @@ def publish_payload(
         for value in config.get("forced_record_ids", [])
         if clean_text(value)
     }
+    retrospective_record_ids = {
+        clean_text(value)
+        for value in config.get("retrospective_record_ids", [])
+        if clean_text(value)
+    }
     candidates, ignored, rejected = eligible_records(
-        payload, state, forced_record_ids, config.get("approved_council_urls", [])
+        payload, state, forced_record_ids, config.get("approved_council_urls", []),
+        retrospective_record_ids=retrospective_record_ids,
     )
     limit = max(1, int(config.get("max_messages_per_run", 3)))
     notifications = candidates[:limit]
@@ -561,7 +583,7 @@ def publish_payload(
         "deferred": [],
     }
     if dry_run:
-        result["messages"] = [render_notification(record, base_url, channel_url)[0] for record in notifications]
+        result["messages"] = [render_notification(record, base_url, channel_url, retrospective=record['id'] in retrospective_record_ids)[0] for record in notifications]
         return result
 
     acknowledged = {clean_text(item) for item in state.get("acknowledged_ids", []) if clean_text(item)}
@@ -583,7 +605,7 @@ def publish_payload(
         state["sent"] = sent_log
 
     for record in notifications:
-        text, preview_url = render_notification(record, base_url, channel_url)
+        text, preview_url = render_notification(record, base_url, channel_url, retrospective=record['id'] in retrospective_record_ids)
         if verify_entry is not None:
             try:
                 verify_entry(preview_url)

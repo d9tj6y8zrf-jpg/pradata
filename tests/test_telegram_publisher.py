@@ -96,6 +96,27 @@ class TelegramPublisherTests(unittest.TestCase):
 
         self.assertEqual([item["id"] for item in candidates], ["boundary", "today"])
 
+    def test_editorial_retrospective_keeps_original_date_and_sends_only_once(self) -> None:
+        selected = record("dia", "Declaració ambiental", published_at="2026-07-01")
+        selected["verification_method"] = "manual_document_review"
+        other = {**selected, "id": "other", "title": "No autoritzat"}
+        unreviewed = {**selected, "id": "unreviewed", "verification_method": "auto"}
+        future = {**selected, "id": "future", "published_at": "2026-08-15"}
+        config = {**CONFIG, "retrospective_record_ids": ["dia", "unreviewed", "future"]}
+        sent = []
+        def send(channel, text, url):
+            sent.append(text)
+            return 65
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "state.json"
+            path.write_text(json.dumps(state()), encoding="utf-8")
+            payload = {"records": [other, selected, unreviewed, future]}
+            self.assertEqual(publish_payload(payload, config, path, send)["sent"], 1)
+            self.assertEqual(publish_payload(payload, config, path, send)["sent"], 0)
+        self.assertIn("Document oficial recuperat", sent[0])
+        self.assertIn("Publicat a la font oficial: 01.07.2026", sent[0])
+        self.assertIn("Localitzat el 13.08.2026 en una revisió retrospectiva.", sent[0])
+
     def test_long_caption_keeps_the_two_links_and_source(self) -> None:
         item = record("long", "Anunci municipal")
         item["summary"] = "La publicació tracta una qüestió municipal 🔎. " * 120
