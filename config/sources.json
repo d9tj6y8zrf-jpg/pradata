@@ -122,6 +122,18 @@
       "topic": "administracio"
     },
     {
+      "id": "dogc",
+      "name": "DOGC · Diari Oficial de la Generalitat",
+      "kind": "dogc_calendar",
+      "url": "https://dogc.gencat.cat/ca/inici/",
+      "days": 8,
+      "search_terms": [
+        "Pradell",
+        "Trucafort",
+        "Teixeta"
+      ]
+    },
+    {
       "id": "boe",
       "name": "BOE · Dades obertes",
       "kind": "boe_daily",

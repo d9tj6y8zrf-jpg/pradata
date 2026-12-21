@@ -20,6 +20,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Iterable
 
+from pradata.dogc import inspect as inspect_dogc
 from pradata.publication_policy import editorial_hold
 
 try:
@@ -947,6 +948,9 @@ def collect_source(
     detected_at = run_time.isoformat(timespec="seconds")
     today = run_time.date()
     kind = source["kind"]
+    if kind == "dogc_calendar":
+        # Candidates are not automatically inserted into public records or Telegram.
+        return [], inspect_dogc(source, run_time)
     records: list[dict[str, Any]] = []
     fingerprints: list[str] = []
     requests_ok = 0
