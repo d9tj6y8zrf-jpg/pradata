@@ -2,7 +2,7 @@
   "version": 1,
   "activation_at": "2026-08-13T14:47:56+02:00",
   "bootstrap_source_updated_at": "2026-08-13T11:41:29+02:00",
-  "source_updated_at": "2026-12-21T16:30:37+01:00",
+  "source_updated_at": "2026-12-21T22:20:02+01:00",
   "acknowledged_ids": [
     "aoc-actes-ple-15efb474d3d0e9c5ee",
     "aoc-actes-ple-a63bc59ed0c7331354",
@@ -54,6 +54,7 @@
     "seed-ppif-2026-00819",
     "seed-pressupost-2026-00706",
     "seed-tv3223-2026-06149",
+    "trucafort-ordre-dia-urbanisme-2026",
     "web-municipal-3e917206262c894e35",
     "web-municipal-4514ea344bf5d44280",
     "web-municipal-5a1033871b605f9094",
@@ -65,6 +66,7 @@
     "arc|2026-11-25|l’agencia de residus proposa 4.000 € per a dos expedients de retirada d’amiant a pradell|https://residus.gencat.cat/web/.content/home/consultes_i_tramits_-_nou/subvencions/subv_atorgades/mixtes/ajuts_2026/resol_TER_1547_2026_proposta_prov.pdf",
     "bopt|2026-11-27|la retribucio anual del lloc de secretaria puja a 48.000,06 €|https://aplicacions.dipta.cat/bopt/web/anunci/366929/increment-del-complement-de-desti-i-especific-del-lloc-de-treball-de-secretaria-aprovacio-ajuntament-pradell-de-la-teixeta",
     "contractacio|2026-12-15|enllumenat public de pradell: es publica el 2026 la formalitzacio del contracte del 2019|https://contractaciopublica.cat/ca/detall-publicacio/cc18ea7a-db2f-ae75-f4f2-8c41c006fd12/300971432",
+    "ctu-tarragona|2026-12-17|la renovacio del parc eolic de trucafort, a l’ordre del dia d’urbanisme|https://gencat.cat/territori/urbanisme/ctu_odd/CTUCT-odd-20261217.pdf",
     "dogc|2026-12-16|festes locals de pradell de la teixeta del 2027|https://portaldogc.gencat.cat/utilsEADOP/PDF/9816/2184885.pdf",
     "generalitat-ftn|2026-12-12|130.610,27 € del fons de transicio nuclear per al parc solar municipal|https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-parc-solar-municipal.pdf",
     "generalitat-ftn|2026-12-12|131.980,83 € del fons de transicio nuclear per a l’eficiencia energetica de la piscina|https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-eficiencia-energetica-piscina.pdf",
@@ -325,12 +327,23 @@
         "contractacio|2026-12-15|enllumenat public de pradell: es publica el 2026 la formalitzacio del contracte del 2019|https://contractaciopublica.cat/ca/detall-publicacio/cc18ea7a-db2f-ae75-f4f2-8c41c006fd12/300971432"
       ],
       "theme": "record:enllumenat-formalitzacio-2026"
+    },
+    {
+      "sent_at": "2026-12-21T21:22:18Z",
+      "message_id": 96,
+      "record_ids": [
+        "trucafort-ordre-dia-urbanisme-2026"
+      ],
+      "publication_keys": [
+        "ctu-tarragona|2026-12-17|la renovacio del parc eolic de trucafort, a l’ordre del dia d’urbanisme|https://gencat.cat/territori/urbanisme/ctu_odd/CTUCT-odd-20261217.pdf"
+      ],
+      "theme": "energia"
     }
   ],
-  "last_checked_at": "2026-12-21T15:33:30Z",
-  "last_success_at": "2026-12-21T15:33:30Z",
-  "last_sent_at": "2026-12-18T21:17:49Z",
+  "last_checked_at": "2026-12-21T21:22:18Z",
+  "last_success_at": "2026-12-21T21:22:18Z",
+  "last_sent_at": "2026-12-21T21:22:18Z",
   "pages_url": "https://d9tj6y8zrf-jpg.github.io/pradata/",
-  "pages_verified_at": "2026-12-21T15:33:30Z",
+  "pages_verified_at": "2026-12-21T21:22:18Z",
   "deferred_record_ids": []
 }
