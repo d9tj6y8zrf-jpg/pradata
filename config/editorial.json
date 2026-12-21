@@ -1,5 +1,7 @@
 {
-  "approved_council_urls": [],
+  "approved_council_urls": [
+    "https://seu-e.cat/documents/1234614/20627305/2026-07%2Bdecrets.pdf/f2150797-f9c3-4104-9fbc-dfe43feb976d#page=3"
+  ],
   "verified_records": [
     {
       "id": "bopt-5e6d37145563f40e52",
@@ -271,6 +273,23 @@
       "detected_at": "2026-12-21T22:25:17+01:00",
       "registry": "TER/4149/2026 · FUE-2021-02170724 · OTAATA20240346",
       "summary": "La declaració ambiental sobre la renovació de Trucafort és favorable amb condicions. El projecte situa un dels set molins nous a Pradell. Entre les mesures hi ha refer els murs de pedra seca que afectin les obres i concretar la compensació a les Serres de Pradell. No és l’aprovació urbanística ni el permís per construir.",
+      "topic": "territori",
+      "priority": "alta",
+      "status": "verificat",
+      "verification_method": "manual_document_review"
+    },
+    {
+      "id": "trucafort-informes-pradell-priorat-2026",
+      "public_entry_id": "trucafort-informes-pradell-priorat-2026",
+      "source_id": "consell-priorat",
+      "source_name": "DOGC i Consell Comarcal del Priorat",
+      "url": "https://seu-e.cat/documents/1234614/20627305/2026-07%2Bdecrets.pdf/f2150797-f9c3-4104-9fbc-dfe43feb976d#page=3",
+      "title": "Trucafort: què van demanar Pradell i el Consell Comarcal durant l’avaluació ambiental",
+      "date": "2026-11-18",
+      "published_at": "2026-11-18",
+      "detected_at": "2026-12-21T22:32:00+01:00",
+      "registry": "Decret 2026-0249 · expedient comarcal 1502/2020",
+      "summary": "El registre del Consell recull el tràmit del 2 de juliol. El DOGC del 18 de novembre resumeix que el Consell demanava desestimar la modificació i que l’Ajuntament de Pradell va presentar un informe per protegir el paisatge i la fauna, entre altres mesures. Són aportacions a l’avaluació, no la decisió final.",
       "topic": "territori",
       "priority": "alta",
       "status": "verificat",

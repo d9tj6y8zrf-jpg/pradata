@@ -15,6 +15,7 @@
   "entry_wait_seconds": 45,
   "entry_poll_seconds": 10,
   "retrospective_record_ids": [
-    "trucafort-declaracio-impacte-ambiental-2026"
+    "trucafort-declaracio-impacte-ambiental-2026",
+    "trucafort-informes-pradell-priorat-2026"
   ]
 }
