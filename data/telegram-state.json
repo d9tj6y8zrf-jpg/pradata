@@ -2,7 +2,7 @@
   "version": 1,
   "activation_at": "2026-08-13T14:47:56+02:00",
   "bootstrap_source_updated_at": "2026-08-13T11:41:29+02:00",
-  "source_updated_at": "2026-12-24T14:57:40+01:00",
+  "source_updated_at": "2026-12-25T14:54:03+01:00",
   "acknowledged_ids": [
     "aoc-actes-ple-15efb474d3d0e9c5ee",
     "aoc-actes-ple-a63bc59ed0c7331354",
@@ -366,10 +366,10 @@
       "theme": "record:trucafort-informes-pradell-priorat-2026"
     }
   ],
-  "last_checked_at": "2026-12-24T14:02:32Z",
-  "last_success_at": "2026-12-24T14:02:32Z",
+  "last_checked_at": "2026-12-25T14:06:13Z",
+  "last_success_at": "2026-12-25T14:06:13Z",
   "last_sent_at": "2026-12-21T21:45:17Z",
   "pages_url": "https://d9tj6y8zrf-jpg.github.io/pradata/",
-  "pages_verified_at": "2026-12-24T14:02:32Z",
+  "pages_verified_at": "2026-12-25T14:06:13Z",
   "deferred_record_ids": []
 }
