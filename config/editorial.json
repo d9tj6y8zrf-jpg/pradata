@@ -294,6 +294,35 @@
       "priority": "alta",
       "status": "verificat",
       "verification_method": "manual_document_review"
+    },
+    {
+      "id": "bopt-1a2df66d3cd252270b",
+      "public_entry_id": "pradata-bopt-1a2df66d3cd252270b",
+      "source_id": "bopt",
+      "source_name": "BOPT · Ajuntament de Pradell de la Teixeta",
+      "source_url": "https://aplicacions.dipta.cat/bopt/",
+      "url": "https://aplicacions.dipta.cat/bopt/web/anunci/367846/expedient-num-6-de-2026-de-modificacio-de-credit-aprovacio-definitiva-ajuntament-pradell-de-la-teixeta",
+      "primary_source_url": "https://aplicacions.dipta.cat/bopt/web/anunci/descarrega-pdf/367846",
+      "related_sources": [
+        {
+          "label": "Acta del Ple del 4 de novembre · punt 3",
+          "url": "https://media.seu-e.cat/acteca/4311530008/2026/3802a59f-05d5-4171-ab7c-30f3c3bafd68/Acta_Ple_5_2026_anonimitzada.pdf#page=5"
+        },
+        {
+          "label": "Anunci d’aprovació inicial del 9 de novembre",
+          "url": "https://aplicacions.dipta.cat/bopt/web/anunci/descarrega-pdf/366304"
+        }
+      ],
+      "title": "Aprovació definitiva del trasllat de 29.436,20 € del carrer de Dalt a la piscina",
+      "date": "2026-12-28",
+      "published_at": "2026-12-28",
+      "detected_at": "2026-12-28T09:19:00+01:00",
+      "registry": "2026-12002 · modificació de crèdit núm. 6/2026",
+      "summary": "El BOPT publica avui l’aprovació definitiva, amb efectes de l’1 de desembre, de la transferència de crèdit núm. 6/2026. Segons el punt 3 de l’acta del Ple del 4 de novembre, es traslladen 29.436,20 € de la partida de millora de l’accessibilitat del carrer de Dalt (1532/609.00) a la nova piscina municipal (342/621.00). La proposta va prosperar amb el vot de qualitat de l’alcaldessa després d’un empat a dos vots. L’anunci indica que no s’han presentat reclamacions ni suggeriments. És una transferència pressupostària, no una nova adjudicació ni un augment del pressupost total per aquest import. L’annex del BOPT mostra el pressupost municipal consolidat per capítols, amb 1.577.660,98 € de previsions definitives d’ingressos i despeses. La licitació de les obres de la piscina continua declarada deserta segons l’última publicació localitzada.",
+      "topic": "pressupost",
+      "priority": "alta",
+      "status": "verificat",
+      "verification_method": "manual_document_review"
     }
   ]
 }
