@@ -2,7 +2,7 @@
   "version": 1,
   "activation_at": "2026-08-13T14:47:56+02:00",
   "bootstrap_source_updated_at": "2026-08-13T11:41:29+02:00",
-  "source_updated_at": "2026-12-28T18:50:32+01:00",
+  "source_updated_at": "2026-12-28T22:01:53+01:00",
   "acknowledged_ids": [
     "aoc-actes-ple-15efb474d3d0e9c5ee",
     "aoc-actes-ple-a63bc59ed0c7331354",
@@ -34,6 +34,7 @@
     "cido-b27e1bcff8f2f845f7",
     "cido-d10df46733f32751fc",
     "cido-e391a15a4d820d05f2",
+    "coll-guix-licitacio-prevencio-incendis-2026",
     "consell-priorat-96b11b4fa44af3bba2",
     "consell-priorat-bdae0d21692714b7ee",
     "consell-priorat-f054ea849f204452c5",
@@ -70,6 +71,7 @@
     "bopt|2026-11-27|la retribucio anual del lloc de secretaria puja a 48.000,06 €|https://aplicacions.dipta.cat/bopt/web/anunci/366929/increment-del-complement-de-desti-i-especific-del-lloc-de-treball-de-secretaria-aprovacio-ajuntament-pradell-de-la-teixeta",
     "bopt|2026-12-28|aprovacio definitiva del trasllat de 29.436,20 € del carrer de dalt a la piscina|https://aplicacions.dipta.cat/bopt/web/anunci/367846/expedient-num-6-de-2026-de-modificacio-de-credit-aprovacio-definitiva-ajuntament-pradell-de-la-teixeta",
     "consell-priorat|2026-11-18|trucafort: que van demanar pradell i el consell comarcal durant l’avaluacio ambiental|https://seu-e.cat/documents/1234614/20627305/2026-07%2Bdecrets.pdf/f2150797-f9c3-4104-9fbc-dfe43feb976d",
+    "contractacio|2026-12-01|pradell i falset: a licitacio les actuacions forestals al coll del guix|https://contractaciopublica.cat/ca/detall-publicacio/2042466e-dd35-418f-8b2a-51b7711253d3/300956476",
     "contractacio|2026-12-15|enllumenat public de pradell: es publica el 2026 la formalitzacio del contracte del 2019|https://contractaciopublica.cat/ca/detall-publicacio/cc18ea7a-db2f-ae75-f4f2-8c41c006fd12/300971432",
     "ctu-tarragona|2026-12-17|la renovacio del parc eolic de trucafort, a l’ordre del dia d’urbanisme|https://gencat.cat/territori/urbanisme/ctu_odd/CTUCT-odd-20261217.pdf",
     "dogc|2026-11-18|trucafort: declaracio d’impacte ambiental favorable amb condicions|https://portaldogc.gencat.cat/utilsEADOP/PDF/9797/2180582.pdf",
@@ -377,14 +379,23 @@
         "bopt|2026-12-28|aprovacio definitiva del trasllat de 29.436,20 € del carrer de dalt a la piscina|https://aplicacions.dipta.cat/bopt/web/anunci/367846/expedient-num-6-de-2026-de-modificacio-de-credit-aprovacio-definitiva-ajuntament-pradell-de-la-teixeta"
       ],
       "theme": "pressupost"
+    },
+    {
+      "sent_at": "2026-12-28T21:04:30Z",
+      "message_id": 100,
+      "record_ids": [
+        "coll-guix-licitacio-prevencio-incendis-2026"
+      ],
+      "publication_keys": [
+        "contractacio|2026-12-01|pradell i falset: a licitacio les actuacions forestals al coll del guix|https://contractaciopublica.cat/ca/detall-publicacio/2042466e-dd35-418f-8b2a-51b7711253d3/300956476"
+      ],
+      "theme": "n-420"
     }
   ],
-  "last_checked_at": "2026-12-28T18:01:06Z",
-  "last_success_at": "2026-12-28T17:14:48Z",
-  "last_sent_at": "2026-12-28T08:26:17Z",
+  "last_checked_at": "2026-12-28T21:04:30Z",
+  "last_success_at": "2026-12-28T21:04:30Z",
+  "last_sent_at": "2026-12-28T21:04:30Z",
   "pages_url": "https://d9tj6y8zrf-jpg.github.io/pradata/",
-  "pages_verified_at": "2026-12-28T17:14:48Z",
-  "deferred_record_ids": [
-    "coll-guix-licitacio-prevencio-incendis-2026"
-  ]
+  "pages_verified_at": "2026-12-28T21:04:30Z",
+  "deferred_record_ids": []
 }
