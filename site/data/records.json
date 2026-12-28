@@ -2,7 +2,7 @@
   "meta": {
     "project": "PRADATA",
     "municipality": "Pradell de la Teixeta",
-    "updated_at": "2026-12-28T22:01:53+01:00",
+    "updated_at": "2026-12-28T22:14:21+01:00",
     "record_count": 332,
     "notice": "Inventari automatitzat i no exhaustiu. Cada dada s'ha de comprovar a la font oficial enllaçada."
   },
@@ -39,7 +39,7 @@
       "priority": "alta",
       "status": "verificat",
       "verification_method": "manual_document_review",
-      "last_seen_at": "2026-12-28T22:01:53+01:00"
+      "last_seen_at": "2026-12-28T22:14:21+01:00"
     },
     {
       "id": "trucafort-ordre-dia-urbanisme-2026",
@@ -737,32 +737,32 @@
       "primary_source_url": "https://contractaciopublica.cat/portal-api/descarrega-document/302861127/6A3D92DE0B35EAF6D6FE1EECF53BA610",
       "related_sources": [
         {
-          "label": "Plànol 7 · zones de manteniment i ampliació al Coll del Guix",
-          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302861127/6A3D92DE0B35EAF6D6FE1EECF53BA610#page=125"
+          "label": "Plànol 7 · zones de manteniment i ampliació (1 pàg.)",
+          "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/coll-guix/planol-7-coll-guix.pdf"
         },
         {
-          "label": "Plànol 1 · localització de les sis àrees estratègiques",
-          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302861127/6A3D92DE0B35EAF6D6FE1EECF53BA610#page=119"
+          "label": "Plànol 1 · localització de les sis àrees estratègiques (1 pàg.)",
+          "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/coll-guix/planol-1-situacio.pdf"
         },
         {
-          "label": "Memòria tècnica · ubicació i accessos",
-          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302861127/6A3D92DE0B35EAF6D6FE1EECF53BA610#page=6"
+          "label": "Memòria tècnica · ubicació i accessos (1 pàg.)",
+          "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/coll-guix/memoria-ubicacio-accessos.pdf"
         },
         {
-          "label": "Plec tècnic · detall de les actuacions i fotografies del Coll del Guix",
-          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302861127/6A3D92DE0B35EAF6D6FE1EECF53BA610#page=49"
+          "label": "Plec tècnic · actuacions i fotografies (2 pàg.)",
+          "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/coll-guix/plec-tecnic-coll-guix.pdf"
         },
         {
-          "label": "Pressupost del Coll del Guix · pàgines 115–116",
-          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302861127/6A3D92DE0B35EAF6D6FE1EECF53BA610#page=115"
+          "label": "Pressupost del Coll del Guix · extracte (2 pàg.)",
+          "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/coll-guix/pressupost-coll-guix.pdf"
         },
         {
           "label": "Memòria justificativa i aprovació de l’expedient",
-          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302861122/C7D5A89FC039DFEF96FF06BF8B1692FA#page=1"
+          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302861122/C7D5A89FC039DFEF96FF06BF8B1692FA"
         },
         {
           "label": "Antecedent: informació pública de setembre al DOGC",
-          "url": "https://portaldogc.gencat.cat/utilsEADOP/AppJava/PdfProviderServlet?documentId=1055259&language=es_ES&type=01"
+          "url": "https://portaldogc.gencat.cat/utilsEADOP/PDF/9759/2172222.pdf"
         }
       ],
       "title": "Pradell i Falset: a licitació les actuacions forestals al Coll del Guix",
@@ -4336,7 +4336,7 @@
       "date": "2026-11-04",
       "published_at": "2026-11-04",
       "detected_at": "2026-11-08T14:28:57+01:00",
-      "last_seen_at": "2026-12-28T22:01:53+01:00",
+      "last_seen_at": "2026-12-28T22:14:21+01:00",
       "source_id": "aoc-actes-ple",
       "source_name": "AOC · Actes del Ple",
       "source_url": "https://dadesobertes.seu-e.cat/api/action/datastore_search?resource_id=b5d370d0-7916-48b6-8a69-3c7fa62a1467&filters=%7B%22CODI_ENS%22%3A%224311530008%22%7D&limit=200",
@@ -4351,10 +4351,10 @@
       "recovered": true,
       "exclude_from_top10": true,
       "verification_method": "structured_official_dataset",
-      "verified_at": "2026-12-28T22:01:53+01:00",
+      "verified_at": "2026-12-28T22:14:21+01:00",
       "verification": {
         "method": "structured_official_dataset",
-        "verified_at": "2026-12-28T22:01:53+01:00",
+        "verified_at": "2026-12-28T22:14:21+01:00",
         "source_kind": "aoc_datastore",
         "checks": [
           "official_api",
@@ -4998,7 +4998,7 @@
       "date": "2026-09-24",
       "published_at": "2026-09-24",
       "detected_at": "2026-10-21T20:27:55+02:00",
-      "last_seen_at": "2026-12-28T22:01:53+01:00",
+      "last_seen_at": "2026-12-28T22:14:21+01:00",
       "source_id": "aoc-actes-ple",
       "source_name": "AOC · Actes del Ple",
       "source_url": "https://dadesobertes.seu-e.cat/api/action/datastore_search?resource_id=b5d370d0-7916-48b6-8a69-3c7fa62a1467&filters=%7B%22CODI_ENS%22%3A%224311530008%22%7D&limit=200",
@@ -5013,10 +5013,10 @@
       "recovered": true,
       "exclude_from_top10": true,
       "verification_method": "structured_official_dataset",
-      "verified_at": "2026-12-28T22:01:53+01:00",
+      "verified_at": "2026-12-28T22:14:21+01:00",
       "verification": {
         "method": "structured_official_dataset",
-        "verified_at": "2026-12-28T22:01:53+01:00",
+        "verified_at": "2026-12-28T22:14:21+01:00",
         "source_kind": "aoc_datastore",
         "checks": [
           "official_api",
@@ -5264,7 +5264,7 @@
       "title": "Pressupost i plantilla per a l'any 2026",
       "date": "",
       "detected_at": "2026-07-29T18:17:54+02:00",
-      "last_seen_at": "2026-12-28T22:01:53+01:00",
+      "last_seen_at": "2026-12-28T22:14:21+01:00",
       "source_id": "cido",
       "source_name": "CIDO · El meu municipi",
       "source_url": "https://cido.diba.cat/el-meu-municipi/43115/pradell-de-la-teixeta",
@@ -5280,7 +5280,7 @@
       "title": "Pressupost i plantilla per a l'any 2025",
       "date": "",
       "detected_at": "2026-07-29T18:17:54+02:00",
-      "last_seen_at": "2026-12-28T22:01:53+01:00",
+      "last_seen_at": "2026-12-28T22:14:21+01:00",
       "source_id": "cido",
       "source_name": "CIDO · El meu municipi",
       "source_url": "https://cido.diba.cat/el-meu-municipi/43115/pradell-de-la-teixeta",
@@ -5328,7 +5328,7 @@
       "title": "Plànol de delimitació de mesures de prevenció d'incendis ... forestals",
       "date": "",
       "detected_at": "2026-07-29T18:17:54+02:00",
-      "last_seen_at": "2026-12-28T22:01:53+01:00",
+      "last_seen_at": "2026-12-28T22:14:21+01:00",
       "source_id": "cido",
       "source_name": "CIDO · El meu municipi",
       "source_url": "https://cido.diba.cat/el-meu-municipi/43115/pradell-de-la-teixeta",
@@ -5344,7 +5344,7 @@
       "title": "Planejament urbanístic",
       "date": "",
       "detected_at": "2026-07-29T18:17:54+02:00",
-      "last_seen_at": "2026-12-28T22:01:53+01:00",
+      "last_seen_at": "2026-12-28T22:14:21+01:00",
       "source_id": "cido",
       "source_name": "CIDO · El meu municipi",
       "source_url": "https://cido.diba.cat/el-meu-municipi/43115/pradell-de-la-teixeta",
@@ -5360,7 +5360,7 @@
       "title": "Pla de protecció civil",
       "date": "",
       "detected_at": "2026-07-29T18:17:54+02:00",
-      "last_seen_at": "2026-12-28T22:01:53+01:00",
+      "last_seen_at": "2026-12-28T22:14:21+01:00",
       "source_id": "cido",
       "source_name": "CIDO · El meu municipi",
       "source_url": "https://cido.diba.cat/el-meu-municipi/43115/pradell-de-la-teixeta",
@@ -5376,7 +5376,7 @@
       "title": "Ordenança municipal núm. 22, sobre intervenció arquitectònica ... en façanes del municipi",
       "date": "",
       "detected_at": "2026-07-29T18:17:54+02:00",
-      "last_seen_at": "2026-12-28T22:01:53+01:00",
+      "last_seen_at": "2026-12-28T22:14:21+01:00",
       "source_id": "cido",
       "source_name": "CIDO · El meu municipi",
       "source_url": "https://cido.diba.cat/el-meu-municipi/43115/pradell-de-la-teixeta",
@@ -5392,7 +5392,7 @@
       "title": "Mapa de capacitat acústica",
       "date": "",
       "detected_at": "2026-07-29T18:17:54+02:00",
-      "last_seen_at": "2026-12-28T22:01:53+01:00",
+      "last_seen_at": "2026-12-28T22:14:21+01:00",
       "source_id": "cido",
       "source_name": "CIDO · El meu municipi",
       "source_url": "https://cido.diba.cat/el-meu-municipi/43115/pradell-de-la-teixeta",
@@ -5424,7 +5424,7 @@
       "title": "Calendari i padrons fiscals per a l'any 2026",
       "date": "",
       "detected_at": "2026-07-29T18:17:54+02:00",
-      "last_seen_at": "2026-12-28T22:01:53+01:00",
+      "last_seen_at": "2026-12-28T22:14:21+01:00",
       "source_id": "cido",
       "source_name": "CIDO · El meu municipi",
       "source_url": "https://cido.diba.cat/el-meu-municipi/43115/pradell-de-la-teixeta",
@@ -5440,7 +5440,7 @@
       "title": "Calendari i padrons fiscals per a l'any 2025",
       "date": "",
       "detected_at": "2026-07-29T18:17:54+02:00",
-      "last_seen_at": "2026-12-28T22:01:53+01:00",
+      "last_seen_at": "2026-12-28T22:14:21+01:00",
       "source_id": "cido",
       "source_name": "CIDO · El meu municipi",
       "source_url": "https://cido.diba.cat/el-meu-municipi/43115/pradell-de-la-teixeta",
@@ -5489,7 +5489,7 @@
       "date": "2026-06-25",
       "published_at": "2026-06-25",
       "detected_at": "2026-10-21T20:27:55+02:00",
-      "last_seen_at": "2026-12-28T22:01:53+01:00",
+      "last_seen_at": "2026-12-28T22:14:21+01:00",
       "source_id": "aoc-actes-ple",
       "source_name": "AOC · Actes del Ple",
       "source_url": "https://dadesobertes.seu-e.cat/api/action/datastore_search?resource_id=b5d370d0-7916-48b6-8a69-3c7fa62a1467&filters=%7B%22CODI_ENS%22%3A%224311530008%22%7D&limit=200",
@@ -5504,10 +5504,10 @@
       "recovered": true,
       "exclude_from_top10": true,
       "verification_method": "structured_official_dataset",
-      "verified_at": "2026-12-28T22:01:53+01:00",
+      "verified_at": "2026-12-28T22:14:21+01:00",
       "verification": {
         "method": "structured_official_dataset",
-        "verified_at": "2026-12-28T22:01:53+01:00",
+        "verified_at": "2026-12-28T22:14:21+01:00",
         "source_kind": "aoc_datastore",
         "checks": [
           "official_api",
@@ -5525,7 +5525,7 @@
       "date": "2026-05-19",
       "published_at": "2026-05-19",
       "detected_at": "2026-10-21T20:27:55+02:00",
-      "last_seen_at": "2026-12-28T22:01:53+01:00",
+      "last_seen_at": "2026-12-28T22:14:21+01:00",
       "source_id": "aoc-actes-ple",
       "source_name": "AOC · Actes del Ple",
       "source_url": "https://dadesobertes.seu-e.cat/api/action/datastore_search?resource_id=b5d370d0-7916-48b6-8a69-3c7fa62a1467&filters=%7B%22CODI_ENS%22%3A%224311530008%22%7D&limit=200",
@@ -5540,10 +5540,10 @@
       "recovered": true,
       "exclude_from_top10": true,
       "verification_method": "structured_official_dataset",
-      "verified_at": "2026-12-28T22:01:53+01:00",
+      "verified_at": "2026-12-28T22:14:21+01:00",
       "verification": {
         "method": "structured_official_dataset",
-        "verified_at": "2026-12-28T22:01:53+01:00",
+        "verified_at": "2026-12-28T22:14:21+01:00",
         "source_kind": "aoc_datastore",
         "checks": [
           "official_api",
@@ -5577,7 +5577,7 @@
       "date": "2026-03-26",
       "published_at": "2026-03-26",
       "detected_at": "2026-10-21T20:27:55+02:00",
-      "last_seen_at": "2026-12-28T22:01:53+01:00",
+      "last_seen_at": "2026-12-28T22:14:21+01:00",
       "source_id": "aoc-actes-ple",
       "source_name": "AOC · Actes del Ple",
       "source_url": "https://dadesobertes.seu-e.cat/api/action/datastore_search?resource_id=b5d370d0-7916-48b6-8a69-3c7fa62a1467&filters=%7B%22CODI_ENS%22%3A%224311530008%22%7D&limit=200",
@@ -5592,10 +5592,10 @@
       "recovered": true,
       "exclude_from_top10": true,
       "verification_method": "structured_official_dataset",
-      "verified_at": "2026-12-28T22:01:53+01:00",
+      "verified_at": "2026-12-28T22:14:21+01:00",
       "verification": {
         "method": "structured_official_dataset",
-        "verified_at": "2026-12-28T22:01:53+01:00",
+        "verified_at": "2026-12-28T22:14:21+01:00",
         "source_kind": "aoc_datastore",
         "checks": [
           "official_api",
