@@ -327,6 +327,43 @@
       "priority": "alta",
       "status": "verificat",
       "verification_method": "manual_document_review"
+    },
+    {
+      "id": "coll-guix-licitacio-prevencio-incendis-2026",
+      "public_entry_id": "coll-guix-licitacio-prevencio-incendis-2026",
+      "source_id": "contractacio",
+      "source_name": "Contractació Pública · Forestal Catalana, SA",
+      "source_url": "https://contractaciopublica.cat/ca/perfils-contractant/detall/329339",
+      "url": "https://contractaciopublica.cat/ca/detall-publicacio/2042466e-dd35-418f-8b2a-51b7711253d3/300956476",
+      "primary_source_url": "https://contractaciopublica.cat/portal-api/descarrega-document/302861127/6A3D92DE0B35EAF6D6FE1EECF53BA610",
+      "related_sources": [
+        {
+          "label": "Plànol 7 · zones de manteniment i ampliació al Coll del Guix",
+          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302861127/6A3D92DE0B35EAF6D6FE1EECF53BA610#page=125"
+        },
+        {
+          "label": "Pressupost del Coll del Guix · pàgines 115–116",
+          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302861127/6A3D92DE0B35EAF6D6FE1EECF53BA610#page=115"
+        },
+        {
+          "label": "Memòria justificativa i aprovació de l’expedient",
+          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302861122/C7D5A89FC039DFEF96FF06BF8B1692FA#page=1"
+        },
+        {
+          "label": "Antecedent: informació pública de setembre al DOGC",
+          "url": "https://portaldogc.gencat.cat/utilsEADOP/AppJava/PdfProviderServlet?documentId=1055259&language=es_ES&type=01"
+        }
+      ],
+      "title": "A licitació les actuacions forestals de prevenció d’incendis al Coll del Guix",
+      "date": "2026-12-01",
+      "published_at": "2026-12-01",
+      "detected_at": "2026-12-28T18:12:00+01:00",
+      "registry": "BTP-0512-22 · anunci de licitació",
+      "summary": "Forestal Catalana va publicar l’1 de desembre la licitació d’un projecte de prevenció d’incendis que inclou el Coll del Guix, entre Pradell de la Teixeta i Falset. És la fase posterior a la informació pública del 28 de setembre. El pressupost de licitació del conjunt d’actuacions és de 101.360,68 € sense IVA (122.646,42 € amb IVA segons el portal). El pressupost d’execució material específic del Coll del Guix (ambdós municipis) és de 30.100,41 €, abans de despeses generals, benefici industrial i IVA. El projecte preveu manteniment de 13,423 ha i ampliació de 8,335 ha, amb aclarides i estassades selectives. El plànol 7 en mostra les zones concretes. A 28 de desembre, el termini de presentació d’ofertes continua obert fins al dia 31 a les 14 h. No consta adjudicació ni inici dels treballs. Localitzada en la revisió retrospectiva del 28 de desembre.",
+      "topic": "territori",
+      "priority": "alta",
+      "status": "verificat",
+      "verification_method": "manual_document_review"
     }
   ]
 }
