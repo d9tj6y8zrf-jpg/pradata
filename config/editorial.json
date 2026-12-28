@@ -382,7 +382,7 @@
       "source_id": "dogc",
       "source_name": "DOGC · Departament d’Agricultura, Ramaderia, Pesca i Alimentació",
       "source_url": "https://dogc.gencat.cat/",
-      "url": "https://portaldogc.gencat.cat/utilsEADOP/PDF/9726/2166468.pdf",
+      "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/retrospectiva-2026-12-28/colada-les-basses-dogc.pdf",
       "primary_source_url": "https://portaldogc.gencat.cat/utilsEADOP/PDF/9726/2166468.pdf",
       "title": "Informació pública de la modificació del camí ramader Colada de les Basses",
       "date": "2026-08-10",
@@ -443,7 +443,7 @@
       "source_name": "Contractació Pública · Diputació de Tarragona",
       "source_url": "https://contractaciopublica.cat/",
       "url": "https://contractaciopublica.cat/ca/detall-publicacio/5b67daae-d19e-4ff4-805c-8c52471e60f3/300918929",
-      "primary_source_url": "https://contractaciopublica.cat/ca/detall-publicacio/5b67daae-d19e-4ff4-805c-8c52471e60f3/300918929",
+      "primary_source_url": "https://contractaciopublica.cat/portal-api/descarrega-document/302357462/79C30855DD847FD005DC019DD49778E5",
       "title": "Formalitzat el contracte de diagnosi de clavegueram que inclou Pradell",
       "date": "2026-10-28",
       "registry": "8004330008-2026-0003835 · lot 2",
@@ -451,6 +451,10 @@
       "topic": "contractacio",
       "priority": "alta",
       "related_sources": [
+        {
+          "label": "Publicació de la formalització del contracte · fitxa oficial",
+          "url": "https://contractaciopublica.cat/ca/detall-publicacio/5b67daae-d19e-4ff4-805c-8c52471e60f3/300918929"
+        },
         {
           "label": "Memòria justificativa · pressupost estimat per municipi, pàgina 15",
           "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/retrospectiva-2026-12-28/clavegueram-assignacio-pradell.pdf"
