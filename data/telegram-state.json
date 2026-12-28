@@ -2,7 +2,7 @@
   "version": 1,
   "activation_at": "2026-08-13T14:47:56+02:00",
   "bootstrap_source_updated_at": "2026-08-13T11:41:29+02:00",
-  "source_updated_at": "2026-12-28T18:12:40+01:00",
+  "source_updated_at": "2026-12-28T18:50:32+01:00",
   "acknowledged_ids": [
     "aoc-actes-ple-15efb474d3d0e9c5ee",
     "aoc-actes-ple-a63bc59ed0c7331354",
@@ -379,10 +379,12 @@
       "theme": "pressupost"
     }
   ],
-  "last_checked_at": "2026-12-28T17:14:48Z",
+  "last_checked_at": "2026-12-28T18:01:06Z",
   "last_success_at": "2026-12-28T17:14:48Z",
   "last_sent_at": "2026-12-28T08:26:17Z",
   "pages_url": "https://d9tj6y8zrf-jpg.github.io/pradata/",
   "pages_verified_at": "2026-12-28T17:14:48Z",
-  "deferred_record_ids": []
+  "deferred_record_ids": [
+    "coll-guix-licitacio-prevencio-incendis-2026"
+  ]
 }
