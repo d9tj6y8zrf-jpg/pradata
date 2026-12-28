@@ -376,6 +376,168 @@
       "priority": "alta",
       "status": "verificat",
       "verification_method": "manual_document_review"
+    },
+    {
+      "id": "colada-les-basses-informacio-publica-2026",
+      "source_id": "dogc",
+      "source_name": "DOGC · Departament d’Agricultura, Ramaderia, Pesca i Alimentació",
+      "source_url": "https://dogc.gencat.cat/",
+      "url": "https://portaldogc.gencat.cat/utilsEADOP/PDF/9726/2166468.pdf",
+      "primary_source_url": "https://portaldogc.gencat.cat/utilsEADOP/PDF/9726/2166468.pdf",
+      "title": "Informació pública de la modificació del camí ramader Colada de les Basses",
+      "date": "2026-08-10",
+      "registry": "DOGC 9726 · CVE-DOGC-A-26215108-2026",
+      "summary": "El Departament d’Agricultura va sotmetre a informació pública la modificació d’un tram del camí ramader Colada de les Basses, de titularitat de la Generalitat, per construir una nau d’una explotació avícola. El nou tram proposat té 360,5 metres de llarg i 5 metres d’ample i se situa dins la parcel·la 58, polígon 5, al costat de la N-420. L’anunci obria un període d’un mes per examinar l’expedient i presentar al·legacions. No equival a una autorització definitiva; no s’ha localitzat la resolució final ni el plànol del nou traçat. El mapa orientatiu mostra el camí classificat i la parcel·la, no el recorregut nou. Recuperada en la revisió retrospectiva del 28 de desembre de 2026.",
+      "topic": "territori",
+      "priority": "alta",
+      "related_sources": [
+        {
+          "label": "Mapa orientatiu · camí classificat i parcel·les (elaboració pròpia amb cartografia oficial)",
+          "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/retrospectiva-2026-12-28/colada-les-basses-mapa.png"
+        },
+        {
+          "label": "Cartografia oficial de camins ramaders de Catalunya",
+          "url": "https://agricultura.gencat.cat/ca/detalls/Article/Camins-ramaders"
+        }
+      ],
+      "public_entry_id": "pradata-colada-les-basses-informacio-publica-2026",
+      "published_at": "2026-08-10",
+      "detected_at": "2026-12-28T22:39:00+01:00",
+      "last_seen_at": "2026-12-28T22:39:00+01:00",
+      "status": "verificat",
+      "verification_method": "manual_document_review"
+    },
+    {
+      "id": "variant-tv3223-inadmissio-recurs-2026",
+      "source_id": "bopt",
+      "source_name": "BOPT · Diputació de Tarragona",
+      "source_url": "https://aplicacions.dipta.cat/bopt/",
+      "url": "https://aplicacions.dipta.cat/bopt/web/anunci/365024",
+      "primary_source_url": "https://aplicacions.dipta.cat/bopt/web/anunci/descarrega-pdf/365024",
+      "title": "Variant de Pradell: el Ple de la Diputació inadmet un recurs contra l’aprovació definitiva",
+      "date": "2026-10-08",
+      "registry": "BOPT 2026-09231 · Ple de 2 d’octubre, punt 18",
+      "summary": "El Ple de la Diputació de Tarragona del 2 d’octubre va acordar no admetre a tràmit un recurs de reposició contra l’acord de 26 de juny que aprovava definitivament el projecte de condicionament de la TV-3223 i la variant de Pradell de la Teixeta (tram N-420 a Pradell). L’extracte del Ple es va publicar al BOPT el 8 d’octubre. La inadmissió no és una resolució sobre el fons del recurs ni acredita l’adjudicació o l’inici de les obres. Recuperada en la revisió retrospectiva del 28 de desembre de 2026.",
+      "topic": "urbanisme_i_obres",
+      "priority": "alta",
+      "related_sources": [
+        {
+          "label": "Punt 18 del Ple · extracte de la pàgina 2 (dada personal omesa)",
+          "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/retrospectiva-2026-12-28/variant-acord-ple-punt18.pdf"
+        },
+        {
+          "label": "Antecedent: aprovació definitiva del projecte (BOPT 2 de juliol)",
+          "url": "https://aplicacions.dipta.cat/bopt/web/anunci/descarrega-pdf/361699"
+        }
+      ],
+      "public_entry_id": "pradata-variant-tv3223-inadmissio-recurs-2026",
+      "published_at": "2026-10-08",
+      "detected_at": "2026-12-28T22:39:00+01:00",
+      "last_seen_at": "2026-12-28T22:39:00+01:00",
+      "status": "verificat",
+      "verification_method": "manual_document_review"
+    },
+    {
+      "id": "clavegueram-dipta-formalitzacio-2026",
+      "source_id": "contractacio",
+      "source_name": "Contractació Pública · Diputació de Tarragona",
+      "source_url": "https://contractaciopublica.cat/",
+      "url": "https://contractaciopublica.cat/ca/detall-publicacio/5b67daae-d19e-4ff4-805c-8c52471e60f3/300918929",
+      "primary_source_url": "https://contractaciopublica.cat/ca/detall-publicacio/5b67daae-d19e-4ff4-805c-8c52471e60f3/300918929",
+      "title": "Formalitzat el contracte de diagnosi de clavegueram que inclou Pradell",
+      "date": "2026-10-28",
+      "registry": "8004330008-2026-0003835 · lot 2",
+      "summary": "La Diputació de Tarragona ha formalitzat el lot 2 del servei de diagnosi del clavegueram municipal amb Sociedad General de Aguas de Barcelona, SAU, per 308.710,58 € amb IVA (255.132,71 € sense IVA), amb una durada de tres anys. La memòria inicial del contracte identifica Pradell amb una estimació de 5.405,54 € amb IVA (4.467,39 € de base i 938,15 € d’IVA). Es preveuen inspeccions amb càmera, informes, imatges, vídeos i dades cartogràfiques, així com eventuals neteges i reparacions puntuals. L’import municipal és una estimació inicial, no una subvenció, una despesa real acreditada ni una actuació ja executada. La data dels treballs s’ha de coordinar amb l’Ajuntament. Recuperada en la revisió retrospectiva del 28 de desembre de 2026.",
+      "topic": "contractacio",
+      "priority": "alta",
+      "related_sources": [
+        {
+          "label": "Memòria justificativa · pressupost estimat per municipi, pàgina 15",
+          "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/retrospectiva-2026-12-28/clavegueram-assignacio-pradell.pdf"
+        },
+        {
+          "label": "Plec tècnic · abast i tasques, pàgines 2–3",
+          "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/retrospectiva-2026-12-28/clavegueram-abast-tecnic.pdf"
+        },
+        {
+          "label": "Memòria justificativa original completa",
+          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302357462/79C30855DD847FD005DC019DD49778E5"
+        },
+        {
+          "label": "Plec tècnic original complet",
+          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302357460/DEE56A6149392A1F742DA8357BA0B492"
+        }
+      ],
+      "public_entry_id": "pradata-clavegueram-dipta-formalitzacio-2026",
+      "published_at": "2026-10-28",
+      "detected_at": "2026-12-28T22:39:00+01:00",
+      "last_seen_at": "2026-12-28T22:39:00+01:00",
+      "status": "verificat",
+      "verification_method": "manual_document_review"
+    },
+    {
+      "id": "festes-ecataleg-dipta-2026",
+      "source_id": "diputacio-junta-govern",
+      "source_name": "Diputació de Tarragona · Junta de Govern",
+      "source_url": "https://seuelectronica.dipta.cat/",
+      "url": "https://seuelectronica.dipta.cat/tauler-d-anuncis/-/asset_publisher/utVTp3FlKuc1/content/anunci-de-la-publicaci%25C3%25B3-de-l-acta-de-la-junta-de-govern-del-dia-06-10-2026?_com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_utVTp3FlKuc1_assetEntryId=29664587",
+      "primary_source_url": "https://seuelectronica.dipta.cat/documents/20182/28846817/ANUNCI%2Bde%2Bla%2Bpublicaci%C3%B3%2Bde%2Bl%27acta%2Bde%2Bla%2BJunta%2Bde%2BGovern%2Bdel%2Bdia%2B06-10-2026.pdf/595ab03f-92db-853b-3b11-d1a2f5fd2bb1?t=1793366133678",
+      "title": "10.353,45 € concedits per cinc actuacions culturals de les festes de juliol a Pradell",
+      "date": "2026-10-30",
+      "registry": "Junta de Govern del 6 d’octubre de 2026 · punt 8 · e-catàleg",
+      "summary": "La Junta de Govern de la Diputació del 6 d’octubre va concedir i reconèixer l’obligació de cinc ajuts de l’e-catàleg a l’Ajuntament de Pradell, segons l’acta publicada el 30 d’octubre. El 18 de juliol: Orquestra Melodia (6.292 €), EnViu So i Llum (1.748,45 €) i Stromboli Jazz Band (1.650 €). El 19 de juliol: Batukats del Bolet (300 €) i Sound Luxe & DJ Pepe’s (363 €). Total: 10.353,45 €. L’acord acredita concessió i reconeixement de l’obligació, no el pagament bancari. Recuperada en la revisió retrospectiva del 28 de desembre de 2026.",
+      "topic": "subvencions",
+      "priority": "informativa",
+      "related_sources": [
+        {
+          "label": "Acta · cinc ajuts a Pradell, extracte de la pàgina 60",
+          "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/retrospectiva-2026-12-28/festes-ecataleg-pradell.pdf"
+        }
+      ],
+      "public_entry_id": "pradata-festes-ecataleg-dipta-2026",
+      "published_at": "2026-10-30",
+      "detected_at": "2026-12-28T22:39:00+01:00",
+      "last_seen_at": "2026-12-28T22:39:00+01:00",
+      "status": "verificat",
+      "verification_method": "manual_document_review"
+    },
+    {
+      "id": "pla-agrari-priorat-fase2-adjudicacio-2026",
+      "source_id": "contractacio",
+      "source_name": "Contractació Pública · Departament d’Agricultura, Ramaderia, Pesca i Alimentació",
+      "source_url": "https://contractaciopublica.cat/",
+      "url": "https://contractaciopublica.cat/ca/detall-publicacio/9cc1616a-5261-4287-b210-ee642be6a063/300969763",
+      "primary_source_url": "https://contractaciopublica.cat/portal-api/descarrega-document/302907160/269A56A2CD569D505E1D1989FFAADA0E",
+      "title": "Adjudicada la redacció de la segona fase del Pla territorial agrari del Priorat",
+      "date": "2026-12-14",
+      "registry": "AG-2026-985 · lot 2 Priorat",
+      "summary": "La Generalitat adjudica a Instituto Imedes, SL la redacció dels documents necessaris per tramitar l’aprovació inicial, informació pública i avaluació ambiental estratègica del Pla territorial sectorial agrari específic del Priorat. El contracte del lot 2 ascendeix a 83.054,40 € amb IVA (68.640 € sense IVA), amb anualitats 2026–2028. El plec inclou expressament Pradell dins dels 23 municipis de la comarca. La diagnosi prèvia i els mapes provisionals analitzen l’activitat agrària, els valors ambientals i les característiques territorials. No consta una actuació o partida específica assignada a Pradell, ni una aprovació definitiva del pla. És un contracte de redacció per a tota la comarca, no una licitació d’obres ni una subvenció municipal. Recuperada en la revisió retrospectiva del 28 de desembre de 2026.",
+      "topic": "territori",
+      "priority": "informativa",
+      "related_sources": [
+        {
+          "label": "Resolució d’adjudicació · import del lot 2, pàgina 6",
+          "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/retrospectiva-2026-12-28/pla-agrari-adjudicacio.pdf"
+        },
+        {
+          "label": "Plec tècnic · àmbit territorial i menció de Pradell, pàgina 4",
+          "url": "https://d9tj6y8zrf-jpg.github.io/pradata/documents/retrospectiva-2026-12-28/pla-agrari-ambit-pradell.pdf"
+        },
+        {
+          "label": "Plec tècnic original complet",
+          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302635176/C3B5516E7E33E3B4804121D3DD4D1C67"
+        },
+        {
+          "label": "Diagnosi i mapes oficials (versió preliminar)",
+          "url": "https://agricultura.gencat.cat/ca/ambits/desenvolupament-rural/espais-agraris/pla-territorial-sectorial-agrari-especific-priorat"
+        }
+      ],
+      "public_entry_id": "pradata-pla-agrari-priorat-fase2-adjudicacio-2026",
+      "published_at": "2026-12-14",
+      "detected_at": "2026-12-28T22:39:00+01:00",
+      "last_seen_at": "2026-12-28T22:39:00+01:00",
+      "status": "verificat",
+      "verification_method": "manual_document_review"
     }
   ]
 }
