@@ -1,0 +1,54 @@
+name: Corregeix només l’avís de Telegram 99
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/corregeix-telegram-99.yml"
+permissions:
+  contents: read
+jobs:
+  corregeix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Afegeix la fitxa oficial al peu de foto existent
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request, urllib.error
+          from pathlib import Path
+          config = json.loads(Path("config/telegram.json").read_text())
+          state = json.loads(Path("data/telegram-state.json").read_text())
+          record_id = "bopt-1a2df66d3cd252270b"
+          message_id = 99
+          assert config["channel"] == "@pradellteixeta"
+          matches = [s for s in state["sent"] if s.get("message_id") == message_id]
+          assert len(matches) == 1 and matches[0].get("record_ids") == [record_id], "Identitat del missatge no confirmada"
+          editorial = json.loads(Path("config/editorial.json").read_text())
+          rows = [r for r in editorial["verified_records"] if r["id"] == record_id]
+          assert len(rows) == 1 and rows[0]["status"] == "verificat" and "2026-12002" in rows[0]["registry"]
+          caption = "🟢 Nova publicació verificada\n\nAprovació definitiva del trasllat de 29.436,20 € del carrer de Dalt a la piscina\n\nPublicada: 28.12.2026 · Detectada: 28.12.2026\nFont: BOPT · Ajuntament de Pradell de la Teixeta\n\nLa modificació de crèdit núm. 6/2026, aprovada definitivament l’1 de desembre, trasllada 29.436,20 € de la millora de l’accessibilitat del carrer de Dalt a la nova piscina municipal. Es tracta d’una transferència pressupostària, no d’una nova adjudicació. La licitació continua declarada deserta segons l’última publicació localitzada.\n\n📄 Anunci original al BOPT (fitxa web):\nhttps://aplicacions.dipta.cat/bopt/web/anunci/367846\n\nPDF oficial:\nhttps://aplicacions.dipta.cat/bopt/web/anunci/descarrega-pdf/367846\n\n👉 Veure la publicació a Pradell360:\nhttps://pradell360.cat/fitxa/pradata-bopt-1a2df66d3cd252270b?utm_source=telegram&utm_medium=channel&utm_campaign=pradata&preview=4\n\n📲 Rep totes les novetats al canal de Telegram:\nhttps://t.me/pradellteixeta"
+          assert len(caption.encode("utf-16-le")) // 2 <= 1024
+          token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          assert token, "Falta el secret de Telegram"
+          body = json.dumps({"chat_id": config["channel"], "message_id": message_id, "caption": caption, "show_caption_above_media": False},ensure_ascii=False).encode()
+          req = urllib.request.Request("https://api.telegram.org/bot" + token + "/editMessageCaption", data=body, headers={"Content-Type":"application/json"}, method="POST")
+          try:
+              with urllib.request.urlopen(req,timeout=40) as res:
+                  data = json.load(res)
+          except urllib.error.HTTPError as error:
+              response = json.loads(error.read())
+              description = response.get("description","")
+              if error.code == 400 and "message is not modified" in description.lower():
+                  print("L’avís ja té exactament el peu de foto demanat.")
+                  raise SystemExit(0)
+              raise SystemExit(f"Telegram HTTP {error.code}: {description}") from None
+          msg = data.get("result",{})
+          assert data.get("ok") and msg.get("message_id") == message_id and msg.get("photo") and msg.get("caption") == caption, "Telegram no ha confirmat l’edició"
+          print("Confirmat: missatge 99 editat, foto conservada i enllaç de la fitxa oficial del BOPT present.")
+          PY
