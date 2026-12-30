@@ -1257,7 +1257,16 @@ def merge_results(
                 continue
             old_fingerprint = record_core_fingerprint(existing)
             new_fingerprint = record_core_fingerprint(item)
-            item["detected_at"] = existing.get("detected_at", item["detected_at"])
+            # Preserve the first sighting of the reference, separately from
+            # detection of a new official publication in the same dossier.
+            old_publication = existing.get("published_at") or existing.get("date") or ""
+            new_publication = item.get("published_at") or item.get("date") or ""
+            old_detection = existing.get("detected_at") or item["detected_at"]
+            item["first_detected_at"] = existing.get("first_detected_at") or old_detection
+            if (new_publication and old_publication != new_publication):
+                item["detected_at"] = timestamp
+            else:
+                item["detected_at"] = old_detection
             records_by_id[item["id"]] = {**existing, **item}
             if old_fingerprint != new_fingerprint:
                 history.append(
