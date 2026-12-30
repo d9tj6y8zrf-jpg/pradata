@@ -2,7 +2,7 @@
   "version": 1,
   "activation_at": "2026-08-13T14:47:56+02:00",
   "bootstrap_source_updated_at": "2026-08-13T11:41:29+02:00",
-  "source_updated_at": "2026-12-29T16:04:59+01:00",
+  "source_updated_at": "2026-12-30T15:24:47+01:00",
   "acknowledged_ids": [
     "aoc-actes-ple-15efb474d3d0e9c5ee",
     "aoc-actes-ple-a63bc59ed0c7331354",
@@ -11,6 +11,7 @@
     "aoc-pressupostos-plantilles-12871",
     "aoc-pressupostos-plantilles-12887",
     "aoc-pressupostos-plantilles-43a20ee85358c1a2e9",
+    "aoc-pressupostos-plantilles-8e200fe2fb35a59622",
     "bopt-141566f61c2ea5d2ec",
     "bopt-1a2df66d3cd252270b",
     "bopt-1e4a02f5489c744c75",
@@ -67,6 +68,7 @@
   "acknowledged_publication_keys": [
     "aoc-pressupostos-plantilles|2026-08-26|pressupost i plantilla per a l'any 2025|https://cido.diba.cat/normativa_local/18983785",
     "aoc-pressupostos-plantilles|2026-11-09|pressupost i plantilla per a l'any 2026|https://cido.diba.cat/normativa_local/20850757",
+    "aoc-pressupostos-plantilles|2026-12-28|pressupost i plantilla per a l'any 2026|https://cido.diba.cat/normativa_local/20850757",
     "arc|2026-11-25|l’agencia de residus proposa 4.000 € per a dos expedients de retirada d’amiant a pradell|https://residus.gencat.cat/web/.content/home/consultes_i_tramits_-_nou/subvencions/subv_atorgades/mixtes/ajuts_2026/resol_TER_1547_2026_proposta_prov.pdf",
     "bopt|2026-11-27|la retribucio anual del lloc de secretaria puja a 48.000,06 €|https://aplicacions.dipta.cat/bopt/web/anunci/366929/increment-del-complement-de-desti-i-especific-del-lloc-de-treball-de-secretaria-aprovacio-ajuntament-pradell-de-la-teixeta",
     "bopt|2026-12-28|aprovacio definitiva del trasllat de 29.436,20 € del carrer de dalt a la piscina|https://aplicacions.dipta.cat/bopt/web/anunci/367846/expedient-num-6-de-2026-de-modificacio-de-credit-aprovacio-definitiva-ajuntament-pradell-de-la-teixeta",
@@ -390,12 +392,23 @@
         "contractacio|2026-12-01|pradell i falset: a licitacio les actuacions forestals al coll del guix|https://contractaciopublica.cat/ca/detall-publicacio/2042466e-dd35-418f-8b2a-51b7711253d3/300956476"
       ],
       "theme": "n-420"
+    },
+    {
+      "sent_at": "2026-12-30T14:29:37Z",
+      "message_id": 101,
+      "record_ids": [
+        "aoc-pressupostos-plantilles-8e200fe2fb35a59622"
+      ],
+      "publication_keys": [
+        "aoc-pressupostos-plantilles|2026-12-28|pressupost i plantilla per a l'any 2026|https://cido.diba.cat/normativa_local/20850757"
+      ],
+      "theme": "pressupost"
     }
   ],
-  "last_checked_at": "2026-12-29T15:08:15Z",
-  "last_success_at": "2026-12-29T15:08:15Z",
-  "last_sent_at": "2026-12-28T21:04:30Z",
+  "last_checked_at": "2026-12-30T14:29:37Z",
+  "last_success_at": "2026-12-30T14:29:37Z",
+  "last_sent_at": "2026-12-30T14:29:37Z",
   "pages_url": "https://d9tj6y8zrf-jpg.github.io/pradata/",
-  "pages_verified_at": "2026-12-29T15:08:15Z",
+  "pages_verified_at": "2026-12-30T14:29:37Z",
   "deferred_record_ids": []
 }
