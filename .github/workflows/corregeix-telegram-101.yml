@@ -1,0 +1,51 @@
+name: Corregeix només les dates de l’avís de Telegram 101
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/corregeix-telegram-101.yml"
+permissions:
+  contents: read
+jobs:
+  corregeix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Edita únicament el peu de foto existent, sense enviar ni esborrar missatges
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request, urllib.error
+          from pathlib import Path
+          config = json.loads(Path("config/telegram.json").read_text())
+          state = json.loads(Path("data/telegram-state.json").read_text())
+          record_id = "aoc-pressupostos-plantilles-8e200fe2fb35a59622"
+          message_id = 101
+          assert config["channel"] == "@pradellteixeta"
+          matches = [s for s in state["sent"] if s.get("message_id") == message_id]
+          assert len(matches) == 1 and matches[0].get("record_ids") == [record_id], "Identitat del missatge no confirmada"
+          caption = "🟢 Nova publicació verificada\n\nPressupost i plantilla per a l'any 2026 · actualització de la fitxa CIDO\n\nPublicació oficial: 28.12.2026 · Detectada: 30.12.2026\nPublicada a Telegram: 30.12.2026\nFont: AOC · Pressupostos i plantilles (CIDO)\n\nLa fitxa del pressupost incorpora l'aprovació definitiva de la modificació pressupostària núm. 6/2026, publicada al BOPT el 28 de desembre. No és una nova aprovació del pressupost general. Pradell360 ja va informar del mateix expedient a partir del BOPT el dia 28; aquesta notificació correspon a la font AOC/CIDO.\n\n📄 Fitxa oficial CIDO:\nhttps://cido.diba.cat/normativa_local/20850757\n\n👉 Veure la publicació a Pradell360:\nhttps://pradell360.cat/fitxa/pradata-aoc-pressupostos-plantilles-8e200fe2fb35a59622?utm_source=telegram&utm_medium=channel&utm_campaign=pradata&preview=4\n\n📲 Rep totes les novetats al canal de Telegram:\nhttps://t.me/pradellteixeta"
+          assert len(caption.encode("utf-16-le")) // 2 <= 1024
+          token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          assert token, "Falta el secret de Telegram"
+          body = json.dumps({"chat_id": config["channel"], "message_id": message_id, "caption": caption, "show_caption_above_media": False},ensure_ascii=False).encode()
+          req = urllib.request.Request("https://api.telegram.org/bot" + token + "/editMessageCaption", data=body, headers={"Content-Type":"application/json"}, method="POST")
+          try:
+              with urllib.request.urlopen(req,timeout=40) as res:
+                  data = json.load(res)
+          except urllib.error.HTTPError as error:
+              response = json.loads(error.read())
+              description = response.get("description","")
+              if error.code == 400 and "message is not modified" in description.lower():
+                  print("L’avís ja té exactament el peu de foto demanat.")
+                  raise SystemExit(0)
+              raise SystemExit(f"Telegram HTTP {error.code}: {description}") from None
+          msg = data.get("result",{})
+          assert data.get("ok") and msg.get("message_id") == message_id and msg.get("photo") and msg.get("caption") == caption, "Telegram no ha confirmat l’edició"
+          print("Confirmat: missatge 101 editat, foto conservada, cap notificació nova.")
+          PY
