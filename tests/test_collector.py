@@ -21,12 +21,30 @@ from pradata.collector import (
     extract_link_records,
     fetch_source_page,
     matches_geographic_scope,
+    merge_results,
     source_page_variants,
     stable_record_id,
 )
 
 
 class CollectorTests(unittest.TestCase):
+    def test_changed_publication_date_resets_detection_of_the_current_document(self) -> None:
+        old = {"id": "budget", "title": "Pressupost", "date": "2026-11-09",
+               "published_at": "2026-11-09", "detected_at": "2026-11-10T15:56:15+01:00",
+               "source_id": "aoc", "source_name": "AOC", "url": "https://example.test/1"}
+        observed = {**old, "date": "2026-12-28", "published_at": "2026-12-28",
+                    "detected_at": "2026-12-30T15:24:47+01:00"}
+        status = {"id": "aoc", "name": "AOC", "state": "ok", "url": "https://example.test/"}
+        doc, _, _, _ = merge_results({"records": [old]}, {}, {"sources": {"aoc": {}}},
+                                     [([observed], status)], datetime.fromisoformat(observed["detected_at"]))
+        item = doc["records"][0]
+        self.assertEqual(item["detected_at"], "2026-12-30T15:24:47+01:00")
+        self.assertEqual(item["first_detected_at"], "2026-11-10T15:56:15+01:00")
+        next_observation = {**observed, "detected_at": "2026-12-31T15:24:47+01:00"}
+        later, _, _, _ = merge_results(doc, {}, {"sources": {"aoc": {}}},
+                                       [([next_observation], status)], datetime.fromisoformat(next_observation["detected_at"]))
+        self.assertEqual(later["records"][0]["detected_at"], "2026-12-30T15:24:47+01:00")
+
     def test_coverage_separates_complete_and_partial_sources(self) -> None:
         statuses = [
             {"state": "ok"},
