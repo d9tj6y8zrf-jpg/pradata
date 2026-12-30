@@ -542,6 +542,26 @@
       "last_seen_at": "2026-12-28T22:39:00+01:00",
       "status": "verificat",
       "verification_method": "manual_document_review"
+    },
+    {
+      "id": "ple-pradell-31-desembre-2026",
+      "public_entry_id": "pradata-ple-pradell-31-desembre-2026",
+      "source_id": "etauler-municipal",
+      "source_name": "e-TAULER · Ajuntament de Pradell de la Teixeta",
+      "source_url": "https://tauler.seu-e.cat/inici?idEns=4311530008",
+      "url": "https://tauler.seu-e.cat/detall?idEns=4311530008&idEdicte=666867",
+      "primary_source_url": "https://tauler.seu-e.cat/detall?idEns=4311530008&idEdicte=666867",
+      "title": "Ple municipal el 31 de desembre a les 14 h: pressupost de 2027 i presa de possessió d’un regidor",
+      "date": "2026-12-28",
+      "published_at": "2026-12-28",
+      "detected_at": "2026-12-30T13:08:00+01:00",
+      "last_seen_at": "2026-12-30T17:25:00+01:00",
+      "registry": "Decret d’Alcaldia 2026-0000223 · Ple ordinari 6/2026",
+      "summary": "L’Ajuntament convoca el ple ordinari el 31 de desembre a les 14 h, a la sala de plens. L’ordre del dia inclou l’aprovació inicial del pressupost de 2027, la presa de possessió d’un regidor, l’aprovació de la descripció de l’escut municipal i el reconeixement extrajudicial de crèdits núm. 1/2026. També es donarà compte del període mitjà de pagament i de l’execució pressupostària del segon i tercer trimestre, i hi haurà precs i preguntes. Són punts convocats, no acords ja aprovats.",
+      "topic": "govern",
+      "priority": "alta",
+      "status": "verificat",
+      "verification_method": "manual_document_review"
     }
   ]
 }
