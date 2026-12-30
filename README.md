@@ -181,10 +181,10 @@ Proteccions incorporades:
 
 - els avisos es limiten a publicacions oficials dels darrers 10 dies (avui i els nou dies anteriors), segons la
   data de publicació original i el calendari d’Europa/Madrid;
-- cada identificador només es publica una vegada;
+- la mateixa publicació de la mateixa font només s'avisa una vegada, fins i tot si canvia el títol o l'identificador tècnic; quan dues fonts diferents publiquen la mateixa informació, es permet un avís per cadascuna;
 - cada publicació té un avís amb la foto adjunta a sobre del text;
 - el límit d’enviaments per execució es configura a `config/telegram.json`;
-- cada avís mostra la data de publicació, la data de detecció, la font i un resum;
+- cada avís diferencia la data de publicació oficial, la detecció d'aquella publicació i la data d'enviament a Telegram; la primera detecció històrica d'una fitxa no substitueix la detecció d'una publicació nova; també mostra la font i un resum;
 - els enllaços porten a la fitxa de Pradell360 i al canal de Telegram;
 - el testimoni del bot no es desa mai al repositori ni als logs.
 
