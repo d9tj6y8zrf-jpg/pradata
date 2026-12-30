@@ -42,7 +42,7 @@ def record(
         "priority": "informativa",
         "status": status,
         "registry": "2026-00001",
-        "url": "https://example.test/font-oficial",
+        "url": f"https://example.test/font-oficial/{record_id}",
     }
 
 
@@ -81,7 +81,7 @@ class TelegramPublisherTests(unittest.TestCase):
     def setUp(self) -> None:
         self.enterContext(patch("pradata.telegram_publisher.notification_date", return_value=date(2026, 8, 14)))
 
-    def test_rolling_cido_budget_dossier_and_impossible_detection_are_not_news(self) -> None:
+    def test_different_sources_are_allowed_but_inconsistent_dates_are_not(self) -> None:
         dossier = record("budget", "Pressupost i plantilla per a l'any 2026",
                          published_at="2026-12-28", detected_at="2026-12-30T15:24:47+01:00")
         dossier.update(source_id="aoc-pressupostos-plantilles",
@@ -94,10 +94,21 @@ class TelegramPublisherTests(unittest.TestCase):
         with patch("pradata.telegram_publisher.notification_date", return_value=date(2026, 12, 30)):
             candidates, _, rejected = eligible_records({"records": [dossier, invalid, official]}, state())
             caption, _ = render_notification(official, CONFIG["pradell360_base_url"], CONFIG["channel_url"])
-        self.assertEqual([item["id"] for item in candidates], ["official"])
-        self.assertEqual(rejected, 2)
+        self.assertEqual([item["id"] for item in candidates], ["budget", "official"])
+        self.assertEqual(rejected, 1)
         self.assertIn("Publicació oficial: 28.12.2026 · Detectada: 30.12.2026", caption)
         self.assertIn("Publicada a Telegram: 30.12.2026", caption)
+
+    def test_deduplication_is_scoped_to_the_publication_source(self) -> None:
+        first = record("first", "Anunci municipal")
+        duplicate = {**first, "id": "second", "title": "Títol actualitzat"}
+        other_source = {**first, "id": "third", "source_id": "cido", "source_name": "CIDO"}
+        from pradata.telegram_publisher import publication_key
+        candidates, _, _ = eligible_records({"records": [duplicate, other_source]},
+                                            state(acknowledged_publication_keys=[publication_key(first)]))
+        self.assertEqual([item["id"] for item in candidates], ["third"])
+        candidates, _, _ = eligible_records({"records": [first, duplicate, other_source]}, state())
+        self.assertEqual([item["id"] for item in candidates], ["first", "third"])
 
     def test_only_publications_from_the_last_ten_days_are_eligible(self) -> None:
         payload = {
