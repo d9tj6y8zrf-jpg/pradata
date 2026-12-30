@@ -2,7 +2,7 @@
   "version": 1,
   "activation_at": "2026-08-13T14:47:56+02:00",
   "bootstrap_source_updated_at": "2026-08-13T11:41:29+02:00",
-  "source_updated_at": "2026-12-30T18:10:51+01:00",
+  "source_updated_at": "2026-12-30T18:21:13+01:00",
   "acknowledged_ids": [
     "aoc-actes-ple-15efb474d3d0e9c5ee",
     "aoc-actes-ple-a63bc59ed0c7331354",
@@ -58,6 +58,7 @@
     "seed-ppif-2026-00819",
     "seed-pressupost-2026-00706",
     "seed-tv3223-2026-06149",
+    "trucafort-autoritzacio-definitiva-2026",
     "trucafort-declaracio-impacte-ambiental-2026",
     "trucafort-informes-pradell-priorat-2026",
     "trucafort-ordre-dia-urbanisme-2026",
@@ -79,6 +80,7 @@
     "ctu-tarragona|2026-12-17|la renovacio del parc eolic de trucafort, a l’ordre del dia d’urbanisme|https://gencat.cat/territori/urbanisme/ctu_odd/CTUCT-odd-20261217.pdf",
     "dogc|2026-11-18|trucafort: declaracio d’impacte ambiental favorable amb condicions|https://portaldogc.gencat.cat/utilsEADOP/PDF/9797/2180582.pdf",
     "dogc|2026-12-16|festes locals de pradell de la teixeta del 2027|https://portaldogc.gencat.cat/utilsEADOP/PDF/9816/2184885.pdf",
+    "dogc|2026-12-30|trucafort: aprovat definitivament el pla especial i autoritzada la construccio|https://portaldogc.gencat.cat/utilsEADOP/AppJava/PdfProviderServlet?documentId=1062851&language=ca_ES&type=01",
     "etauler-municipal|2026-12-28|ple municipal el 31 de desembre a les 14 h: pressupost de 2027 i presa de possessio d’un regidor|https://tauler.seu-e.cat/detall?idEdicte=666867&idEns=4311530008",
     "generalitat-ftn|2026-12-12|130.610,27 € del fons de transicio nuclear per al parc solar municipal|https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-parc-solar-municipal.pdf",
     "generalitat-ftn|2026-12-12|131.980,83 € del fons de transicio nuclear per a l’eficiencia energetica de la piscina|https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-eficiencia-energetica-piscina.pdf",
@@ -416,14 +418,23 @@
         "etauler-municipal|2026-12-28|ple municipal el 31 de desembre a les 14 h: pressupost de 2027 i presa de possessio d’un regidor|https://tauler.seu-e.cat/detall?idEdicte=666867&idEns=4311530008"
       ],
       "theme": "pressupost"
+    },
+    {
+      "sent_at": "2026-12-30T17:25:32Z",
+      "message_id": 103,
+      "record_ids": [
+        "trucafort-autoritzacio-definitiva-2026"
+      ],
+      "publication_keys": [
+        "dogc|2026-12-30|trucafort: aprovat definitivament el pla especial i autoritzada la construccio|https://portaldogc.gencat.cat/utilsEADOP/AppJava/PdfProviderServlet?documentId=1062851&language=ca_ES&type=01"
+      ],
+      "theme": "energia"
     }
   ],
-  "last_checked_at": "2026-12-30T17:16:01Z",
-  "last_success_at": "2026-12-30T16:51:39Z",
-  "last_sent_at": "2026-12-30T16:51:39Z",
+  "last_checked_at": "2026-12-30T17:25:32Z",
+  "last_success_at": "2026-12-30T17:25:32Z",
+  "last_sent_at": "2026-12-30T17:25:32Z",
   "pages_url": "https://d9tj6y8zrf-jpg.github.io/pradata/",
-  "pages_verified_at": "2026-12-30T16:51:39Z",
-  "deferred_record_ids": [
-    "trucafort-autoritzacio-definitiva-2026"
-  ]
+  "pages_verified_at": "2026-12-30T17:25:32Z",
+  "deferred_record_ids": []
 }
