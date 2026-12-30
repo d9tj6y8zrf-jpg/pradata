@@ -121,6 +121,21 @@ def publication_key(record: dict[str, Any]) -> str:
     return "|".join((source_id, published, title, url))
 
 
+def same_source_publication(key: str) -> tuple[str, str, str] | None:
+    """Identify the dated document in its own source, independent of title edits."""
+    parts = key.split("|", 3)
+    if len(parts) != 4 or not parts[0] or not parts[1] or not parts[3]:
+        return None
+    source, published, _title, url = parts
+    parsed = urllib.parse.urlsplit(url)
+    path = parsed.path.rstrip("/")
+    if parsed.hostname in {"cido.diba.cat", "www.cido.diba.cat"}:
+        match = re.match(r"^/(normativa_local|oposicions)/(\d+)(?:/|$)", path)
+        if match:
+            path = f"/{match.group(1)}/{match.group(2)}"
+    return source, published, urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, path, parsed.query, ""))
+
+
 def notification_date() -> date:
     return datetime.now(ZoneInfo("Europe/Madrid")).date()
 
@@ -157,6 +172,8 @@ def eligible_records(
         for item in state.get("acknowledged_publication_keys", [])
         if clean_text(item)
     }
+    acknowledged_documents = {identity for key in acknowledged_publications
+                              if (identity := same_source_publication(key)) is not None}
     candidates: list[dict[str, Any]] = []
     ignored_before_activation: list[str] = []
     rejected = 0
@@ -178,17 +195,11 @@ def eligible_records(
         if not verified_record(record) or editorial_hold(record, approved_council_urls):
             rejected += 1
             continue
-        # CIDO's budget dossier is a rolling index, not an individual notice.
-        # The BOPT (or an explicitly reviewed individual document) provides the
-        # precise publication, so never re-send a generic index update as news.
-        if (record.get("source_id") == "aoc-pressupostos-plantilles"
-                and record.get("verification_method") != "manual_document_review"
-                and re.search(r"^https://(?:www\.)?cido\.diba\.cat/normativa_local/\d+(?:[/?#]|$)",
-                              clean_text(record.get("url")), re.IGNORECASE)):
-            rejected += 1
-            continue
         record_id = clean_text(record["id"])
-        if record_id in already_published or publication_key(record) in acknowledged_publications:
+        key = publication_key(record)
+        identity = same_source_publication(key)
+        if (record_id in already_published or key in acknowledged_publications
+                or (identity is not None and identity in acknowledged_documents)):
             continue
         published_at = parse_datetime(record.get('published_at') or record.get('date'))
         approved_retrospective = (
@@ -208,6 +219,10 @@ def eligible_records(
             ignored_before_activation.append(record_id)
             continue
         candidates.append(record)
+        already_published.add(record_id)
+        acknowledged_publications.add(key)
+        if identity is not None:
+            acknowledged_documents.add(identity)
 
     candidates.sort(
         key=lambda item: (
