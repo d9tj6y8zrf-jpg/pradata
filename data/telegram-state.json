@@ -2,7 +2,7 @@
   "version": 1,
   "activation_at": "2026-08-13T14:47:56+02:00",
   "bootstrap_source_updated_at": "2026-08-13T11:41:29+02:00",
-  "source_updated_at": "2026-12-30T15:24:47+01:00",
+  "source_updated_at": "2026-12-30T17:47:18+01:00",
   "acknowledged_ids": [
     "aoc-actes-ple-15efb474d3d0e9c5ee",
     "aoc-actes-ple-a63bc59ed0c7331354",
@@ -51,6 +51,7 @@
     "piscina-licitacio-deserta-2026",
     "piscina-licitacio-obres-2026",
     "piscina-supervisio-2026",
+    "ple-pradell-31-desembre-2026",
     "proposta-ajuts-retirada-amiant-pradell-2026",
     "seed-basses-2026-00988",
     "seed-piscina-2026-04133",
@@ -78,6 +79,7 @@
     "ctu-tarragona|2026-12-17|la renovacio del parc eolic de trucafort, a l’ordre del dia d’urbanisme|https://gencat.cat/territori/urbanisme/ctu_odd/CTUCT-odd-20261217.pdf",
     "dogc|2026-11-18|trucafort: declaracio d’impacte ambiental favorable amb condicions|https://portaldogc.gencat.cat/utilsEADOP/PDF/9797/2180582.pdf",
     "dogc|2026-12-16|festes locals de pradell de la teixeta del 2027|https://portaldogc.gencat.cat/utilsEADOP/PDF/9816/2184885.pdf",
+    "etauler-municipal|2026-12-28|ple municipal el 31 de desembre a les 14 h: pressupost de 2027 i presa de possessio d’un regidor|https://tauler.seu-e.cat/detall?idEdicte=666867&idEns=4311530008",
     "generalitat-ftn|2026-12-12|130.610,27 € del fons de transicio nuclear per al parc solar municipal|https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-parc-solar-municipal.pdf",
     "generalitat-ftn|2026-12-12|131.980,83 € del fons de transicio nuclear per a l’eficiencia energetica de la piscina|https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-eficiencia-energetica-piscina.pdf",
     "generalitat-ftn|2026-12-12|191.045,52 € del fons de transicio nuclear per a l’aparcament fotovoltaic|https://d9tj6y8zrf-jpg.github.io/pradata/documents/ftn-2023/ftn-2023-aparcament-fotovoltaic.pdf",
@@ -403,12 +405,23 @@
         "aoc-pressupostos-plantilles|2026-12-28|pressupost i plantilla per a l'any 2026|https://cido.diba.cat/normativa_local/20850757"
       ],
       "theme": "pressupost"
+    },
+    {
+      "sent_at": "2026-12-30T16:51:39Z",
+      "message_id": 102,
+      "record_ids": [
+        "ple-pradell-31-desembre-2026"
+      ],
+      "publication_keys": [
+        "etauler-municipal|2026-12-28|ple municipal el 31 de desembre a les 14 h: pressupost de 2027 i presa de possessio d’un regidor|https://tauler.seu-e.cat/detall?idEdicte=666867&idEns=4311530008"
+      ],
+      "theme": "pressupost"
     }
   ],
-  "last_checked_at": "2026-12-30T14:29:37Z",
-  "last_success_at": "2026-12-30T14:29:37Z",
-  "last_sent_at": "2026-12-30T14:29:37Z",
+  "last_checked_at": "2026-12-30T16:51:39Z",
+  "last_success_at": "2026-12-30T16:51:39Z",
+  "last_sent_at": "2026-12-30T16:51:39Z",
   "pages_url": "https://d9tj6y8zrf-jpg.github.io/pradata/",
-  "pages_verified_at": "2026-12-30T14:29:37Z",
+  "pages_verified_at": "2026-12-30T16:51:39Z",
   "deferred_record_ids": []
 }
