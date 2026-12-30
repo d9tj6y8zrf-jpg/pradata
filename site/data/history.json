@@ -1,9 +1,31 @@
 {
   "meta": {
-    "updated_at": "2026-12-29T16:04:59+01:00",
-    "event_count": 368
+    "updated_at": "2026-12-30T15:24:47+01:00",
+    "event_count": 370
   },
   "events": [
+    {
+      "id": "event-6893225f60ffa580d0fc",
+      "detected_at": "2026-12-30T15:24:47+01:00",
+      "type": "source_error",
+      "record_id": "",
+      "source_id": "cido",
+      "source_name": "CIDO · El meu municipi",
+      "title": "No s'ha pogut consultar CIDO · El meu municipi",
+      "description": "La cobertura d'aquesta execució és incompleta. No s'interpreta com a absència de novetats.",
+      "url": "https://cido.diba.cat/el-meu-municipi/43115/pradell-de-la-teixeta"
+    },
+    {
+      "id": "event-cac43083286609aac5e7",
+      "detected_at": "2026-12-30T15:24:47+01:00",
+      "type": "updated",
+      "record_id": "aoc-pressupostos-plantilles-8e200fe2fb35a59622",
+      "source_id": "aoc-pressupostos-plantilles",
+      "source_name": "AOC · Pressupostos i plantilles",
+      "title": "Pressupost i plantilla per a l'any 2026",
+      "description": "Ha canviat una referència ja coneguda.",
+      "url": "https://cido.diba.cat/normativa_local/20850757"
+    },
     {
       "id": "event-7c8a2feef03d28c767f6",
       "detected_at": "2026-12-28T18:50:32+01:00",

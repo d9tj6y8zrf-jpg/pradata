@@ -2,11 +2,47 @@
   "meta": {
     "project": "PRADATA",
     "municipality": "Pradell de la Teixeta",
-    "updated_at": "2026-12-29T16:04:59+01:00",
+    "updated_at": "2026-12-30T15:24:47+01:00",
     "record_count": 337,
     "notice": "Inventari automatitzat i no exhaustiu. Cada dada s'ha de comprovar a la font oficial enllaçada."
   },
   "records": [
+    {
+      "id": "aoc-pressupostos-plantilles-8e200fe2fb35a59622",
+      "title": "Pressupost i plantilla per a l'any 2026",
+      "date": "2026-12-28",
+      "published_at": "2026-12-28",
+      "detected_at": "2026-11-10T15:56:15+01:00",
+      "last_seen_at": "2026-12-30T15:24:47+01:00",
+      "source_id": "aoc-pressupostos-plantilles",
+      "source_name": "AOC · Pressupostos i plantilles",
+      "source_url": "https://dadesobertes.seu-e.cat/api/action/datastore_search?resource_id=572b66e6-a353-4973-b307-558ce10b59a4&filters=%7B%22CODI_ENS%22%3A%224311530008%22%7D&limit=200",
+      "url": "https://cido.diba.cat/normativa_local/20850757",
+      "summary": "Registre publicat al conjunt de dades oficial de l'AOC amb data 2026-12-28. Consulteu l'enllaç original per comprovar-ne el contingut complet.",
+      "topic": "pressupost",
+      "section": "",
+      "priority": "alta",
+      "status": "verificat",
+      "registry": "13128",
+      "deadline": "",
+      "recovered": true,
+      "exclude_from_top10": false,
+      "verification_method": "structured_official_dataset",
+      "verified_at": "2026-12-30T15:24:47+01:00",
+      "verification": {
+        "method": "structured_official_dataset",
+        "verified_at": "2026-12-30T15:24:47+01:00",
+        "source_kind": "aoc_datastore",
+        "checks": [
+          "official_api",
+          "entity_code",
+          "municipality",
+          "publication_date",
+          "https_url"
+        ]
+      },
+      "article_sections": []
+    },
     {
       "id": "bopt-1a2df66d3cd252270b",
       "public_entry_id": "pradata-bopt-1a2df66d3cd252270b",
@@ -39,7 +75,7 @@
       "priority": "alta",
       "status": "verificat",
       "verification_method": "manual_document_review",
-      "last_seen_at": "2026-12-29T16:04:59+01:00"
+      "last_seen_at": "2026-12-30T15:24:47+01:00"
     },
     {
       "id": "trucafort-ordre-dia-urbanisme-2026",
@@ -4189,42 +4225,6 @@
       "registry": ""
     },
     {
-      "id": "aoc-pressupostos-plantilles-8e200fe2fb35a59622",
-      "title": "Pressupost i plantilla per a l'any 2026",
-      "date": "2026-11-09",
-      "published_at": "2026-11-09",
-      "detected_at": "2026-11-10T15:56:15+01:00",
-      "last_seen_at": "2026-11-16T16:52:12+01:00",
-      "source_id": "aoc-pressupostos-plantilles",
-      "source_name": "AOC · Pressupostos i plantilles",
-      "source_url": "https://dadesobertes.seu-e.cat/api/action/datastore_search?resource_id=572b66e6-a353-4973-b307-558ce10b59a4&filters=%7B%22CODI_ENS%22%3A%224311530008%22%7D&limit=200",
-      "url": "https://cido.diba.cat/normativa_local/20850757",
-      "summary": "Registre publicat al conjunt de dades oficial de l'AOC amb data 2026-11-09. Consulteu l'enllaç original per comprovar-ne el contingut complet.",
-      "topic": "pressupost",
-      "section": "",
-      "priority": "alta",
-      "status": "verificat",
-      "registry": "12887",
-      "deadline": "",
-      "recovered": true,
-      "exclude_from_top10": false,
-      "verification_method": "structured_official_dataset",
-      "verified_at": "2026-11-16T16:52:12+01:00",
-      "verification": {
-        "method": "structured_official_dataset",
-        "verified_at": "2026-11-16T16:52:12+01:00",
-        "source_kind": "aoc_datastore",
-        "checks": [
-          "official_api",
-          "entity_code",
-          "municipality",
-          "publication_date",
-          "https_url"
-        ]
-      },
-      "article_sections": []
-    },
-    {
       "id": "bopt-235e94d30cd1845d39",
       "title": "Expedient núm. 8 de 2026 de modificació de crèdit. Aprovació inicial.",
       "date": "2026-11-09",
@@ -4374,7 +4374,7 @@
       "date": "2026-11-04",
       "published_at": "2026-11-04",
       "detected_at": "2026-11-08T14:28:57+01:00",
-      "last_seen_at": "2026-12-29T16:04:59+01:00",
+      "last_seen_at": "2026-12-30T15:24:47+01:00",
       "source_id": "aoc-actes-ple",
       "source_name": "AOC · Actes del Ple",
       "source_url": "https://dadesobertes.seu-e.cat/api/action/datastore_search?resource_id=b5d370d0-7916-48b6-8a69-3c7fa62a1467&filters=%7B%22CODI_ENS%22%3A%224311530008%22%7D&limit=200",
@@ -4389,10 +4389,10 @@
       "recovered": true,
       "exclude_from_top10": true,
       "verification_method": "structured_official_dataset",
-      "verified_at": "2026-12-29T16:04:59+01:00",
+      "verified_at": "2026-12-30T15:24:47+01:00",
       "verification": {
         "method": "structured_official_dataset",
-        "verified_at": "2026-12-29T16:04:59+01:00",
+        "verified_at": "2026-12-30T15:24:47+01:00",
         "source_kind": "aoc_datastore",
         "checks": [
           "official_api",
@@ -5134,7 +5134,7 @@
       "date": "2026-09-24",
       "published_at": "2026-09-24",
       "detected_at": "2026-10-21T20:27:55+02:00",
-      "last_seen_at": "2026-12-29T16:04:59+01:00",
+      "last_seen_at": "2026-12-30T15:24:47+01:00",
       "source_id": "aoc-actes-ple",
       "source_name": "AOC · Actes del Ple",
       "source_url": "https://dadesobertes.seu-e.cat/api/action/datastore_search?resource_id=b5d370d0-7916-48b6-8a69-3c7fa62a1467&filters=%7B%22CODI_ENS%22%3A%224311530008%22%7D&limit=200",
@@ -5149,10 +5149,10 @@
       "recovered": true,
       "exclude_from_top10": true,
       "verification_method": "structured_official_dataset",
-      "verified_at": "2026-12-29T16:04:59+01:00",
+      "verified_at": "2026-12-30T15:24:47+01:00",
       "verification": {
         "method": "structured_official_dataset",
-        "verified_at": "2026-12-29T16:04:59+01:00",
+        "verified_at": "2026-12-30T15:24:47+01:00",
         "source_kind": "aoc_datastore",
         "checks": [
           "official_api",
@@ -5655,7 +5655,7 @@
       "date": "2026-06-25",
       "published_at": "2026-06-25",
       "detected_at": "2026-10-21T20:27:55+02:00",
-      "last_seen_at": "2026-12-29T16:04:59+01:00",
+      "last_seen_at": "2026-12-30T15:24:47+01:00",
       "source_id": "aoc-actes-ple",
       "source_name": "AOC · Actes del Ple",
       "source_url": "https://dadesobertes.seu-e.cat/api/action/datastore_search?resource_id=b5d370d0-7916-48b6-8a69-3c7fa62a1467&filters=%7B%22CODI_ENS%22%3A%224311530008%22%7D&limit=200",
@@ -5670,10 +5670,10 @@
       "recovered": true,
       "exclude_from_top10": true,
       "verification_method": "structured_official_dataset",
-      "verified_at": "2026-12-29T16:04:59+01:00",
+      "verified_at": "2026-12-30T15:24:47+01:00",
       "verification": {
         "method": "structured_official_dataset",
-        "verified_at": "2026-12-29T16:04:59+01:00",
+        "verified_at": "2026-12-30T15:24:47+01:00",
         "source_kind": "aoc_datastore",
         "checks": [
           "official_api",
@@ -5691,7 +5691,7 @@
       "date": "2026-05-19",
       "published_at": "2026-05-19",
       "detected_at": "2026-10-21T20:27:55+02:00",
-      "last_seen_at": "2026-12-29T16:04:59+01:00",
+      "last_seen_at": "2026-12-30T15:24:47+01:00",
       "source_id": "aoc-actes-ple",
       "source_name": "AOC · Actes del Ple",
       "source_url": "https://dadesobertes.seu-e.cat/api/action/datastore_search?resource_id=b5d370d0-7916-48b6-8a69-3c7fa62a1467&filters=%7B%22CODI_ENS%22%3A%224311530008%22%7D&limit=200",
@@ -5706,10 +5706,10 @@
       "recovered": true,
       "exclude_from_top10": true,
       "verification_method": "structured_official_dataset",
-      "verified_at": "2026-12-29T16:04:59+01:00",
+      "verified_at": "2026-12-30T15:24:47+01:00",
       "verification": {
         "method": "structured_official_dataset",
-        "verified_at": "2026-12-29T16:04:59+01:00",
+        "verified_at": "2026-12-30T15:24:47+01:00",
         "source_kind": "aoc_datastore",
         "checks": [
           "official_api",
@@ -5743,7 +5743,7 @@
       "date": "2026-03-26",
       "published_at": "2026-03-26",
       "detected_at": "2026-10-21T20:27:55+02:00",
-      "last_seen_at": "2026-12-29T16:04:59+01:00",
+      "last_seen_at": "2026-12-30T15:24:47+01:00",
       "source_id": "aoc-actes-ple",
       "source_name": "AOC · Actes del Ple",
       "source_url": "https://dadesobertes.seu-e.cat/api/action/datastore_search?resource_id=b5d370d0-7916-48b6-8a69-3c7fa62a1467&filters=%7B%22CODI_ENS%22%3A%224311530008%22%7D&limit=200",
@@ -5758,10 +5758,10 @@
       "recovered": true,
       "exclude_from_top10": true,
       "verification_method": "structured_official_dataset",
-      "verified_at": "2026-12-29T16:04:59+01:00",
+      "verified_at": "2026-12-30T15:24:47+01:00",
       "verification": {
         "method": "structured_official_dataset",
-        "verified_at": "2026-12-29T16:04:59+01:00",
+        "verified_at": "2026-12-30T15:24:47+01:00",
         "source_kind": "aoc_datastore",
         "checks": [
           "official_api",
