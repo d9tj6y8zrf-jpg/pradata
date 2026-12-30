@@ -81,6 +81,24 @@ class TelegramPublisherTests(unittest.TestCase):
     def setUp(self) -> None:
         self.enterContext(patch("pradata.telegram_publisher.notification_date", return_value=date(2026, 8, 14)))
 
+    def test_rolling_cido_budget_dossier_and_impossible_detection_are_not_news(self) -> None:
+        dossier = record("budget", "Pressupost i plantilla per a l'any 2026",
+                         published_at="2026-12-28", detected_at="2026-12-30T15:24:47+01:00")
+        dossier.update(source_id="aoc-pressupostos-plantilles",
+                       url="https://cido.diba.cat/normativa_local/20850757",
+                       verification_method="structured_official_dataset")
+        invalid = record("invalid", "Anunci", published_at="2026-12-28",
+                         detected_at="2026-11-10T15:56:15+01:00")
+        official = record("official", "Modificació de crèdit", published_at="2026-12-28",
+                          detected_at="2026-12-30T15:24:47+01:00")
+        with patch("pradata.telegram_publisher.notification_date", return_value=date(2026, 12, 30)):
+            candidates, _, rejected = eligible_records({"records": [dossier, invalid, official]}, state())
+            caption, _ = render_notification(official, CONFIG["pradell360_base_url"], CONFIG["channel_url"])
+        self.assertEqual([item["id"] for item in candidates], ["official"])
+        self.assertEqual(rejected, 2)
+        self.assertIn("Publicació oficial: 28.12.2026 · Detectada: 30.12.2026", caption)
+        self.assertIn("Publicada a Telegram: 30.12.2026", caption)
+
     def test_only_publications_from_the_last_ten_days_are_eligible(self) -> None:
         payload = {
             "records": [
@@ -271,7 +289,8 @@ class TelegramPublisherTests(unittest.TestCase):
         self.assertEqual(preview, expected)
         self.assertIn(expected, message)
         self.assertNotIn("example.test/font-oficial", message)
-        self.assertIn("Publicada: 13.08.2026 · Detectada: 13.08.2026", message)
+        self.assertIn("Publicació oficial: 13.08.2026 · Detectada: 13.08.2026", message)
+        self.assertIn("Publicada a Telegram: 14.08.2026", message)
         self.assertIn("Rep totes les novetats al canal de Telegram", message)
         self.assertEqual(message.count("https://t.me/pradellteixeta"), 1)
 
