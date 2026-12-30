@@ -178,6 +178,15 @@ def eligible_records(
         if not verified_record(record) or editorial_hold(record, approved_council_urls):
             rejected += 1
             continue
+        # CIDO's budget dossier is a rolling index, not an individual notice.
+        # The BOPT (or an explicitly reviewed individual document) provides the
+        # precise publication, so never re-send a generic index update as news.
+        if (record.get("source_id") == "aoc-pressupostos-plantilles"
+                and record.get("verification_method") != "manual_document_review"
+                and re.search(r"^https://(?:www\.)?cido\.diba\.cat/normativa_local/\d+(?:[/?#]|$)",
+                              clean_text(record.get("url")), re.IGNORECASE)):
+            rejected += 1
+            continue
         record_id = clean_text(record["id"])
         if record_id in already_published or publication_key(record) in acknowledged_publications:
             continue
@@ -191,7 +200,8 @@ def eligible_records(
         if not recent_publication(record, today) and not approved_retrospective:
             continue
         detected_at = parse_datetime(record.get("detected_at"))
-        if detected_at is None:
+        if (detected_at is None or published_at is None
+                or detected_at.astimezone(ZoneInfo("Europe/Madrid")).date() < published_at.date()):
             rejected += 1
             continue
         if detected_at < activation:
@@ -241,7 +251,8 @@ def display_date(value: Any) -> str:
 def record_dates(record: dict[str, Any]) -> str:
     published = display_date(record.get("published_at") or record.get("date"))
     detected = display_date(record.get("detected_at"))
-    return f"Publicada: {published} · Detectada: {detected}"
+    return (f"Publicació oficial: {published} · Detectada: {detected}\n"
+            f"Publicada a Telegram: {notification_date():%d.%m.%Y}")
 
 
 def caption_length(text: str) -> int:
@@ -267,7 +278,8 @@ def render_notification(
     notice = "🟢 Document oficial recuperat" if retrospective else "🟢 Nova publicació verificada"
     dates = (
         f"Publicat a la font oficial: {display_date(record.get('published_at') or record.get('date'))}\n"
-        f"Localitzat el {display_date(record.get('detected_at'))} en una revisió retrospectiva."
+        f"Localitzat el {display_date(record.get('detected_at'))} en una revisió retrospectiva.\n"
+        f"Publicada a Telegram: {notification_date():%d.%m.%Y}"
         if retrospective else record_dates(record)
     )
     heading = (
