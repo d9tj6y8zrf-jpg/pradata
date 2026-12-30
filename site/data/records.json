@@ -2,8 +2,8 @@
   "meta": {
     "project": "PRADATA",
     "municipality": "Pradell de la Teixeta",
-    "updated_at": "2026-12-30T15:24:47+01:00",
-    "record_count": 337,
+    "updated_at": "2026-12-30T17:47:18+01:00",
+    "record_count": 338,
     "notice": "Inventari automatitzat i no exhaustiu. Cada dada s'ha de comprovar a la font oficial enllaçada."
   },
   "records": [
@@ -12,8 +12,9 @@
       "title": "Pressupost i plantilla per a l'any 2026",
       "date": "2026-12-28",
       "published_at": "2026-12-28",
-      "detected_at": "2026-11-10T15:56:15+01:00",
-      "last_seen_at": "2026-12-30T15:24:47+01:00",
+      "detected_at": "2026-12-30T15:24:47+01:00",
+      "first_detected_at": "2026-11-10T15:56:15+01:00",
+      "last_seen_at": "2026-12-30T17:47:18+01:00",
       "source_id": "aoc-pressupostos-plantilles",
       "source_name": "AOC · Pressupostos i plantilles",
       "source_url": "https://dadesobertes.seu-e.cat/api/action/datastore_search?resource_id=572b66e6-a353-4973-b307-558ce10b59a4&filters=%7B%22CODI_ENS%22%3A%224311530008%22%7D&limit=200",
@@ -28,10 +29,10 @@
       "recovered": true,
       "exclude_from_top10": false,
       "verification_method": "structured_official_dataset",
-      "verified_at": "2026-12-30T15:24:47+01:00",
+      "verified_at": "2026-12-30T17:47:18+01:00",
       "verification": {
         "method": "structured_official_dataset",
-        "verified_at": "2026-12-30T15:24:47+01:00",
+        "verified_at": "2026-12-30T17:47:18+01:00",
         "source_kind": "aoc_datastore",
         "checks": [
           "official_api",
@@ -42,6 +43,26 @@
         ]
       },
       "article_sections": []
+    },
+    {
+      "id": "ple-pradell-31-desembre-2026",
+      "public_entry_id": "pradata-ple-pradell-31-desembre-2026",
+      "source_id": "etauler-municipal",
+      "source_name": "e-TAULER · Ajuntament de Pradell de la Teixeta",
+      "source_url": "https://tauler.seu-e.cat/inici?idEns=4311530008",
+      "url": "https://tauler.seu-e.cat/detall?idEns=4311530008&idEdicte=666867",
+      "primary_source_url": "https://tauler.seu-e.cat/detall?idEns=4311530008&idEdicte=666867",
+      "title": "Ple municipal el 31 de desembre a les 14 h: pressupost de 2027 i presa de possessió d’un regidor",
+      "date": "2026-12-28",
+      "published_at": "2026-12-28",
+      "detected_at": "2026-12-30T13:08:00+01:00",
+      "last_seen_at": "2026-12-30T17:25:00+01:00",
+      "registry": "Decret d’Alcaldia 2026-0000223 · Ple ordinari 6/2026",
+      "summary": "L’Ajuntament convoca el ple ordinari el 31 de desembre a les 14 h, a la sala de plens. L’ordre del dia inclou l’aprovació inicial del pressupost de 2027, la presa de possessió d’un regidor, l’aprovació de la descripció de l’escut municipal i el reconeixement extrajudicial de crèdits núm. 1/2026. També es donarà compte del període mitjà de pagament i de l’execució pressupostària del segon i tercer trimestre, i hi haurà precs i preguntes. Són punts convocats, no acords ja aprovats.",
+      "topic": "govern",
+      "priority": "alta",
+      "status": "verificat",
+      "verification_method": "manual_document_review"
     },
     {
       "id": "bopt-1a2df66d3cd252270b",
@@ -75,7 +96,8 @@
       "priority": "alta",
       "status": "verificat",
       "verification_method": "manual_document_review",
-      "last_seen_at": "2026-12-30T15:24:47+01:00"
+      "last_seen_at": "2026-12-30T17:47:18+01:00",
+      "first_detected_at": "2026-12-28T09:19:00+01:00"
     },
     {
       "id": "trucafort-ordre-dia-urbanisme-2026",
@@ -4374,7 +4396,7 @@
       "date": "2026-11-04",
       "published_at": "2026-11-04",
       "detected_at": "2026-11-08T14:28:57+01:00",
-      "last_seen_at": "2026-12-30T15:24:47+01:00",
+      "last_seen_at": "2026-12-30T17:47:18+01:00",
       "source_id": "aoc-actes-ple",
       "source_name": "AOC · Actes del Ple",
       "source_url": "https://dadesobertes.seu-e.cat/api/action/datastore_search?resource_id=b5d370d0-7916-48b6-8a69-3c7fa62a1467&filters=%7B%22CODI_ENS%22%3A%224311530008%22%7D&limit=200",
@@ -4389,10 +4411,10 @@
       "recovered": true,
       "exclude_from_top10": true,
       "verification_method": "structured_official_dataset",
-      "verified_at": "2026-12-30T15:24:47+01:00",
+      "verified_at": "2026-12-30T17:47:18+01:00",
       "verification": {
         "method": "structured_official_dataset",
-        "verified_at": "2026-12-30T15:24:47+01:00",
+        "verified_at": "2026-12-30T17:47:18+01:00",
         "source_kind": "aoc_datastore",
         "checks": [
           "official_api",
@@ -4402,7 +4424,8 @@
           "https_url"
         ]
       },
-      "article_sections": []
+      "article_sections": [],
+      "first_detected_at": "2026-11-08T14:28:57+01:00"
     },
     {
       "id": "seu-transparencia-57cd3b3b85537da0d6",
@@ -5134,7 +5157,7 @@
       "date": "2026-09-24",
       "published_at": "2026-09-24",
       "detected_at": "2026-10-21T20:27:55+02:00",
-      "last_seen_at": "2026-12-30T15:24:47+01:00",
+      "last_seen_at": "2026-12-30T17:47:18+01:00",
       "source_id": "aoc-actes-ple",
       "source_name": "AOC · Actes del Ple",
       "source_url": "https://dadesobertes.seu-e.cat/api/action/datastore_search?resource_id=b5d370d0-7916-48b6-8a69-3c7fa62a1467&filters=%7B%22CODI_ENS%22%3A%224311530008%22%7D&limit=200",
@@ -5149,10 +5172,10 @@
       "recovered": true,
       "exclude_from_top10": true,
       "verification_method": "structured_official_dataset",
-      "verified_at": "2026-12-30T15:24:47+01:00",
+      "verified_at": "2026-12-30T17:47:18+01:00",
       "verification": {
         "method": "structured_official_dataset",
-        "verified_at": "2026-12-30T15:24:47+01:00",
+        "verified_at": "2026-12-30T17:47:18+01:00",
         "source_kind": "aoc_datastore",
         "checks": [
           "official_api",
@@ -5162,7 +5185,8 @@
           "https_url"
         ]
       },
-      "article_sections": []
+      "article_sections": [],
+      "first_detected_at": "2026-10-21T20:27:55+02:00"
     },
     {
       "id": "manual-trucafort-naturgy-2026-09-14",
@@ -5655,7 +5679,7 @@
       "date": "2026-06-25",
       "published_at": "2026-06-25",
       "detected_at": "2026-10-21T20:27:55+02:00",
-      "last_seen_at": "2026-12-30T15:24:47+01:00",
+      "last_seen_at": "2026-12-30T17:47:18+01:00",
       "source_id": "aoc-actes-ple",
       "source_name": "AOC · Actes del Ple",
       "source_url": "https://dadesobertes.seu-e.cat/api/action/datastore_search?resource_id=b5d370d0-7916-48b6-8a69-3c7fa62a1467&filters=%7B%22CODI_ENS%22%3A%224311530008%22%7D&limit=200",
@@ -5670,10 +5694,10 @@
       "recovered": true,
       "exclude_from_top10": true,
       "verification_method": "structured_official_dataset",
-      "verified_at": "2026-12-30T15:24:47+01:00",
+      "verified_at": "2026-12-30T17:47:18+01:00",
       "verification": {
         "method": "structured_official_dataset",
-        "verified_at": "2026-12-30T15:24:47+01:00",
+        "verified_at": "2026-12-30T17:47:18+01:00",
         "source_kind": "aoc_datastore",
         "checks": [
           "official_api",
@@ -5683,7 +5707,8 @@
           "https_url"
         ]
       },
-      "article_sections": []
+      "article_sections": [],
+      "first_detected_at": "2026-10-21T20:27:55+02:00"
     },
     {
       "id": "aoc-actes-ple-75370c6a81d2230f2c",
@@ -5691,7 +5716,7 @@
       "date": "2026-05-19",
       "published_at": "2026-05-19",
       "detected_at": "2026-10-21T20:27:55+02:00",
-      "last_seen_at": "2026-12-30T15:24:47+01:00",
+      "last_seen_at": "2026-12-30T17:47:18+01:00",
       "source_id": "aoc-actes-ple",
       "source_name": "AOC · Actes del Ple",
       "source_url": "https://dadesobertes.seu-e.cat/api/action/datastore_search?resource_id=b5d370d0-7916-48b6-8a69-3c7fa62a1467&filters=%7B%22CODI_ENS%22%3A%224311530008%22%7D&limit=200",
@@ -5706,10 +5731,10 @@
       "recovered": true,
       "exclude_from_top10": true,
       "verification_method": "structured_official_dataset",
-      "verified_at": "2026-12-30T15:24:47+01:00",
+      "verified_at": "2026-12-30T17:47:18+01:00",
       "verification": {
         "method": "structured_official_dataset",
-        "verified_at": "2026-12-30T15:24:47+01:00",
+        "verified_at": "2026-12-30T17:47:18+01:00",
         "source_kind": "aoc_datastore",
         "checks": [
           "official_api",
@@ -5719,7 +5744,8 @@
           "https_url"
         ]
       },
-      "article_sections": []
+      "article_sections": [],
+      "first_detected_at": "2026-10-21T20:27:55+02:00"
     },
     {
       "id": "seed-piscina-2026-04133",
@@ -5743,7 +5769,7 @@
       "date": "2026-03-26",
       "published_at": "2026-03-26",
       "detected_at": "2026-10-21T20:27:55+02:00",
-      "last_seen_at": "2026-12-30T15:24:47+01:00",
+      "last_seen_at": "2026-12-30T17:47:18+01:00",
       "source_id": "aoc-actes-ple",
       "source_name": "AOC · Actes del Ple",
       "source_url": "https://dadesobertes.seu-e.cat/api/action/datastore_search?resource_id=b5d370d0-7916-48b6-8a69-3c7fa62a1467&filters=%7B%22CODI_ENS%22%3A%224311530008%22%7D&limit=200",
@@ -5758,10 +5784,10 @@
       "recovered": true,
       "exclude_from_top10": true,
       "verification_method": "structured_official_dataset",
-      "verified_at": "2026-12-30T15:24:47+01:00",
+      "verified_at": "2026-12-30T17:47:18+01:00",
       "verification": {
         "method": "structured_official_dataset",
-        "verified_at": "2026-12-30T15:24:47+01:00",
+        "verified_at": "2026-12-30T17:47:18+01:00",
         "source_kind": "aoc_datastore",
         "checks": [
           "official_api",
@@ -5771,7 +5797,8 @@
           "https_url"
         ]
       },
-      "article_sections": []
+      "article_sections": [],
+      "first_detected_at": "2026-10-21T20:27:55+02:00"
     },
     {
       "id": "seed-ppif-2026-00819",
