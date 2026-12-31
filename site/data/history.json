@@ -1,9 +1,42 @@
 {
   "meta": {
-    "updated_at": "2026-12-30T18:21:13+01:00",
-    "event_count": 370
+    "updated_at": "2026-12-31T15:36:55+01:00",
+    "event_count": 373
   },
   "events": [
+    {
+      "id": "event-8fd3bfe569ff1ff03bae",
+      "detected_at": "2026-12-31T15:36:55+01:00",
+      "type": "new",
+      "record_id": "bopt-2dc8c6ce56e8b784e8",
+      "source_id": "bopt",
+      "source_name": "BOPT · Diputació de Tarragona",
+      "title": "Expedient de crèdit extraordinari i suplement de crèdit núm. 8 de 2026. Aprovació definitiva.",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://aplicacions.dipta.cat/bopt/web/anunci/368404/expedient-de-credit-extraordinari-i-suplement-de-credit-num-8-de-2026-aprovacio-definitiva-ajuntament-pradell-de-la-teixeta"
+    },
+    {
+      "id": "event-f30f6d102a3ff07f87ce",
+      "detected_at": "2026-12-31T15:36:55+01:00",
+      "type": "new",
+      "record_id": "bopt-b4ea5a519df92d1b1a",
+      "source_id": "bopt",
+      "source_name": "BOPT · Diputació de Tarragona",
+      "title": "Expedient de suplement de crèdit núm. 7 de 2026. Aprovació definitiva.",
+      "description": "Nova referència detectada a una font pública.",
+      "url": "https://aplicacions.dipta.cat/bopt/web/anunci/368387/expedient-de-suplement-de-credit-num-7-de-2026-aprovacio-definitiva-ajuntament-pradell-de-la-teixeta"
+    },
+    {
+      "id": "event-69f269f1e4d3e15a9d3a",
+      "detected_at": "2026-12-31T15:36:55+01:00",
+      "type": "updated",
+      "record_id": "aoc-pressupostos-plantilles-8e200fe2fb35a59622",
+      "source_id": "aoc-pressupostos-plantilles",
+      "source_name": "AOC · Pressupostos i plantilles",
+      "title": "Pressupost i plantilla per a l'any 2026",
+      "description": "Ha canviat una referència ja coneguda.",
+      "url": "https://cido.diba.cat/normativa_local/20850757"
+    },
     {
       "id": "event-6893225f60ffa580d0fc",
       "detected_at": "2026-12-30T15:24:47+01:00",
