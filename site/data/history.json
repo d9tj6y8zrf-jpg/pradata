@@ -1,9 +1,31 @@
 {
   "meta": {
-    "updated_at": "2026-12-31T15:36:55+01:00",
-    "event_count": 373
+    "updated_at": "2027-01-01T13:43:14+01:00",
+    "event_count": 375
   },
   "events": [
+    {
+      "id": "event-705b61b8c2e42ed73319",
+      "detected_at": "2027-01-01T13:43:14+01:00",
+      "type": "source_changed",
+      "record_id": "",
+      "source_id": "subvencions-municipals",
+      "source_name": "Subvencions publicades per l'Ajuntament",
+      "title": "Canvi detectat a Subvencions publicades per l'Ajuntament",
+      "description": "La pàgina oficial ha canviat. El canvi tècnic no prova, per si sol, que hi hagi una decisió administrativa nova.",
+      "url": "https://www.pradelldelateixeta.cat/ca/ajuntament/subvencions-rebudes"
+    },
+    {
+      "id": "event-563e944d141f2f1d5a55",
+      "detected_at": "2027-01-01T13:43:14+01:00",
+      "type": "updated",
+      "record_id": "aoc-pressupostos-plantilles-8e200fe2fb35a59622",
+      "source_id": "aoc-pressupostos-plantilles",
+      "source_name": "AOC · Pressupostos i plantilles",
+      "title": "Pressupost i plantilla per a l'any 2026",
+      "description": "Ha canviat una referència ja coneguda.",
+      "url": "https://cido.diba.cat/normativa_local/20850757"
+    },
     {
       "id": "event-8fd3bfe569ff1ff03bae",
       "detected_at": "2026-12-31T15:36:55+01:00",
